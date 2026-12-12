@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# P'tit News
 
-## Getting Started
+> La gazette de la famille : chacun publie messages et photos depuis son téléphone, et ça devient un petit journal papier imprimé pour les grands-parents.
 
-First, run the development server:
+Projet personnel, mené en *build in public*, piloté comme un chantier : des lots, des jalons, des critères de réception.
+
+## Statut
+
+🚧 **Phase 1 en cours** : objectif V1 pour Noël 2026.
+
+| Lot | Contenu | Jalon | État |
+| --- | --- | --- | --- |
+| L0 | Cadrage et setup | Page « Hello » en ligne | 🟡 En cours |
+| L1 | Base de données et sécurité (RLS) | Un membre ne lit que les posts de sa famille | ⚪ À faire |
+| L2 | Comptes et famille | Un 2e compte rejoint la famille avec un code | ⚪ À faire |
+| L3 | Publication et mur | Publier depuis un téléphone et voir le post | ⚪ À faire |
+| L4 | Gazette PDF | Un PDF A4 lisible et imprimable | ⚪ À faire |
+| L5 | PWA et recette | 1 ou 2 proches publient sans aide | ⚪ À faire |
+| L6 | Livraison | Gazette n°1 offerte le 25 décembre | ⚪ À faire |
+
+La phase 2 (janvier à mars 2027) ajoutera le bouclage automatique, les commentaires, une gazette plus soignée, l'envoi postal, ainsi que des tests et une revue de sécurité.
+
+## Stack
+
+- **Next.js** (App Router) + **TypeScript** + **Tailwind CSS**
+- **Supabase** : Postgres, Auth, Storage, Row Level Security
+- **Vercel** : hébergement et déploiement continu
+- Génération de la gazette en **PDF** à partir de HTML/CSS
+
+## Lancer le projet en local
 
 ```bash
+git clone https://github.com/arn-cdp/ptit-news.git
+cd ptit-news
+npm install
+cp .env.example .env.local   # puis renseigner les clés Supabase
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Puis ouvrir http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Auteur
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Arnaud, ancien conducteur de travaux en reconversion vers la data et l'IA, en Bachelor Informatique à l'ESGI Grenoble.
+GitHub : [@arn-cdp](https://github.com/arn-cdp)
