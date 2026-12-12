@@ -2,7 +2,7 @@
 
 > La gazette de la famille : chacun publie messages et photos depuis son téléphone, et ça devient un petit journal papier imprimé pour les grands-parents.
 
-Projet personnel, mené en *build in public*, piloté comme un chantier : des lots, des jalons, des critères de réception.
+Projet personnel, mené en *build in public*, piloté par lots et des jalons. Afin d'être prêt pour le 25 décembre, et offrir un produit pour noël. 
 
 ## Statut
 
