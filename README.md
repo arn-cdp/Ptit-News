@@ -4,7 +4,7 @@
 
 Projet personnel, mené en *build in public*, piloté par lots, avec des jalons et des critères de réception.
 
-**Démo :** https://TON-URL.vercel.app
+**Démo :** https://ptit-news.vercel.app
 
 ## Statut
 
