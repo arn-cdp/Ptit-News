@@ -238,12 +238,9 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: string
       }
-      is_admin: { Args: { p_family_id: string }; Returns: boolean }
-      is_member: { Args: { p_family_id: string }; Returns: boolean }
       join_family: { Args: { p_code: string }; Returns: string }
       ping: { Args: Record<PropertyKey, never>; Returns: string }
       regenerate_invite_code: { Args: { p_family_id: string }; Returns: string }
-      shares_family_with: { Args: { p_user_id: string }; Returns: boolean }
       storage_folder_uuid: { Args: { p_name: string }; Returns: string }
     }
     Enums: {

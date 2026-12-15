@@ -6,6 +6,8 @@ Projet personnel, mené en *build in public*, piloté par lots, avec des jalons 
 
 **Démo :** https://ptit-news.vercel.app
 
+![Ping Supabase](https://github.com/arn-cdp/Ptit-News/actions/workflows/ping-supabase.yml/badge.svg)
+
 ## Statut
 
 🚧 **Phase 1 en cours** : objectif V1 pour Noël 2026.
@@ -13,21 +15,35 @@ Projet personnel, mené en *build in public*, piloté par lots, avec des jalons 
 | Lot | Contenu | Jalon | État |
 | --- | --- | --- | --- |
 | L0 | Cadrage et setup | Page « Hello » en ligne | ✅ Terminé (`v0.0.1`) |
-| L1 | Base de données et sécurité (RLS) | Un membre ne lit que les posts de sa famille | ⚪ À faire |
+| L1 | Base de données et sécurité (RLS) | Un membre ne lit que les posts de sa famille | ✅ Terminé (`v0.0.2`) |
 | L2 | Comptes et famille | Un 2e compte rejoint la famille avec un code | ⚪ À faire |
 | L3 | Publication et mur | Publier depuis un téléphone et voir le post | ⚪ À faire |
 | L4 | Gazette PDF | Un PDF A4 lisible et imprimable | ⚪ À faire |
 | L5 | PWA et recette | 1 ou 2 proches publient sans aide | ⚪ À faire |
 | L6 | Livraison | Gazette n°1 offerte le 25 décembre | ⚪ À faire |
 
-La phase 2 (janvier à mars 2027) ajoutera le bouclage automatique, les commentaires, une gazette plus soignée, l'envoi postal, ainsi que des tests et une revue de sécurité.
+La phase 2 (janvier à mars 2027) ajoutera le bouclage automatique, les commentaires, une gazette plus soignée, l'envoi postal, des tests de l'interface et des sauvegardes automatiques.
 
 ## Stack
 
 - **Next.js** (App Router) + **TypeScript** + **Tailwind CSS**
 - **Supabase** : Postgres, Auth, Storage, Row Level Security
 - **Vercel** : hébergement et déploiement continu
+- **GitHub Actions** : tâche programmée anti-pause de Supabase
 - Génération de la gazette en **PDF** à partir de HTML/CSS
+
+## Sécurité
+
+Les données d'une famille ne sont visibles que par ses membres. Cette règle est appliquée **par la base de données elle-même**, pas seulement par l'interface : même en contournant l'appli, un utilisateur ne peut pas lire les posts d'une autre famille.
+
+- **Row Level Security** sur toutes les tables, et **droits par colonne** (moindre privilège)
+- Photos dans des espaces de stockage **privés**, consultés par liens temporaires
+- Codes d'invitation tirés au hasard cryptographique, avec une **limite anti-force brute**
+- Adresses des destinataires de la gazette réservées aux gestionnaires
+- **27 tests automatiques** de sécurité, rejoués après chaque migration
+- Revue du Security Advisor de Supabase : 0 erreur, chaque remarque traitée ou justifiée
+
+👉 Détails, schéma et tests : [docs/database.md](docs/database.md)
 
 ## Conception
 
@@ -36,6 +52,17 @@ La phase 2 (janvier à mars 2027) ajoutera le bouclage automatique, les commenta
 - [Arborescence et userflows (FigJam)](https://www.figma.com/board/UIlXujBLGJnTejarBjPxFC/P-tit-News-%E2%80%94-Arborescence-et-userflows?node-id=0-1&t=4zIVP7BF0jkZP4k9-1)
 
 Direction visuelle : fond « papier » crème, accent terracotta, titres en Fraunces et textes en DM Sans. Inspirations : Retro (titre éditorial du numéro, bande de vignettes) et Instagram (fil de grandes photos, barre d'onglets). Toutes les données des maquettes sont fictives.
+
+## Structure du projet
+
+```
+app/                    Pages et composants de l'appli (Next.js)
+lib/database.types.ts   Types TypeScript générés depuis la base
+supabase/migrations/    Structure de la base, migration par migration
+supabase/tests/         Données de test et tests de sécurité RLS
+docs/                   Documentation et maquettes
+.github/workflows/      Tâches automatiques (ping anti-pause)
+```
 
 ## Lancer le projet en local
 
@@ -48,6 +75,20 @@ npm run dev
 ```
 
 Puis ouvrir http://localhost:3000.
+
+### Base de données
+
+Avec un projet Supabase à soi :
+
+```bash
+npx supabase login
+npx supabase link --project-ref <id-du-projet>
+npm run db:push      # applique les migrations
+npm run db:types     # régénère les types TypeScript
+npm run db:status    # état des migrations
+```
+
+> Le script `db:types` contient l'identifiant du projet d'origine : le remplacer par le sien.
 
 ## Auteur
 

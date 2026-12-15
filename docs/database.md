@@ -1,0 +1,188 @@
+# Base de données et sécurité
+
+Ce document décrit la base de données de P'tit News (lot L1) : sa structure, qui a le droit de faire quoi, et comment le vérifier.
+
+**Principe directeur :** tout est fermé par défaut, et on n'ouvre que le strict nécessaire (moindre privilège). La sécurité est assurée **par la base elle-même**, pas seulement par l'appli : même en contournant l'interface, un utilisateur ne peut pas accéder aux données d'une autre famille.
+
+## Sommaire
+
+- [Schéma](#schéma)
+- [Les tables](#les-tables)
+- [Qui peut faire quoi](#qui-peut-faire-quoi)
+- [Fonctions](#fonctions)
+- [Stockage des photos](#stockage-des-photos)
+- [Anti-pause Supabase](#anti-pause-supabase)
+- [Tests de sécurité](#tests-de-sécurité)
+- [Travailler sur la base](#travailler-sur-la-base)
+- [Limites connues](#limites-connues)
+
+## Schéma
+
+```mermaid
+erDiagram
+    AUTH_USERS ||--|| PROFILES : "1 compte = 1 profil"
+    PROFILES ||--o{ FAMILY_MEMBERS : "appartient à"
+    FAMILIES ||--o{ FAMILY_MEMBERS : "regroupe"
+    FAMILIES ||--o{ POSTS : "contient"
+    PROFILES ||--o{ POSTS : "publie"
+    FAMILIES ||--o{ GAZETTE_RECIPIENTS : "envoie la gazette à"
+    PROFILES |o--o{ GAZETTE_RECIPIENTS : "peut être"
+
+    PROFILES {
+        uuid id PK
+        text first_name
+        text avatar_path
+    }
+    FAMILIES {
+        uuid id PK
+        text name
+        text invite_code "6 caractères, unique"
+        uuid created_by FK
+    }
+    FAMILY_MEMBERS {
+        uuid family_id PK
+        uuid user_id PK
+        text role "admin ou member"
+    }
+    POSTS {
+        uuid id PK
+        uuid family_id FK
+        uuid author_id FK
+        text caption "1 à 300 caractères"
+        text photo_path "obligatoire"
+        date issue_month "mois de la gazette"
+    }
+    GAZETTE_RECIPIENTS {
+        uuid id PK
+        uuid family_id FK
+        text name
+        text delivery "email ou postal"
+        text email
+        text postal_address
+        uuid member_id FK "facultatif"
+    }
+```
+
+## Les tables
+
+| Table | Rôle | Points clés |
+| --- | --- | --- |
+| `profiles` | Prénom et photo de chaque compte | Créé automatiquement à l'inscription (trigger). `auth.users`, gérée par Supabase, n'est jamais exposée. |
+| `families` | Une famille = un mur + une gazette | Code d'invitation de 6 caractères, sans caractères ambigus (0/O, 1/I), tiré avec un hasard cryptographique. |
+| `family_members` | Qui est dans quelle famille, avec quel rôle | Une personne peut appartenir à plusieurs familles. Rôles : `admin` (gestionnaire) ou `member`. |
+| `posts` | Une photo + une légende | Photo obligatoire, rangée dans le dossier de la famille. Le mois de parution est calculé à l'heure de Paris et ne peut pas être modifié. L'auteur est rempli par la base. |
+| `gazette_recipients` | Qui reçoit la gazette, par e-mail ou par courrier | Données personnelles : accès réservé aux gestionnaires. Un destinataire peut avoir un compte, ou pas. |
+| `failed_join_attempts` | Journal des codes d'invitation faux | Anti-force brute. Jamais accessible via l'API. |
+
+**Suppressions en cascade :**
+
+- Supprimer un compte supprime son profil, ses appartenances et ses posts.
+- Supprimer une famille supprime ses membres, ses posts et ses destinataires.
+- Si le créateur d'une famille supprime son compte, la famille reste.
+- Si un destinataire relié à un compte supprime ce compte, il continue de recevoir la gazette.
+
+## Qui peut faire quoi
+
+La sécurité repose sur deux couches complémentaires :
+
+- les **droits par colonne** (`grant` / `revoke`) : *quelles colonnes* un utilisateur peut toucher ;
+- la **Row Level Security** (RLS) : *quelles lignes* il peut voir ou modifier.
+
+Un visiteur non connecté (`anon`) n'a accès à aucune table.
+
+| Table | Lire | Créer | Modifier | Supprimer |
+| --- | --- | --- | --- | --- |
+| `profiles` | Soi-même + les personnes de ses familles | Automatique (trigger) | Son prénom et sa photo | Avec le compte |
+| `families` | Ses familles, code compris | Via `create_family()` | Le nom (gestionnaire) | — |
+| `family_members` | Les membres de ses familles | Via `create_family()` / `join_family()` | Le rôle (gestionnaire) | Soi-même (quitter) ou un gestionnaire (retirer) |
+| `posts` | Les posts de ses familles | Membre, en son nom | Sa propre légende | L'auteur, ou un gestionnaire |
+| `gazette_recipients` | Gestionnaire | Gestionnaire | Gestionnaire | Gestionnaire |
+
+**Défense en profondeur :** plusieurs règles sont doublées. Par exemple, l'auteur d'un post est rempli automatiquement, n'est pas modifiable (droits par colonne) **et** vérifié par la RLS.
+
+## Fonctions
+
+| Fonction | Rôle | Accès |
+| --- | --- | --- |
+| `create_family(name)` | Crée une famille ; le créateur devient gestionnaire | Connecté |
+| `join_family(code)` | Rejoint une famille avec un code. Accepte `mrt-4k2`, `MRT 4K2`... Renvoie `null` si le code est faux. | Connecté |
+| `regenerate_invite_code(family_id)` | Tire un nouveau code | Gestionnaire |
+| `ping()` | Répond `pong`, sans lire aucune donnée | Tout le monde |
+
+**Fonctions internes, non appelables depuis l'API :**
+
+| Fonction | Rôle |
+| --- | --- |
+| `private.is_member(family_id)` / `private.is_admin(family_id)` | Utilisées par les règles RLS, pour éviter la récursion infinie |
+| `private.shares_family_with(user_id)` | « Ai-je une famille en commun avec cette personne ? » |
+| `public.handle_new_user()` | Crée le profil à l'inscription (trigger) |
+| `public.generate_invite_code()` | Tire un code d'invitation |
+
+Les fonctions sensibles sont en `security definer` avec `search_path = ''`, pour éviter qu'on puisse leur substituer une fausse table. Les fonctions d'aide de la RLS sont rangées dans un schéma `private`, que l'API de Supabase n'expose pas.
+
+### Revue du Security Advisor (L1)
+
+| Remarque | Décision |
+| --- | --- |
+| `handle_new_user()` exécutable via l'API | Corrigé : droit d'exécution retiré (c'est une fonction de trigger). |
+| `is_member`, `is_admin`, `shares_family_with` exécutables via l'API | Corrigé : déplacées dans le schéma `private`. |
+| `create_family`, `join_family`, `regenerate_invite_code` exécutables par les utilisateurs connectés | Voulu : ce sont les actions de l'appli. Chacune vérifie elle-même les droits. |
+| *Leaked Password Protection Disabled* | Sans objet : connexion par code e-mail, sans mot de passe. |
+| *RLS Enabled No Policy* sur `failed_join_attempts` | Voulu : table fermée à tous, alimentée uniquement par `join_family()`. |
+
+**Anti-force brute :** `join_family()` refuse de continuer après 5 codes faux en 15 minutes. Les essais ratés sont enregistrés sans lever d'erreur, sinon l'annulation de la transaction effacerait l'enregistrement.
+
+## Stockage des photos
+
+Deux buckets **privés**, consultés uniquement par liens signés temporaires :
+
+| Bucket | Chemin | Limite | Règles |
+| --- | --- | --- | --- |
+| `photos` | `{id_famille}/{id_post}.jpg` | 10 Mo, images uniquement | Lecture et envoi : membres de la famille. Pas de remplacement. Suppression : l'auteur ou un gestionnaire. |
+| `avatars` | `{id_utilisateur}/avatar.jpg` | 5 Mo, images uniquement | Chacun gère le sien ; visible par les personnes de ses familles. |
+
+Le premier dossier du chemin est lu par `storage_folder_uuid()`, qui renvoie `null` (donc un refus) si ce n'est pas un identifiant valide.
+
+## Anti-pause Supabase
+
+L'offre gratuite de Supabase met en pause un projet inactif pendant 7 jours. Le workflow [`.github/workflows/ping-supabase.yml`](../.github/workflows/ping-supabase.yml) appelle la fonction `ping()` tous les 3 jours. L'URL et la clé publique sont stockées dans les secrets GitHub du dépôt.
+
+## Tests de sécurité
+
+Deux scripts, à lancer dans le **SQL Editor** de Supabase :
+
+1. [`supabase/tests/seed_test_data.sql`](../supabase/tests/seed_test_data.sql) prépare le décor : 3 comptes, 2 familles, un post et une photo. Il peut être relancé sans risque.
+2. [`supabase/tests/rls_checks.sql`](../supabase/tests/rls_checks.sql) lance **27 tests** : il se fait passer pour chaque utilisateur, tente une action autorisée ou interdite, note le résultat, puis annule tout.
+
+**Prérequis :** créer `test-a@exemple.com`, `test-b@exemple.com` et `test-c@exemple.com` dans *Authentication → Users* (avec *Auto Confirm*), puis déposer une image dans le dossier de « Famille Un » du bucket `photos`.
+
+Les tests couvrent les cinq tables, le stockage et le visiteur non connecté. Ils incluent des **contrôles positifs** (une action autorisée doit réussir), pour s'assurer que les refus sont de vrais refus et pas des erreurs de mise en place.
+
+**À relancer après chaque nouvelle migration.**
+
+![Résultat des tests RLS](images/tests-rls1.png)
+![Résultat des tests RLS](images/tests-rls2.png)
+
+
+## Travailler sur la base
+
+La structure de la base est décrite par les migrations de [`supabase/migrations/`](../supabase/migrations/), appliquées dans l'ordre. Une migration déjà appliquée n'est jamais modifiée : on corrige par une nouvelle migration.
+
+```bash
+npx supabase migration new nom_du_changement   # 1. créer le fichier, puis écrire le SQL
+npm run db:push                                # 2. l'appliquer au projet Supabase
+npm run db:types                               # 3. régénérer lib/database.types.ts
+npm run db:status                              # vérifier l'état des migrations
+```
+
+Rejouer les tests de sécurité avant de commiter.
+
+## Limites connues
+
+| Limite | Conséquence | Prévu |
+| --- | --- | --- |
+| Supprimer un post ne supprime pas sa photo | Des photos orphelines peuvent rester dans le stockage | L3 : l'appli supprime les deux. Phase 2 : nettoyage automatique. |
+| Un gestionnaire peut retirer son propre rôle | Une famille pourrait se retrouver sans gestionnaire | Phase 2 : garder au moins un gestionnaire. |
+| Aucune sauvegarde sur l'offre gratuite de Supabase | Perte des données en cas d'incident | Phase 2 : export automatique régulier. |
+| GitHub désactive les tâches programmées après 60 jours sans activité sur un dépôt public | Le ping anti-pause s'arrêterait | Surveiller les e-mails de GitHub. |
+| Le journal des codes faux n'est jamais vidé | Croissance lente de la table | Phase 2 : purge des entrées de plus de 24 h. |
