@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:types": "supabase gen types typescript --project-id rgmpbydpamshtkziqflb --schema public > lib/database.types.ts",
+    "db:push": "supabase db push --remote",
+    "db:status": "supabase migration list --remote"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
