@@ -1,0 +1,191 @@
+[
+  {
+    "#": 1,
+    "test": "Bruno voit les 2 posts de sa famille",
+    "attendu": "2",
+    "obtenu": "2",
+    "resultat": "✅"
+  },
+  {
+    "#": 2,
+    "test": "Chloé ne voit AUCUN post de la Famille Un",
+    "attendu": "0",
+    "obtenu": "0",
+    "resultat": "✅"
+  },
+  {
+    "#": 3,
+    "test": "Chloé ne peut pas publier dans la Famille Un",
+    "attendu": "ERREUR 42501",
+    "obtenu": "ERREUR 42501",
+    "resultat": "✅"
+  },
+  {
+    "#": 4,
+    "test": "Bruno peut publier dans sa famille (contrôle)",
+    "attendu": "1",
+    "obtenu": "1",
+    "resultat": "✅"
+  },
+  {
+    "#": 5,
+    "test": "Bruno peut modifier SA légende (contrôle)",
+    "attendu": "1",
+    "obtenu": "1",
+    "resultat": "✅"
+  },
+  {
+    "#": 6,
+    "test": "Bruno ne peut pas modifier le post d'Alice",
+    "attendu": "0",
+    "obtenu": "0",
+    "resultat": "✅"
+  },
+  {
+    "#": 7,
+    "test": "Bruno ne peut pas supprimer le post d'Alice",
+    "attendu": "0",
+    "obtenu": "0",
+    "resultat": "✅"
+  },
+  {
+    "#": 8,
+    "test": "Alice (gestionnaire) peut supprimer le post de Bruno",
+    "attendu": "1",
+    "obtenu": "1",
+    "resultat": "✅"
+  },
+  {
+    "#": 9,
+    "test": "Personne ne peut changer le mois d'un post",
+    "attendu": "ERREUR 42501",
+    "obtenu": "ERREUR 42501",
+    "resultat": "✅"
+  },
+  {
+    "#": 10,
+    "test": "Un visiteur non connecté ne lit aucun post",
+    "attendu": "ERREUR 42501",
+    "obtenu": "ERREUR 42501",
+    "resultat": "✅"
+  },
+  {
+    "#": 11,
+    "test": "Chloé ne voit que sa propre famille",
+    "attendu": "Famille Deux",
+    "obtenu": "Famille Deux",
+    "resultat": "✅"
+  },
+  {
+    "#": 12,
+    "test": "Bruno ne peut pas se nommer gestionnaire",
+    "attendu": "0",
+    "obtenu": "0",
+    "resultat": "✅"
+  },
+  {
+    "#": 13,
+    "test": "Bruno ne peut pas créer une famille en direct",
+    "attendu": "ERREUR 42501",
+    "obtenu": "ERREUR 42501",
+    "resultat": "✅"
+  },
+  {
+    "#": 14,
+    "test": "Bruno ne peut pas s'ajouter à la Famille Deux",
+    "attendu": "ERREUR 42501",
+    "obtenu": "ERREUR 42501",
+    "resultat": "✅"
+  },
+  {
+    "#": 15,
+    "test": "Un faux code d'invitation est refusé",
+    "attendu": "NULL",
+    "obtenu": "NULL",
+    "resultat": "✅"
+  },
+  {
+    "#": 16,
+    "test": "Bruno (membre) ne peut pas régénérer le code",
+    "attendu": "ERREUR 42501",
+    "obtenu": "ERREUR 42501",
+    "resultat": "✅"
+  },
+  {
+    "#": 17,
+    "test": "Alice (gestionnaire) peut régénérer le code (contrôle)",
+    "attendu": "6",
+    "obtenu": "6",
+    "resultat": "✅"
+  },
+  {
+    "#": 18,
+    "test": "Chloé ne voit que son propre profil",
+    "attendu": "1",
+    "obtenu": "1",
+    "resultat": "✅"
+  },
+  {
+    "#": 19,
+    "test": "Bruno voit son profil et celui d'Alice",
+    "attendu": "2",
+    "obtenu": "2",
+    "resultat": "✅"
+  },
+  {
+    "#": 20,
+    "test": "Bruno ne peut pas modifier le prénom d'Alice",
+    "attendu": "0",
+    "obtenu": "0",
+    "resultat": "✅"
+  },
+  {
+    "#": 21,
+    "test": "Bruno (membre) ne voit pas les adresses",
+    "attendu": "0",
+    "obtenu": "0",
+    "resultat": "✅"
+  },
+  {
+    "#": 22,
+    "test": "Alice (gestionnaire) voit les destinataires",
+    "attendu": "1",
+    "obtenu": "1",
+    "resultat": "✅"
+  },
+  {
+    "#": 23,
+    "test": "Bruno voit la photo de sa famille",
+    "attendu": "1",
+    "obtenu": "1",
+    "resultat": "✅"
+  },
+  {
+    "#": 24,
+    "test": "Chloé ne voit pas les photos de la Famille Un",
+    "attendu": "0",
+    "obtenu": "0",
+    "resultat": "✅"
+  },
+  {
+    "#": 25,
+    "test": "Chloé ne peut pas déposer de photo chez la Famille Un",
+    "attendu": "ERREUR 42501",
+    "obtenu": "ERREUR 42501",
+    "resultat": "✅"
+  },
+  {
+    "#": 26,
+    "test": "Un visiteur ne voit aucune famille",
+    "attendu": "ERREUR 42501",
+    "obtenu": "ERREUR 42501",
+    "resultat": "✅"
+  },
+  {
+    "#": 27,
+    "test": "Un visiteur peut appeler ping (anti-pause)",
+    "attendu": "pong",
+    "obtenu": "pong",
+    "resultat": "✅"
+  }
+]
