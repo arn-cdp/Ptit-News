@@ -118,7 +118,7 @@ export function MenuMembre({ idFamille, idMembre, prenom, role, peutNommer }: Me
               Retirer {prenom}&nbsp;?
             </h2>
             <p className="leading-relaxed text-doux">
-              {prenom} ne verra plus les souvenirs de la famille. Pense ensuite à régénérer le code d'invitation.
+              {prenom} ne verra plus les souvenirs de la famille. Pense ensuite à régénérer le code d’invitation.
             </p>
             {erreur && (
               <p role="alert" className="text-[13px] font-semibold text-terracotta">

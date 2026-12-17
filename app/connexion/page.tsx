@@ -16,7 +16,7 @@ export default function ConnexionPage() {
       />
 
       <h1 className="font-titre text-[56px] leading-none font-semibold tracking-[-0.02em]">
-        P'tit News
+        P’tit News
       </h1>
       <p className="text-[17px] text-doux">Le petit journal de la famille.</p>
 

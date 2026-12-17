@@ -29,7 +29,7 @@ export function BoutonRenvoyer() {
         Rien reçu ?{" "}
         {reste > 0 ? (
           <span className="font-semibold text-terracotta">
-            Renvoyer l'e-mail dans 0:{String(reste).padStart(2, "0")}
+            Renvoyer l’e-mail dans 0:{String(reste).padStart(2, "0")}
           </span>
         ) : (
           <button
@@ -38,7 +38,7 @@ export function BoutonRenvoyer() {
             disabled={enCours}
             className="font-semibold text-terracotta disabled:opacity-55"
           >
-            Renvoyer l'e-mail
+            Renvoyer l’e-mail
           </button>
         )}
       </p>

@@ -118,7 +118,7 @@ async function ContenuFamille() {
 
       {/* Provisoire, en attendant la barre d'onglets */}
       <Link href="/" className="text-center text-sm font-semibold text-terracotta">
-        Retour à l'accueil
+        Retour à l’accueil
       </Link>
     </>
   );

@@ -16,7 +16,7 @@ export default function VerifieTesEmailsPage() {
       <div className="flex flex-col gap-2">
         <h1 className="font-titre text-[34px] leading-tight font-semibold">Vérifie tes e-mails</h1>
         <p className="leading-relaxed text-doux">
-          On vient d'envoyer un lien de confirmation à{" "}
+          On vient d’envoyer un lien de confirmation à{" "}
           <Suspense fallback="ton adresse">
             <AdresseEmail />
           </Suspense>

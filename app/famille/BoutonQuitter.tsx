@@ -44,7 +44,7 @@ export function BoutonQuitter({ idFamille, nomFamille, bloque }: BoutonQuitterPr
           </h2>
           <p className="leading-relaxed text-doux">
             Tu ne verras plus les souvenirs de cette famille. Pour revenir, il te faudra un nouveau code
-            d'invitation.
+            d’invitation.
           </p>
           {erreur && (
             <p role="alert" className="text-[13px] font-semibold text-terracotta">

@@ -133,7 +133,7 @@ tests as (
     (11, 'test-c@exemple.com', 'Chloé ne voit que sa propre famille', 'Famille Deux',
          $q$select string_agg(name, ', ' order by name) from public.families$q$),
 
-    (12, 'test-b@exemple.com', 'Bruno ne peut pas se nommer gestionnaire', '0',
+    (12, 'test-b@exemple.com', 'Bruno ne peut pas se nommer gestionnaire', 'ERREUR 42501',
          $q$with x as (update public.family_members set role = 'admin'
             where user_id = auth.uid() returning 1) select count(*) from x$q$),
 

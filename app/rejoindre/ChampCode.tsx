@@ -15,7 +15,7 @@ export function ChampCode({ valeurInitiale = "", erreur }: { valeurInitiale?: st
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor="code" className="text-[13px] font-semibold">
-        Code d'invitation
+        Code d’invitation
       </label>
       <input
         id="code"

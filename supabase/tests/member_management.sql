@@ -149,6 +149,22 @@ tests as (
     (16, 'test-c@exemple.com', 'Quitter une famille dont on n''est pas membre', 'ERREUR PN009',
         null,
         format($q$select public.leave_family(%L)$q$, f1),
+        null),
+
+    -- ---------- ACCÈS DIRECT FERMÉ ----------
+    (17, 'test-a@exemple.com', 'Une gestionnaire ne peut pas changer un rôle en direct', 'ERREUR 42501',
+        null,
+        format($q$update public.family_members set role = 'admin' where family_id = %L and user_id = %L$q$, f1, bruno),
+        null),
+
+    (18, 'test-b@exemple.com', 'Un membre ne peut pas quitter en direct', 'ERREUR 42501',
+        null,
+        $q$delete from public.family_members where user_id = auth.uid()$q$,
+        null),
+
+    (19, 'test-a@exemple.com', 'Une gestionnaire ne peut pas retirer en direct', 'ERREUR 42501',
+        null,
+        format($q$delete from public.family_members where family_id = %L and user_id = %L$q$, f1, bruno),
         null)
 
   ) as t(n, qui, test, attendu, preparation, action, verification)

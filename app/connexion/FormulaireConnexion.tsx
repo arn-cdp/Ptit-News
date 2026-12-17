@@ -20,9 +20,9 @@ export function FormulaireConnexion() {
         <div role="alert" className="flex items-start gap-2.5 rounded-2xl bg-terracotta-clair p-3.5 text-[13px]">
           <CircleAlert aria-hidden className="mt-0.5 size-[18px] shrink-0 text-terracotta" />
           <div className="flex flex-col gap-1">
-            <p>Confirme d'abord ton adresse e-mail avec le lien reçu.</p>
+            <p>Confirme d’abord ton adresse e-mail avec le lien reçu.</p>
             <Link href="/verifie-tes-emails" className="font-semibold text-terracotta">
-              Renvoyer l'e-mail
+              Renvoyer l’e-mail
             </Link>
           </div>
         </div>

@@ -101,7 +101,7 @@ export function CarteInvitation({
         </button>
       ) : (
         <div className="flex flex-col gap-2 rounded-2xl bg-carte p-3 text-[13px]">
-          <p>L'ancien code et les liens déjà envoyés ne marcheront plus. On continue ?</p>
+          <p>L’ancien code et les liens déjà envoyés ne marcheront plus. On continue ?</p>
           <div className="flex gap-4">
             <button
               type="button"

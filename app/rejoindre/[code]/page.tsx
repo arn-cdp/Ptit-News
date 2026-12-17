@@ -13,12 +13,12 @@ export default function InvitationPage({ params }: { params: Promise<{ code: str
       <BoutonRetour href="/bienvenue" label="Retour" />
       <Pictogramme icone={Users} />
       <TitreEcran
-        titre="Tu es invité(e)\u00a0!"
+        titre={"Tu es invité(e)\u00a0!"}
         sousTitre="Le code de la famille est déjà rempli : il ne reste qu'à la rejoindre."
       />
       <p className="inline-flex w-fit items-center gap-1.5 rounded-full bg-sauge px-3 py-1.5 text-xs font-semibold">
         <Check aria-hidden className="size-3.5" />
-        Code rempli depuis ton lien d'invitation
+        Code rempli depuis ton lien d’invitation
       </p>
       <Suspense fallback={<div className="h-[88px] animate-pulse rounded-2xl bg-carte" />}>
         <FormulaireAvecCode params={params} />

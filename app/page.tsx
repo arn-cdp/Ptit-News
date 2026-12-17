@@ -1,23 +1,23 @@
-import { BoutonDeconnexion } from "@/components/BoutonDeconnexion";
 import { Suspense } from "react";
-import { EnTeteFamille } from "@/components/EnTeteFamille";
 import Link from "next/link";
+import { EnTeteFamille } from "@/components/EnTeteFamille";
 
-<Link href="/profil" className="font-semibold text-terracotta">
-  Mon profil →
-</Link>
-
+// Page d'accueil provisoire : deviendra le mur au L3
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-amber-50 p-8 text-center">
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-5 px-6 pb-6 pt-6">
       <Suspense fallback={<div className="h-[60px] animate-pulse rounded-xl bg-carte" />}>
         <EnTeteFamille />
       </Suspense>
-      <h1 className="text-5xl font-bold text-stone-800">P'tit News</h1>
-      <p className="text-lg text-stone-600">
-        La gazette de la famille arrive bientôt 📰
-      </p>
-      <BoutonDeconnexion />
+      <p className="text-doux">La gazette de la famille arrive bientôt.</p>
+      <nav className="flex flex-col gap-3">
+        <Link href="/famille" className="font-semibold text-terracotta">
+          Voir la famille →
+        </Link>
+        <Link href="/profil" className="font-semibold text-terracotta">
+          Mon profil →
+        </Link>
+      </nav>
     </main>
   );
 }

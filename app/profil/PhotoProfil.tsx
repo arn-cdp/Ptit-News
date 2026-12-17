@@ -93,7 +93,7 @@ export function PhotoProfil({ uid, prenom, url }: { uid: string; prenom: string;
           <label htmlFor="photo" className="w-fit cursor-pointer text-[15px] font-semibold text-terracotta">
             {enCours ? "Envoi en cours…" : photo ? "Changer la photo" : "Ajouter une photo"}
           </label>
-          <span className="text-xs text-doux">Recadrée et allégée avant l'envoi</span>
+          <span className="text-xs text-doux">Recadrée et allégée avant l’envoi</span>
           {photo && !enCours && (
             <button type="button" onClick={retirer} className="w-fit text-xs font-semibold text-doux underline">
               Retirer la photo
