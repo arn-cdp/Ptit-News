@@ -12,6 +12,31 @@ export type Database = {
   __InternalSupabase: {
     PostgrestVersion: "17.1"
   }
+  graphql_public: {
+    Tables: {
+      [_ in never]: never
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      graphql: {
+        Args: {
+          extensions?: Json
+          operationName?: string
+          query?: string
+          variables?: Json
+        }
+        Returns: Json
+      }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
   public: {
     Tables: {
       failed_join_attempts: {
@@ -239,8 +264,17 @@ export type Database = {
         Returns: string
       }
       join_family: { Args: { p_code: string }; Returns: string }
+      leave_family: { Args: { p_family_id: string }; Returns: undefined }
       ping: { Args: Record<PropertyKey, never>; Returns: string }
       regenerate_invite_code: { Args: { p_family_id: string }; Returns: string }
+      remove_member: {
+        Args: { p_family_id: string; p_user_id: string }
+        Returns: undefined
+      }
+      set_member_role: {
+        Args: { p_family_id: string; p_role: string; p_user_id: string }
+        Returns: undefined
+      }
       storage_folder_uuid: { Args: { p_name: string }; Returns: string }
     }
     Enums: {
@@ -370,6 +404,9 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
+  graphql_public: {
+    Enums: {},
+  },
   public: {
     Enums: {},
   },
