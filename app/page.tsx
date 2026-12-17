@@ -1,3 +1,5 @@
+import { BoutonDeconnexion } from "@/components/BoutonDeconnexion";
+
 export default function Home() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-amber-50 p-8 text-center">
@@ -5,6 +7,7 @@ export default function Home() {
       <p className="text-lg text-stone-600">
         La gazette de la famille arrive bientôt 📰
       </p>
+      <BoutonDeconnexion />
     </main>
   );
 }
