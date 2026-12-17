@@ -37,6 +37,13 @@ async function ContenuBienvenue() {
   const aDejaCree = (creations.count ?? 0) > 0;
   const complet = nbFamilles >= 2;
 
+  // Invitation : code reçu à l'inscription (si la confirmation s'est faite
+  // dans un autre navigateur, le cookie est perdu mais pas ce code)
+  const meta = data?.claims?.user_metadata as Record<string, unknown> | undefined;
+  const brut = meta?.invitation_code;
+  const codeInvitation =
+    nbFamilles === 0 && typeof brut === "string" && /^[A-Z0-9]{6}$/.test(brut) ? brut : null;
+
   const sousTitre =
     nbFamilles === 0
       ? "Pour commencer, rejoins ta famille ou crée la tienne."
@@ -48,11 +55,14 @@ async function ContenuBienvenue() {
     <>
       <TitreEcran titre={prenom ? `Bonjour ${prenom}\u00a0!` : "Bonjour\u00a0!"} sousTitre={sousTitre} />
 
+      {/* Invitation : la carte mène directement au code s'il est connu */}
       <CarteChoix
-        href="/rejoindre"
+        href={codeInvitation ? `/rejoindre/${codeInvitation}` : "/rejoindre"}
         icone={Users}
         titre="Rejoindre une famille"
-        sousTitre="Avec le code ou le lien reçu par message"
+        sousTitre={
+          codeInvitation ? "Ton code d'invitation est déjà prêt" : "Avec le code ou le lien reçu par message"
+        }
         enAvant
         desactive={complet}
       />

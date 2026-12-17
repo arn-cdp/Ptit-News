@@ -1,5 +1,9 @@
-import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
+import { Suspense } from "react";
+import { cookies } from "next/headers";
+import { Users } from "lucide-react";
+import { BoutonRetour } from "@/components/ui/BoutonRetour";
+import { TitreEcran } from "@/components/ui/TitreEcran";
+import { Note } from "@/components/ui/Note";
 import { FormulaireInscription } from "./FormulaireInscription";
 
 export const metadata = { title: "Créer un compte – P'tit News" };
@@ -7,22 +11,24 @@ export const metadata = { title: "Créer un compte – P'tit News" };
 export default function InscriptionPage() {
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-5 px-6 pb-6 pt-4">
-      <Link
-        href="/connexion"
-        aria-label="Retour à la connexion"
-        className="flex size-10 items-center justify-center rounded-full border border-ligne bg-carte"
-      >
-        <ChevronLeft aria-hidden className="size-5" />
-      </Link>
-
-      <div className="flex flex-col gap-2">
-        <h1 className="font-titre text-[34px] leading-tight font-semibold">Crée ton compte</h1>
-        <p className="leading-relaxed text-doux">
-          Pour publier tes souvenirs et suivre la gazette de ta famille.
-        </p>
-      </div>
-
+      <BoutonRetour href="/connexion" label="Retour à la connexion" />
+      <TitreEcran titre="Crée ton compte" sousTitre="Pour publier tes souvenirs et suivre la gazette de ta famille." />
+      <Suspense fallback={null}>
+        <BandeauInvitation />
+      </Suspense>
       <FormulaireInscription />
     </main>
+  );
+}
+
+// Affiché seulement si la personne arrive par un lien d'invitation
+async function BandeauInvitation() {
+  const invitation = (await cookies()).get("invitation")?.value;
+  if (!invitation) return null;
+  return (
+    <Note icone={Users}>
+      Tu es invité(e) à rejoindre une famille. Crée ton compte, ou connecte-toi si tu en as déjà un : tu y
+      arriveras directement ensuite.
+    </Note>
   );
 }

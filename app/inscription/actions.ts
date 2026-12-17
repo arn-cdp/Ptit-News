@@ -38,11 +38,19 @@ export async function inscrire(
 
   // 3. Créer le compte. Le prénom part dans les métadonnées,
   //    que handle_new_user() recopie dans profiles.first_name.
+  //    Invitation : le code en attente y est joint aussi, pour le retrouver
+  //    si la confirmation se fait dans un autre navigateur.
+  const cookieStore = await cookies();
+  const invitation = cookieStore.get("invitation")?.value;
+  const codeInvitation = invitation && /^[A-Z0-9]{6}$/.test(invitation) ? invitation : undefined;
+
   const supabase = await createClient();
   const { error } = await supabase.auth.signUp({
     email,
     password: motDePasse,
-    options: { data: { first_name: prenom } },
+    options: {
+      data: { first_name: prenom, ...(codeInvitation && { invitation_code: codeInvitation }) },
+    },
   });
 
   if (error) {
@@ -56,7 +64,7 @@ export async function inscrire(
   }
 
   // 4. Garder l'adresse 1 heure pour l'écran suivant (jamais dans l'URL)
-  const cookieStore = await cookies();
+  //    On réutilise le cookieStore déclaré au bloc 3.
   cookieStore.set("inscription_email", email, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
