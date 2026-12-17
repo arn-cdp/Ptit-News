@@ -37,7 +37,7 @@ async function ContenuFamille() {
   const [reponseMembres, reponseCode] = await Promise.all([
     supabase
       .from("family_members")
-      .select("user_id, role, profiles(first_name)")
+      .select("user_id, role, profiles(first_name, avatar_path)")
       .eq("family_id", active.id)
       .order("joined_at"),
     estGestionnaire
