@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { memoriserFamilleActive } from "@/lib/famille-active";
 
 export type EtatRejoindre = {
   erreur?: string;
@@ -49,6 +50,7 @@ export async function rejoindreFamille(
       code: saisi,
     };
   }
-
+    // La famille rejointe devient celle affichée
+    await memoriserFamilleActive(idFamille);
   redirect("/");
 }

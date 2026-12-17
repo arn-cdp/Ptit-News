@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { memoriserFamilleActive } from "@/lib/famille-active";
 
 export type EtatCreation = { erreur?: string; nom?: string };
 
@@ -24,7 +25,7 @@ export async function creerFamille(
   }
 
   const supabase = await createClient();
-  const { error } = await supabase.rpc("create_family", { p_name: nom });
+  const { data: idFamille, error } = await supabase.rpc("create_family", { p_name: nom });
 
   if (error) {
     return {
@@ -33,6 +34,8 @@ export async function creerFamille(
     };
   }
 
-  // La famille existe : le proxy laisse maintenant entrer dans l'appli
+  // La nouvelle famille devient celle affichée
+  if (idFamille) await memoriserFamilleActive(idFamille);
+
   redirect("/");
 }
