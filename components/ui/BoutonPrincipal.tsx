@@ -1,0 +1,24 @@
+"use client";
+
+import { useFormStatus } from "react-dom";
+
+// Bouton du formulaire : se grise et change de texte pendant l'envoi
+export function BoutonPrincipal({
+  children,
+  enCours,
+}: {
+  children: React.ReactNode;
+  enCours: string;
+}) {
+  const { pending } = useFormStatus();
+
+  return (
+    <button
+      type="submit"
+      disabled={pending}
+      className="h-14 w-full rounded-[18px] bg-terracotta text-base font-semibold text-white transition-opacity disabled:opacity-55"
+    >
+      {pending ? enCours : children}
+    </button>
+  );
+}
