@@ -1,6 +1,11 @@
 import { BoutonDeconnexion } from "@/components/BoutonDeconnexion";
 import { Suspense } from "react";
 import { EnTeteFamille } from "@/components/EnTeteFamille";
+import Link from "next/link";
+
+<Link href="/famille" className="font-semibold text-terracotta">
+  Voir la famille →
+</Link>
 
 export default function Home() {
   return (
