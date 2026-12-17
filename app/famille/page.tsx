@@ -10,6 +10,7 @@ import { Note } from "@/components/ui/Note";
 import { CarteInvitation } from "./CarteInvitation";
 import { MenuMembre } from "./MenuMembre"; // Issue 16
 import { BoutonQuitter } from "./BoutonQuitter"; // Issue 16
+import { urlsAvatars } from "@/lib/avatars";
 
 export const metadata = { title: "Famille – P'tit News" };
 
@@ -46,6 +47,8 @@ async function ContenuFamille() {
 
   const membres = reponseMembres.data ?? [];
   const code = reponseCode?.data?.invite_code;
+    // Une URL temporaire par photo, en une seule requête
+  const urls = await urlsAvatars(supabase, membres.map((m) => m.profiles?.avatar_path));
 
   // Issue 16 : les règles, pour griser les boutons et expliquer pourquoi
   const nbGestionnaires = membres.filter((m) => m.role === "admin").length;
@@ -82,7 +85,11 @@ async function ContenuFamille() {
             const estMoi = m.user_id === uid;
             return (
               <li key={m.user_id} className="flex items-center gap-3 border-b border-ligne py-3 last:border-b-0">
-                <Avatar id={m.user_id} prenom={prenom} />
+                <Avatar
+                    id={m.user_id}
+                    prenom={prenom}
+                    url={m.profiles?.avatar_path ? urls.get(m.profiles.avatar_path) : null}
+                />
                 <div className="flex flex-col">
                   <span className="text-[15px] font-semibold">{prenom}</span>
                   <span className={`text-xs ${gestionnaire ? "font-semibold text-terracotta" : "text-doux"}`}>

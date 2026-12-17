@@ -3,8 +3,8 @@ import { Suspense } from "react";
 import { EnTeteFamille } from "@/components/EnTeteFamille";
 import Link from "next/link";
 
-<Link href="/famille" className="font-semibold text-terracotta">
-  Voir la famille →
+<Link href="/profil" className="font-semibold text-terracotta">
+  Mon profil →
 </Link>
 
 export default function Home() {

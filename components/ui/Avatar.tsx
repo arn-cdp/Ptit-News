@@ -15,11 +15,31 @@ function couleur(id: string) {
   return COULEURS[somme % COULEURS.length];
 }
 
-export function Avatar({ id, prenom }: { id: string; prenom: string }) {
+export function Avatar({
+  id,
+  prenom,
+  url,
+  grand = false,
+}: {
+  id: string;
+  prenom: string;
+  url?: string | null;
+  grand?: boolean; // 88 px sur la page Profil, 40 px ailleurs
+}) {
+  const taille = grand ? "size-[88px] text-[28px]" : "size-10 text-sm";
+
+  if (url) {
+    return (
+      // URL signée et temporaire : next/image n'apporterait rien ici
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={url} alt="" className={`${taille} shrink-0 rounded-full object-cover`} />
+    );
+  }
+
   return (
     <span
       aria-hidden
-      className={`flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-bold ${couleur(id)}`}
+      className={`flex ${taille} shrink-0 items-center justify-center rounded-full font-bold ${couleur(id)}`}
     >
       {initiales(prenom)}
     </span>

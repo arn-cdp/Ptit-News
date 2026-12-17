@@ -1,6 +1,7 @@
 "use server";
 
 import { lireFamilleActive, memoriserFamilleActive } from "@/lib/famille-active";
+import { redirect } from "next/navigation";
 
 export async function choisirFamille(idFamille: string) {
   const { familles } = await lireFamilleActive();
@@ -9,4 +10,10 @@ export async function choisirFamille(idFamille: string) {
   if (!familles.some((f) => f.id === idFamille)) return;
 
   await memoriserFamilleActive(idFamille);
+}
+
+// Choisir une famille puis ouvrir sa page
+export async function ouvrirFamille(idFamille: string) {
+  await choisirFamille(idFamille);
+  redirect("/famille");
 }
