@@ -8,6 +8,8 @@ import { EnTeteFamille } from "@/components/EnTeteFamille";
 import { Avatar } from "@/components/ui/Avatar";
 import { Note } from "@/components/ui/Note";
 import { CarteInvitation } from "./CarteInvitation";
+import { MenuMembre } from "./MenuMembre"; // Issue 16
+import { BoutonQuitter } from "./BoutonQuitter"; // Issue 16
 
 export const metadata = { title: "Famille – P'tit News" };
 
@@ -45,6 +47,15 @@ async function ContenuFamille() {
   const membres = reponseMembres.data ?? [];
   const code = reponseCode?.data?.invite_code;
 
+  // Issue 16 : les règles, pour griser les boutons et expliquer pourquoi
+  const nbGestionnaires = membres.filter((m) => m.role === "admin").length;
+  const raisonBlocage =
+    membres.length === 1
+      ? "Tu es le dernier membre : tu ne peux pas quitter la famille."
+      : estGestionnaire && nbGestionnaires === 1
+        ? "Le dernier gestionnaire doit d'abord nommer quelqu'un d'autre."
+        : null;
+
   return (
     <>
       <div className="flex flex-col gap-1">
@@ -68,6 +79,7 @@ async function ContenuFamille() {
           {membres.map((m) => {
             const prenom = m.profiles?.first_name || "Sans prénom";
             const gestionnaire = m.role === "admin";
+            const estMoi = m.user_id === uid;
             return (
               <li key={m.user_id} className="flex items-center gap-3 border-b border-ligne py-3 last:border-b-0">
                 <Avatar id={m.user_id} prenom={prenom} />
@@ -75,14 +87,27 @@ async function ContenuFamille() {
                   <span className="text-[15px] font-semibold">{prenom}</span>
                   <span className={`text-xs ${gestionnaire ? "font-semibold text-terracotta" : "text-doux"}`}>
                     {gestionnaire ? "Gestionnaire" : "Membre"}
-                    {m.user_id === uid && " · toi"}
+                    {estMoi && " · toi"}
                   </span>
                 </div>
+                {/* Issue 16 : actions pour les gestionnaires, sur les autres membres */}
+                {estGestionnaire && !estMoi && (
+                  <MenuMembre
+                    idFamille={active.id}
+                    idMembre={m.user_id}
+                    prenom={prenom}
+                    role={m.role}
+                    peutNommer={nbGestionnaires < 2}
+                  />
+                )}
               </li>
             );
           })}
         </ul>
       </section>
+
+      {/* Issue 16 : quitter la famille */}
+      <BoutonQuitter idFamille={active.id} nomFamille={active.nom} bloque={raisonBlocage} />
 
       {/* Provisoire, en attendant la barre d'onglets */}
       <Link href="/" className="text-center text-sm font-semibold text-terracotta">
