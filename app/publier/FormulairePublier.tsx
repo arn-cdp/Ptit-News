@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ImagePlus, CircleAlert, Camera, Images } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { BUCKET_PHOTOS, cheminPhoto } from "@/lib/photos";
@@ -71,6 +71,26 @@ export function FormulairePublier({ idFamille }: { idFamille: string }) {
   const [envoi, setEnvoi] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
   const enCours = useRef(false); // empêche un double envoi, même très rapide
+  const publie = useRef(false); // le post a été créé : repartir d'un formulaire vierge
+
+  // Next.js garde l'écran en mémoire quand on le quitte (Activity) : après une
+  // publication réussie, on le vide au moment où il se cache, pour que le
+  // prochain « + » ouvre un formulaire vierge. Un brouillon non publié est gardé.
+  // (Vérifié aussi au retour de l'écran, au cas où il s'est caché avant la fin de l'envoi.)
+  useLayoutEffect(() => {
+    function vider() {
+      if (!publie.current) return;
+      publie.current = false;
+      enCours.current = false;
+      setPhoto(null);
+      setApercu(null);
+      setLegende("");
+      setErreur(null);
+      setEnvoi(false);
+    }
+    vider();
+    return vider;
+  }, []);
 
   // À l'ouverture : nettoyer les photos d'un envoi interrompu
   useEffect(() => {
@@ -137,7 +157,10 @@ export function FormulairePublier({ idFamille }: { idFamille: string }) {
     startTransition(async () => {
       try {
         const resultat = await publierPost({ idPost, idFamille, legende });
-        if (!resultat) return; // redirection en cours
+        if (!resultat) {
+          publie.current = true; // redirection vers le mur en cours
+          return;
+        }
         // Refus : le serveur a déjà supprimé la photo
         ecrireEnAttente(lireEnAttente().filter((c) => c !== chemin));
         setErreur(resultat.message);

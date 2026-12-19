@@ -5,9 +5,9 @@ export async function proxy(request: NextRequest) {
   return await updateSession(request);
 }
 
-// Pages concernées : toutes, sauf les fichiers techniques et les images
+// Pages concernées : toutes, sauf les fichiers techniques, les images et le manifeste de l'appli
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

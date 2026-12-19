@@ -17,6 +17,8 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: "P'tit News",
   description: "Le petit journal de la famille.",
+  // Nom sous l'icône quand on ajoute l'appli à l'écran d'accueil de l'iPhone
+  appleWebApp: { title: "P'tit News", capable: true, statusBarStyle: "default" },
 };
 
 // viewport-fit=cover : permet d'utiliser env(safe-area-inset-*) pour l'encoche de l'iPhone
