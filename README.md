@@ -18,13 +18,24 @@ Projet personnel, mené en *build in public*, piloté par lots, avec des jalons 
 | --- | --- | --- | --- |
 | L0 | Cadrage et setup | Page « Hello » en ligne | ✅ Terminé (`v0.0.1`) |
 | L1 | Base de données et sécurité (RLS) | Un membre ne lit que les posts de sa famille | ✅ Terminé (`v0.0.2`) |
-| L2 | Comptes et famille | Un 2e compte rejoint la famille avec un code | ⚪ À faire |
-| L3 | Publication et mur | Publier depuis un téléphone et voir le post | ⚪ À faire |
+| L2 | Comptes et famille | Un 2e compte rejoint la famille avec un code | ✅ Terminé (`v0.0.3`) |
+| L3 | Publication et mur | Publier depuis un téléphone et voir le post | ✅ Terminé (`v0.0.4`) |
 | L4 | Gazette PDF | Un PDF A4 lisible et imprimable | ⚪ À faire |
 | L5 | PWA et recette | 1 ou 2 proches publient sans aide | ⚪ À faire |
 | L6 | Livraison | Gazette n°1 offerte le 25 décembre | ⚪ À faire |
 
+Cahiers de recette : [L2](docs/recette-l2.md) · [L3](docs/recette-l3.md)
+
 La phase 2 (janvier à mars 2027) ajoutera le bouclage automatique, les commentaires, une gazette plus soignée, l'envoi postal, des tests de l'interface et des sauvegardes automatiques.
+
+## Ce que fait l'appli
+
+- **Compte** : inscription par e-mail et mot de passe, confirmation d'adresse, mot de passe oublié, profil avec photo
+- **Famille** : créer sa famille ou en rejoindre une avec un code ou un lien d'invitation (2 familles au maximum), gérer les membres
+- **Publier** : prendre une photo sur le moment ou la choisir dans la galerie, ajouter une légende (300 caractères). La photo est réduite et nettoyée (sens, position GPS) dans le téléphone avant l'envoi
+- **Le mur** : le numéro du mois (« Décembre n°3 »), la jauge du numéro avant le bouclage, une bande de vignettes par jour, puis le fil des posts ; navigation vers les numéros précédents
+- **Modifier et modérer** : l'auteur modifie sa légende ou supprime son post ; un gestionnaire peut retirer le post d'un membre
+- **Installable** : l'appli s'ajoute à l'écran d'accueil du téléphone, avec son icône
 
 ## Stack
 
@@ -51,6 +62,7 @@ Les données d'une famille ne sont visibles que par ses membres. Cette règle es
 
 ![Maquette et zonning V1](docs/maquettes/maquette-zonning-v1.png)
 
+- [Maquettes des écrans (Figma)](https://www.figma.com/design/uerLcLXXuepZ1fMoN5z7kN/P-tit-News-%E2%80%94-Zoning-V1) : zoning V1, comptes et famille (L2), publication et mur (L3)
 - [Arborescence et userflows (FigJam)](https://www.figma.com/board/UIlXujBLGJnTejarBjPxFC/P-tit-News-%E2%80%94-Arborescence-et-userflows?node-id=0-1&t=4zIVP7BF0jkZP4k9-1)
 
 Direction visuelle : fond « papier » crème, accent terracotta, titres en Fraunces et textes en DM Sans. Inspirations : Retro (titre éditorial du numéro, bande de vignettes) et Instagram (fil de grandes photos, barre d'onglets). Toutes les données des maquettes sont fictives.
@@ -59,7 +71,12 @@ Direction visuelle : fond « papier » crème, accent terracotta, titres en Frau
 
 ```
 app/                    Pages et composants de l'appli (Next.js)
+app/(appli)/            Écrans avec la barre d'onglets : mur, famille, profil
+app/publier/            Écran Publier
+components/             Composants partagés (barre d'onglets, boutons, fenêtres…)
+lib/                    Supabase, famille active, photos, calculs de mois
 lib/database.types.ts   Types TypeScript générés depuis la base
+public/icones/          Icônes de l'appli installée
 supabase/migrations/    Structure de la base, migration par migration
 supabase/tests/         Données de test et tests de sécurité RLS
 docs/                   Documentation et maquettes
