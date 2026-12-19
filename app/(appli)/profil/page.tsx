@@ -6,7 +6,6 @@ import { createClient } from "@/lib/supabase/server";
 import { lireFamilleActive } from "@/lib/famille-active";
 import { urlsAvatars } from "@/lib/avatars";
 import { ouvrirFamille } from "@/lib/actions/famille";
-import { BoutonRetour } from "@/components/ui/BoutonRetour";
 import { BoutonDeconnexion } from "@/components/BoutonDeconnexion";
 import { PhotoProfil } from "./PhotoProfil";
 import { FormulairePrenom } from "./FormulairePrenom";
@@ -15,8 +14,7 @@ export const metadata = { title: "Profil – P'tit News" };
 
 export default function ProfilPage() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-5 px-6 pb-6 pt-4">
-      <BoutonRetour href="/" label="Retour à l'accueil" />
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-5 px-6 pb-6 pt-6">
       <Suspense fallback={<Squelette />}>
         <ContenuProfil />
       </Suspense>

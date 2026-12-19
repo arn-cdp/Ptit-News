@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, DM_Sans } from "next/font/google";
 import "./globals.css";
 
@@ -17,6 +17,12 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: "P'tit News",
   description: "Le petit journal de la famille.",
+};
+
+// viewport-fit=cover : permet d'utiliser env(safe-area-inset-*) pour l'encoche de l'iPhone
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: "#FBF6EE",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

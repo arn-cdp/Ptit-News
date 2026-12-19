@@ -42,7 +42,7 @@ Les données d'une famille ne sont visibles que par ses membres. Cette règle es
 - Photos dans des espaces de stockage **privés**, consultés par liens temporaires
 - Codes d'invitation tirés au hasard cryptographique, avec une **limite anti-force brute**
 - Adresses des destinataires de la gazette réservées aux gestionnaires
-- **27 tests automatiques** de sécurité, rejoués après chaque migration
+- **31 tests automatiques** de sécurité, rejoués après chaque migration
 - Revue du Security Advisor de Supabase : 0 erreur, chaque remarque traitée ou justifiée
 
 👉 Détails, schéma et tests : [docs/database.md](docs/database.md)

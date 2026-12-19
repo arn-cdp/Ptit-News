@@ -189,7 +189,22 @@ tests as (
          $q$select count(*) from public.families$q$),
 
     (27, 'anon', 'Un visiteur peut appeler ping (anti-pause)', 'pong',
-         $q$select public.ping()$q$)
+         $q$select public.ping()$q$),
+
+    -- ---------- POSTS : ajouts du L3 (#53) ----------
+    (28, 'test-b@exemple.com', 'Bruno ne peut pas changer la photo de son post', 'ERREUR 42501',
+         $q$update public.posts set photo_path = photo_path where author_id = auth.uid()$q$),
+
+    (29, 'test-b@exemple.com', 'Bruno ne peut pas déplacer son post dans une autre famille', 'ERREUR 42501',
+         format($q$update public.posts set family_id = %L where author_id = auth.uid()$q$, f2)),
+
+    (30, 'test-b@exemple.com', 'Bruno ne peut pas publier au nom d''Alice', 'ERREUR 42501',
+         format($q$insert into public.posts (family_id, author_id, caption, photo_path)
+                   values (%L, %L, 'Usurpation', %L)$q$, f1, alice, f1 || '/usurpation.jpg')),
+
+    (31, 'test-b@exemple.com', 'Une photo hors du dossier de la famille est refusée', 'ERREUR 23514',
+         format($q$insert into public.posts (family_id, caption, photo_path)
+                   values (%L, 'Mauvais dossier', %L)$q$, f1, f2 || '/ailleurs.jpg'))
 
   ) as t(n, qui, test, attendu, requete)
 )

@@ -159,11 +159,13 @@ L'offre gratuite de Supabase met en pause un projet inactif pendant 7 jours. Le 
 Deux scripts, à lancer dans le **SQL Editor** de Supabase :
 
 1. [`supabase/tests/seed_test_data.sql`](../supabase/tests/seed_test_data.sql) prépare le décor : 3 comptes, 2 familles, un post et une photo. Il peut être relancé sans risque.
-2. [`supabase/tests/rls_checks.sql`](../supabase/tests/rls_checks.sql) lance **27 tests** : il se fait passer pour chaque utilisateur, tente une action autorisée ou interdite, note le résultat, puis annule tout.
+2. [`supabase/tests/rls_checks.sql`](../supabase/tests/rls_checks.sql) lance **31 tests** : il se fait passer pour chaque utilisateur, tente une action autorisée ou interdite, note le résultat, puis annule tout.
 
 **Prérequis :** créer `test-a@exemple.com`, `test-b@exemple.com` et `test-c@exemple.com` dans *Authentication → Users* (avec *Auto Confirm*), puis déposer une image dans le dossier de « Famille Un » du bucket `photos`.
 
 Les tests couvrent les cinq tables, le stockage et le visiteur non connecté. Ils incluent des **contrôles positifs** (une action autorisée doit réussir), pour s'assurer que les refus sont de vrais refus et pas des erreurs de mise en place.
+
+Tests des posts ajoutés au L3 (n°28 à 31) : changer la photo ou la famille d'un post, publier au nom de quelqu'un d'autre, ranger une photo hors du dossier de sa famille. Les autres cas demandés par l'issue #53 étaient déjà couverts : modifier la légende d'un autre (n°6), déposer une photo chez une autre famille (n°25), un gestionnaire supprime le post d'un membre (n°8), un membre supprime le post d'un autre (n°7).
 
 **À relancer après chaque nouvelle migration.**
 

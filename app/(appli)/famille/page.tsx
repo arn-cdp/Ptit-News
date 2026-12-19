@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
-import Link from "next/link";
 import { Info, Plus } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { lireFamilleActive } from "@/lib/famille-active";
@@ -17,7 +16,7 @@ export const metadata = { title: "Famille – P'tit News" };
 
 export default function FamillePage() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-5 px-6 pb-6 pt-6">
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-5 px-6 pb-6 pt-6">
       <Suspense fallback={<Squelette />}>
         <ContenuFamille />
       </Suspense>
@@ -126,11 +125,6 @@ async function ContenuFamille() {
 
       {/* Issue 16 : quitter la famille */}
       <BoutonQuitter idFamille={active.id} nomFamille={active.nom} bloque={raisonBlocage} />
-
-      {/* Provisoire, en attendant la barre d'onglets */}
-      <Link href="/" className="text-center text-sm font-semibold text-terracotta">
-        Retour à l’accueil
-      </Link>
     </>
   );
 }
