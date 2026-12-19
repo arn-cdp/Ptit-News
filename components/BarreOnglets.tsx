@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Newspaper, Plus, Users, CircleUser, type LucideIcon } from "lucide-react";
+import { BookOpen, Plus, Users, User, type LucideIcon } from "lucide-react";
 
 type Onglet = { href: string; label: string; icone: LucideIcon };
 
-const ONGLETS_GAUCHE: Onglet[] = [{ href: "/", label: "Gazette", icone: Newspaper }];
+const GAZETTE: Onglet = { href: "/", label: "Gazette", icone: BookOpen };
 const ONGLETS_DROITE: Onglet[] = [
   { href: "/famille", label: "Famille", icone: Users },
-  { href: "/profil", label: "Profil", icone: CircleUser },
+  { href: "/profil", label: "Profil", icone: User },
 ];
 
 // « / » ne doit être actif que sur l'accueil, les autres aussi sur leurs sous-pages
@@ -17,7 +17,7 @@ function estActif(chemin: string, href: string) {
   return href === "/" ? chemin === "/" : chemin === href || chemin.startsWith(href + "/");
 }
 
-// Barre d'onglets fixée en bas des écrans de l'appli connectée
+// Barre d'onglets flottante, noire, en bas des écrans de l'appli connectée (maquette Figma)
 export function BarreOnglets() {
   const chemin = usePathname();
 
@@ -28,37 +28,42 @@ export function BarreOnglets() {
         key={href}
         href={href}
         aria-current={actif ? "page" : undefined}
-        className={`flex flex-1 flex-col items-center gap-1 py-2 text-[11px] font-semibold ${
-          actif ? "text-terracotta" : "text-nav-inactif"
+        className={`flex min-w-11 flex-col items-center gap-[3px] text-[10px] ${
+          actif ? "font-semibold text-papier" : "font-medium text-nav-inactif"
         }`}
       >
-        <Icone aria-hidden className="size-6" strokeWidth={actif ? 2.4 : 2} />
+        <Icone aria-hidden className="size-[22px]" strokeWidth={actif ? 2.2 : 1.85} />
         {label}
       </Link>
     );
   };
 
   return (
-    <nav
-      aria-label="Navigation principale"
-      className="fixed inset-x-0 bottom-0 z-10 border-t border-ligne bg-carte pb-[env(safe-area-inset-bottom)]"
-    >
-      <div className="mx-auto flex max-w-md items-center px-4">
-        {ONGLETS_GAUCHE.map(lien)}
+    <>
+      {/* Fondu pour que le contenu passe doucement sous la barre */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-10 h-[140px] bg-gradient-to-t from-papier via-papier/80 to-transparent"
+      />
+      <nav
+        aria-label="Navigation principale"
+        className="fixed inset-x-6 bottom-[max(26px,env(safe-area-inset-bottom))] z-20 mx-auto max-w-[400px]"
+      >
+        <div className="flex h-[68px] items-center justify-between rounded-[34px] bg-encre px-3.5 shadow-[0_10px_28px_rgba(0,0,0,0.18)]">
+          {lien(GAZETTE)}
 
-        {/* Bouton central : publier un souvenir */}
-        <div className="flex flex-1 justify-center">
+          {/* Bouton central : publier un souvenir */}
           <Link
             href="/publier"
             aria-label="Publier une photo"
-            className="flex size-14 -translate-y-3 items-center justify-center rounded-full bg-terracotta text-white shadow-[0_6px_16px_rgba(217,85,59,0.35)]"
+            className="flex size-[52px] items-center justify-center rounded-full bg-terracotta text-white"
           >
-            <Plus aria-hidden className="size-7" strokeWidth={2.6} />
+            <Plus aria-hidden className="size-[26px]" strokeWidth={2.7} />
           </Link>
-        </div>
 
-        {ONGLETS_DROITE.map(lien)}
-      </div>
-    </nav>
+          {ONGLETS_DROITE.map(lien)}
+        </div>
+      </nav>
+    </>
   );
 }

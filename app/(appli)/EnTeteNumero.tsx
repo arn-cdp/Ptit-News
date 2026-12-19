@@ -4,8 +4,8 @@ import { SelecteurFamille } from "@/components/SelecteurFamille";
 import type { FamilleMembre } from "@/lib/famille-active";
 import { decaler, ecart, nomMois } from "@/lib/mois";
 
-// En-tête du mur : famille, « Gazette n°X », mois et flèches (issue #49).
-// N°1 = mois de création de la famille.
+// En-tête du mur (maquette Figma) : sélecteur de famille, « Décembre n°3 »,
+// flèches vers les mois voisins (issue #49). N°1 = mois de création de la famille.
 export function EnTeteNumero({
   familles,
   idActive,
@@ -24,36 +24,45 @@ export function EnTeteNumero({
   const numero = ecart(premier, mois) + 1;
   const precedent = mois !== premier ? decaler(mois, -1) : null;
   const suivant = mois !== courant ? decaler(mois, 1) : null;
+  // L'année n'apparaît que pour un mois d'une autre année
+  const titre = nomMois(mois, mois.slice(0, 4) !== courant.slice(0, 4));
 
   // Le mois en cours a l'adresse « / », les autres « /?mois=2026-11 »
   const lien = (m: string) => (m === courant ? "/" : `/?mois=${m}`);
   const fleche = "flex size-10 items-center justify-center rounded-full border border-ligne bg-carte";
 
   return (
-    <header className="flex flex-col gap-1">
-      <SelecteurFamille familles={familles} idActive={idActive} />
-      <p className="text-[15px] font-semibold text-doux">{nomFamille}</p>
-      <h1 className="font-titre text-[40px] leading-tight font-semibold">Gazette n°{numero}</h1>
+    <header className="flex items-end justify-between gap-3">
+      <div className="flex min-w-0 flex-col gap-0.5">
+        <SelecteurFamille familles={familles} idActive={idActive} libelle={nomFamille} />
+        <h1 className="flex flex-wrap items-baseline gap-x-1.5">
+          <span className="font-titre text-[clamp(32px,9.6vw,40px)] leading-[1.05] font-semibold tracking-[-0.02em] whitespace-nowrap first-letter:uppercase">
+            {titre}
+          </span>
+          <span className="font-titre text-2xl font-semibold text-terracotta italic">n°{numero}</span>
+        </h1>
+      </div>
 
-      <div className="mt-1 flex items-center justify-between gap-3">
+      <nav aria-label="Numéros de la gazette" className="flex shrink-0 gap-1.5">
         {precedent ? (
           <Link href={lien(precedent)} aria-label={`Mois précédent : ${nomMois(precedent)}`} className={fleche}>
-            <ChevronLeft aria-hidden className="size-5" />
+            <ChevronLeft aria-hidden className="size-5" strokeWidth={1.7} />
           </Link>
         ) : (
-          <span aria-hidden className="size-10" />
+          <span aria-hidden className={`${fleche} opacity-40`}>
+            <ChevronLeft className="size-5" strokeWidth={1.7} />
+          </span>
         )}
-
-        <p className="text-[17px] font-semibold first-letter:uppercase">{nomMois(mois)}</p>
-
         {suivant ? (
           <Link href={lien(suivant)} aria-label={`Mois suivant : ${nomMois(suivant)}`} className={fleche}>
-            <ChevronRight aria-hidden className="size-5" />
+            <ChevronRight aria-hidden className="size-5" strokeWidth={1.7} />
           </Link>
         ) : (
-          <span aria-hidden className="size-10" />
+          <span aria-hidden className={`${fleche} opacity-40`}>
+            <ChevronRight className="size-5" strokeWidth={1.7} />
+          </span>
         )}
-      </div>
+      </nav>
     </header>
   );
 }

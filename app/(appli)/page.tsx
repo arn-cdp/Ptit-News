@@ -6,9 +6,11 @@ import { createClient } from "@/lib/supabase/server";
 import { lireFamilleActive } from "@/lib/famille-active";
 import { urlsPhotos } from "@/lib/photos";
 import { urlsAvatars } from "@/lib/avatars";
-import { ecart, lireMois, moisCourant, moisDe, premierJour } from "@/lib/mois";
+import { avancementMois, ecart, etiquetteJour, jourDe, lireMois, moisCourant, moisDe, premierJour } from "@/lib/mois";
 import { EnTeteNumero } from "./EnTeteNumero";
 import { CartePost } from "./CartePost";
+import { BandeDuMois, type JourBande } from "./BandeDuMois";
+import { JaugeNumero } from "./JaugeNumero";
 
 type Props = { searchParams: Promise<{ [cle: string]: string | string[] | undefined }> };
 
@@ -58,6 +60,27 @@ async function Mur({ searchParams }: Props) {
 
   const maintenant = new Date();
   const estGestionnaire = active.role === "admin";
+  const enCours = mois === courant;
+  const { joursRestants, part } = avancementMois(mois, maintenant);
+
+  // Bande du mois : un jour par vignette (la photo la plus récente du jour), du plus ancien au plus récent.
+  // Le premier post de chaque jour dans le fil porte l'ancre « jour-AAAA-MM-JJ ».
+  const ancres = new Map<string, string>(); // jour → id du premier post du jour dans le fil
+  for (const p of posts) {
+    const jour = jourDe(p.created_at);
+    if (!ancres.has(jour)) ancres.set(jour, p.id);
+  }
+  const jours: JourBande[] = [...ancres]
+    .map(([jour, idPost]) => {
+      const post = posts.find((p) => p.id === idPost);
+      return {
+        jour,
+        etiquette: etiquetteJour(jour),
+        url: post ? (photos.get(post.photo_path) ?? null) : null,
+      };
+    })
+    .reverse();
+  const premiersDuJour = new Map([...ancres].map(([jour, idPost]) => [idPost, jour]));
 
   return (
     <>
@@ -70,35 +93,44 @@ async function Mur({ searchParams }: Props) {
         courant={courant}
       />
 
+      <JaugeNumero nbSouvenirs={posts.length} joursRestants={joursRestants} part={part} enCours={enCours} />
+
       {error ? (
         <p role="alert" className="rounded-2xl bg-terracotta-clair p-3.5 text-[13px]">
           Les souvenirs n’ont pas pu être chargés. Vérifie ta connexion, puis recharge la page.
         </p>
       ) : posts.length === 0 ? (
-        <MurVide moisEnCours={mois === courant} />
+        <MurVide moisEnCours={enCours} />
       ) : (
-        <ul className="flex flex-col gap-6">
-          {posts.map((post) => {
-            const prenom = post.profiles?.first_name || "Sans prénom";
-            const estAuteur = post.author_id === uid;
-            return (
-              <li key={post.id}>
-                <CartePost
-                  idPost={post.id}
-                  idAuteur={post.author_id}
-                  prenom={prenom}
-                  urlAvatar={post.profiles?.avatar_path ? avatars.get(post.profiles.avatar_path) : null}
-                  urlPhoto={photos.get(post.photo_path) ?? null}
-                  legende={post.caption}
-                  date={post.created_at}
-                  maintenant={maintenant}
-                  estAuteur={estAuteur}
-                  peutSupprimer={estAuteur || estGestionnaire}
-                />
-              </li>
-            );
-          })}
-        </ul>
+        <>
+          <BandeDuMois jours={jours} ajouter={enCours} />
+          <ul className="flex flex-col gap-7">
+            {posts.map((post) => {
+              const prenom = post.profiles?.first_name || "Sans prénom";
+              const estAuteur = post.author_id === uid;
+              return (
+                <li
+                  key={post.id}
+                  id={premiersDuJour.has(post.id) ? `jour-${premiersDuJour.get(post.id)}` : undefined}
+                  className="scroll-mt-6"
+                >
+                  <CartePost
+                    idPost={post.id}
+                    idAuteur={post.author_id}
+                    prenom={prenom}
+                    urlAvatar={post.profiles?.avatar_path ? avatars.get(post.profiles.avatar_path) : null}
+                    urlPhoto={photos.get(post.photo_path) ?? null}
+                    legende={post.caption}
+                    date={post.created_at}
+                    maintenant={maintenant}
+                    estAuteur={estAuteur}
+                    peutSupprimer={estAuteur || estGestionnaire}
+                  />
+                </li>
+              );
+            })}
+          </ul>
+        </>
       )}
     </>
   );

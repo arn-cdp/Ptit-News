@@ -8,9 +8,11 @@ import type { FamilleMembre } from "@/lib/famille-active";
 export function SelecteurFamille({
   familles,
   idActive,
+  libelle,
 }: {
   familles: FamilleMembre[];
   idActive: string;
+  libelle?: string; // texte affiché à la place de « Ta famille » / « Tes familles »
 }) {
   const [ouvert, setOuvert] = useState(false);
   const [enCours, demarrer] = useTransition();
@@ -33,11 +35,11 @@ export function SelecteurFamille({
     };
   }, [ouvert]);
 
-  const etiquette = "text-[11px] font-semibold uppercase tracking-[0.08em] text-doux";
+  const etiquette = "text-[11px] font-semibold uppercase tracking-[0.12em] text-doux";
 
   // Une seule famille : simple étiquette, pas de menu
   if (familles.length < 2) {
-    return <p className={etiquette}>Ta famille</p>;
+    return <p className={etiquette}>{libelle ?? "Ta famille"}</p>;
   }
 
   function choisir(id: string) {
@@ -56,7 +58,7 @@ export function SelecteurFamille({
         aria-controls="menu-familles"
         className={`flex items-center gap-1 ${etiquette}`}
       >
-        Tes familles
+        {libelle ?? "Tes familles"}
         <ChevronDown aria-hidden className={`size-3.5 transition-transform ${ouvert ? "rotate-180" : ""}`} />
       </button>
 

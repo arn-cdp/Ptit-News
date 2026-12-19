@@ -53,8 +53,25 @@ export function nomMois(mois: string, avecAnnee = true) {
 }
 
 // Le jour (AAAA-MM-JJ) d'une date, à Paris
-function jourDe(date: Date) {
-  return new Intl.DateTimeFormat("fr-CA", { timeZone: FUSEAU }).format(date);
+export function jourDe(date: Date | string) {
+  return new Intl.DateTimeFormat("fr-CA", { timeZone: FUSEAU }).format(new Date(date));
+}
+
+// « 2026-12-12 » → « Ven. 12 » (vignettes de la bande du mois)
+export function etiquetteJour(jour: string) {
+  const [a, m, j] = jour.split("-").map(Number);
+  const nom = new Intl.DateTimeFormat("fr-FR", { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(a, m - 1, j)));
+  return `${nom.charAt(0).toUpperCase()}${nom.slice(1)} ${j}`;
+}
+
+// Où en est le mois : jours avant le bouclage (fin du mois) et part écoulée (0 à 1).
+// Un mois passé est bouclé : 0 jour, part 1.
+export function avancementMois(mois: string, maintenant = new Date()) {
+  if (mois !== moisDe(maintenant)) return { joursRestants: 0, part: 1 };
+  const [a, m] = mois.split("-").map(Number);
+  const total = new Date(Date.UTC(a, m, 0)).getUTCDate();
+  const jour = Number(jourDe(maintenant).slice(8, 10));
+  return { joursRestants: total - jour, part: jour / total };
 }
 
 // « à l'instant », « il y a 5 min », « il y a 2 h », « hier », « 12 déc. »

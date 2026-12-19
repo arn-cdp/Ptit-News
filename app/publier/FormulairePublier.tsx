@@ -1,7 +1,7 @@
 "use client";
 
 import { startTransition, useEffect, useRef, useState } from "react";
-import { ImagePlus, CircleAlert, RefreshCw } from "lucide-react";
+import { ImagePlus, CircleAlert, Camera, Images } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { BUCKET_PHOTOS, cheminPhoto } from "@/lib/photos";
 import { compresserPhoto, ErreurPhoto } from "@/lib/photos/compresser";
@@ -156,37 +156,60 @@ export function FormulairePublier({ idFamille }: { idFamille: string }) {
 
   return (
     <form onSubmit={publier} noValidate className="flex flex-1 flex-col gap-4">
-      {/* Photo : cadre vide ou aperçu */}
+      {/* Photo : cadre vide ou aperçu (toucher le cadre ouvre la galerie) */}
       <label
-        htmlFor="photo"
+        htmlFor="photo-galerie"
         className={`relative flex cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-3xl ${
-          apercu ? "bg-carte" : "aspect-[4/5] border-[1.5px] border-dashed border-ligne bg-carte"
+          apercu ? "bg-carte" : "aspect-[4/3] border-[1.5px] border-dashed border-ligne bg-carte"
         } ${envoi ? "pointer-events-none" : ""}`}
       >
         {apercu ? (
-          <>
-            {/* Aperçu local de la photo compressée */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={apercu} alt="Aperçu de la photo choisie" className="max-h-[60dvh] w-full object-contain" />
-            <span className="absolute right-3 bottom-3 flex items-center gap-1.5 rounded-full bg-carte/90 px-3 py-1.5 text-[13px] font-semibold">
-              <RefreshCw aria-hidden className="size-4" />
-              Changer
-            </span>
-          </>
+          // Aperçu local de la photo compressée
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={apercu} alt="Aperçu de la photo choisie" className="max-h-[55dvh] w-full object-contain" />
         ) : (
           <>
             <span className="flex size-16 items-center justify-center rounded-full bg-terracotta-clair text-terracotta">
               <ImagePlus aria-hidden className="size-8" />
             </span>
             <span className="text-[15px] font-semibold">
-              {preparation ? "Préparation de la photo…" : "Choisir une photo"}
+              {preparation ? "Préparation de la photo…" : "Ajoute une photo"}
             </span>
-            <span className="text-[13px] text-doux">Depuis l’appareil photo ou la galerie</span>
+            <span className="px-6 text-center text-[13px] text-doux">
+              Prends-la maintenant ou choisis-la dans ta galerie
+            </span>
           </>
         )}
       </label>
+
+      {/* Deux sources : l'appareil photo (capture) ou la galerie */}
+      <div className={`flex gap-2.5 ${envoi || preparation ? "pointer-events-none opacity-55" : ""}`}>
+        <label
+          htmlFor="photo-appareil"
+          className="flex h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-[16px] bg-terracotta text-sm font-semibold text-white"
+        >
+          <Camera aria-hidden className="size-[18px]" />
+          {apercu ? "Reprendre" : "Prendre une photo"}
+        </label>
+        <label
+          htmlFor="photo-galerie"
+          className="flex h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-[16px] border-[1.5px] border-ligne bg-carte text-sm font-semibold"
+        >
+          <Images aria-hidden className="size-[18px]" />
+          {apercu ? "Changer" : "Galerie"}
+        </label>
+      </div>
       <input
-        id="photo"
+        id="photo-appareil"
+        type="file"
+        accept="image/*"
+        capture="environment"
+        onChange={choisir}
+        disabled={envoi || preparation}
+        className="sr-only"
+      />
+      <input
+        id="photo-galerie"
         type="file"
         accept="image/*"
         onChange={choisir}

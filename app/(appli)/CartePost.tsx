@@ -29,7 +29,7 @@ export function CartePost({
 }) {
   return (
     <article className="flex flex-col gap-3">
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2.5">
         <Avatar id={idAuteur} prenom={prenom} url={urlAvatar} />
         <div className="flex flex-1 flex-col">
           <span className="text-[15px] font-semibold">{prenom}</span>
@@ -50,7 +50,7 @@ export function CartePost({
 
       <PhotoPost url={urlPhoto} alt={`Photo publiée par ${prenom}`} />
 
-      <p className="leading-relaxed break-words whitespace-pre-line">{legende}</p>
+      <p className="text-[15px] leading-[1.4] break-words whitespace-pre-line">{legende}</p>
     </article>
   );
 }
