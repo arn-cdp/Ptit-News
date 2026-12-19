@@ -1,12 +1,11 @@
 "use server";
 
-import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { lireFamilleActive } from "@/lib/famille-active";
 import { BUCKET_PHOTOS, cheminPhoto } from "@/lib/photos";
 
-export type ResultatPublication = { ok: false; message: string };
+export type ResultatPublication = { ok: true } | { ok: false; message: string };
 
 const FORMAT_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -55,7 +54,7 @@ export async function publierPost(donnees: {
     return echec("La publication n’a pas marché. Réessaie dans un instant.");
   }
 
-  // 4. Retour au mur, avec le nouveau post en haut
+  // 4. Le mur sera à jour ; c'est le formulaire qui y retourne, après s'être vidé
   revalidatePath("/");
-  redirect("/");
+  return { ok: true };
 }

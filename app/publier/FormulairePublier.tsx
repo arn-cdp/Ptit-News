@@ -1,6 +1,7 @@
 "use client";
 
-import { startTransition, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { ImagePlus, CircleAlert, Camera, Images } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { BUCKET_PHOTOS, cheminPhoto } from "@/lib/photos";
@@ -64,6 +65,7 @@ function messageEnvoi(erreur: { message?: string; status?: number; statusCode?: 
 }
 
 export function FormulairePublier({ idFamille }: { idFamille: string }) {
+  const router = useRouter();
   const [photo, setPhoto] = useState<Blob | null>(null);
   const [apercu, setApercu] = useState<string | null>(null);
   const [legende, setLegende] = useState("");
@@ -71,26 +73,6 @@ export function FormulairePublier({ idFamille }: { idFamille: string }) {
   const [envoi, setEnvoi] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
   const enCours = useRef(false); // empêche un double envoi, même très rapide
-  const publie = useRef(false); // le post a été créé : repartir d'un formulaire vierge
-
-  // Next.js garde l'écran en mémoire quand on le quitte (Activity) : après une
-  // publication réussie, on le vide au moment où il se cache, pour que le
-  // prochain « + » ouvre un formulaire vierge. Un brouillon non publié est gardé.
-  // (Vérifié aussi au retour de l'écran, au cas où il s'est caché avant la fin de l'envoi.)
-  useLayoutEffect(() => {
-    function vider() {
-      if (!publie.current) return;
-      publie.current = false;
-      enCours.current = false;
-      setPhoto(null);
-      setApercu(null);
-      setLegende("");
-      setErreur(null);
-      setEnvoi(false);
-    }
-    vider();
-    return vider;
-  }, []);
 
   // À l'ouverture : nettoyer les photos d'un envoi interrompu
   useEffect(() => {
@@ -152,13 +134,21 @@ export function FormulairePublier({ idFamille }: { idFamille: string }) {
       return;
     }
 
-    // 2. Création du post. En cas de succès, le serveur renvoie vers le mur
-    //    (le bouton reste sur « Envoi… » pendant le changement de page).
+    // 2. Création du post, puis retour au mur
     startTransition(async () => {
       try {
         const resultat = await publierPost({ idPost, idFamille, legende });
-        if (!resultat) {
-          publie.current = true; // redirection vers le mur en cours
+        if (resultat.ok) {
+          ecrireEnAttente(lireEnAttente().filter((c) => c !== chemin));
+          // Next.js garde cet écran en mémoire (Activity) : on le vide pour que
+          // le prochain « + » ouvre un formulaire vierge
+          router.push("/");
+          setPhoto(null);
+          setApercu(null);
+          setLegende("");
+          setErreur(null);
+          setEnvoi(false);
+          enCours.current = false;
           return;
         }
         // Refus : le serveur a déjà supprimé la photo
