@@ -1,5 +1,7 @@
 # P'tit News
 
+<img src="docs/images/logo/ptitnews-logo-horizontal.svg" alt="P'tit News" width="320">
+
 > La gazette de la famille : chacun publie messages et photos depuis son téléphone, et ça devient un petit journal papier imprimé pour les grands-parents.
 
 Projet personnel, mené en *build in public*, piloté par lots, avec des jalons et des critères de réception.

@@ -127,8 +127,15 @@ Les fonctions sensibles sont en `security definer` avec `search_path = ''`, pour
 | `handle_new_user()` exécutable via l'API | Corrigé : droit d'exécution retiré (c'est une fonction de trigger). |
 | `is_member`, `is_admin`, `shares_family_with` exécutables via l'API | Corrigé : déplacées dans le schéma `private`. |
 | `create_family`, `join_family`, `regenerate_invite_code` exécutables par les utilisateurs connectés | Voulu : ce sont les actions de l'appli. Chacune vérifie elle-même les droits. |
-| *Leaked Password Protection Disabled* | Sans objet : connexion par code e-mail, sans mot de passe. |
+| *Leaked Password Protection Disabled* | Au L1 : sans objet (pas encore de mot de passe). Depuis le L2 la connexion se fait par mot de passe : voir la revue L2 ci-dessous. |
 | *RLS Enabled No Policy* sur `failed_join_attempts` | Voulu : table fermée à tous, alimentée uniquement par `join_family()`. |
+
+### Revue du Security Advisor (L2)
+
+| Remarque | Décision |
+| --- | --- |
+| `leave_family`, `remove_member`, `set_member_role` exécutables par les utilisateurs connectés | Voulu, comme au L1 : ce sont les actions de la page Famille. Chacune vérifie elle-même les droits (19 tests dans `member_management.sql`). |
+| *Leaked Password Protection Disabled* | Accepté pour la V1 : 8 caractères minimum et limite de tentatives côté Supabase. À activer si le projet passe à une offre qui la propose. |
 
 **Anti-force brute :** `join_family()` refuse de continuer après 5 codes faux en 15 minutes. Les essais ratés sont enregistrés sans lever d'erreur, sinon l'annulation de la transaction effacerait l'enregistrement.
 

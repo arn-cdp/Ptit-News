@@ -1,12 +1,13 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { Info } from "lucide-react";
+import { Info, Plus } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { lireFamilleActive } from "@/lib/famille-active";
 import { EnTeteFamille } from "@/components/EnTeteFamille";
 import { Avatar } from "@/components/ui/Avatar";
 import { Note } from "@/components/ui/Note";
+import { CarteChoix } from "@/components/ui/CarteChoix";
 import { CarteInvitation } from "./CarteInvitation";
 import { MenuMembre } from "./MenuMembre"; // Issue 16
 import { BoutonQuitter } from "./BoutonQuitter"; // Issue 16
@@ -25,7 +26,7 @@ export default function FamillePage() {
 }
 
 async function ContenuFamille() {
-  const { active } = await lireFamilleActive();
+  const { familles, active } = await lireFamilleActive();
   if (!active) redirect("/bienvenue");
 
   const supabase = await createClient();
@@ -112,6 +113,16 @@ async function ContenuFamille() {
           })}
         </ul>
       </section>
+
+      {/* Recette L2 : seul chemin vers une 2e famille (rejoindre ou créer) */}
+      {familles.length < 2 && (
+        <CarteChoix
+          href="/bienvenue"
+          icone={Plus}
+          titre="Ajouter une autre famille"
+          sousTitre="Rejoindre ou créer une 2e famille (2 au maximum)"
+        />
+      )}
 
       {/* Issue 16 : quitter la famille */}
       <BoutonQuitter idFamille={active.id} nomFamille={active.nom} bloque={raisonBlocage} />

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { Users, Plus, Info } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { TitreEcran } from "@/components/ui/TitreEcran";
+import { BoutonRetour } from "@/components/ui/BoutonRetour";
 import { CarteChoix } from "@/components/ui/CarteChoix";
 import { Note } from "@/components/ui/Note";
 import { BoutonDeconnexion } from "@/components/BoutonDeconnexion";
@@ -53,6 +54,9 @@ async function ContenuBienvenue() {
 
   return (
     <>
+      {/* Déjà dans une famille : on vient de la page Famille, on peut y revenir */}
+      {nbFamilles > 0 && <BoutonRetour href="/famille" label="Retour à la famille" />}
+
       <TitreEcran titre={prenom ? `Bonjour ${prenom}\u00a0!` : "Bonjour\u00a0!"} sousTitre={sousTitre} />
 
       {/* Invitation : la carte mène directement au code s'il est connu */}
