@@ -23,8 +23,8 @@ export function FormulaireRejoindre({ codeInitial = "" }: { codeInitial?: string
 
       {etat.complet && (
         <Note icone={Info} ton="alerte">
-          Tu fais déjà partie de 2 familles, le maximum. Quitte l’une d’elles depuis ton profil pour
-          rejoindre celle-ci.
+          Tu fais déjà partie de 2 familles, le maximum. Pour rejoindre celle-ci, quitte d’abord l’une
+          d’elles depuis sa page Famille.
         </Note>
       )}
 
