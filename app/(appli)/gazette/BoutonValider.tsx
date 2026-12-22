@@ -29,7 +29,8 @@ export function BoutonValider({ idGazette, nomDuMois }: { idGazette: string; nom
             Valider le numéro de {nomDuMois} ?
           </h2>
           <p className="text-[15px] leading-relaxed text-doux">
-            Il ne pourra plus être modifié, et toute la famille pourra le lire.
+            Il ne pourra plus être modifié. Le PDF à lire et celui pour l’imprimeur sont fabriqués, et toute la
+            famille pourra lire le numéro. Cela prend environ une minute.
           </p>
           {erreur && (
             <p role="alert" className="rounded-2xl bg-terracotta-clair p-3.5 text-[13px]">
@@ -37,7 +38,7 @@ export function BoutonValider({ idGazette, nomDuMois }: { idGazette: string; nom
             </p>
           )}
           <button type="button" onClick={valider} disabled={enCours} className="h-14 w-full rounded-[18px] bg-terracotta font-semibold text-white disabled:opacity-55">
-            {enCours ? "Validation…" : "Oui, valider"}
+            {enCours ? "Fabrication des PDF…" : "Oui, valider"}
           </button>
           <button type="button" onClick={() => setOuvert(false)} className="h-14 w-full rounded-[18px] border-[1.5px] border-ligne bg-carte font-semibold">
             Pas encore

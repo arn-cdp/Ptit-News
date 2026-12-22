@@ -23,40 +23,49 @@ export type Document = {
   css: string; // la feuille de style du numéro
   corps: string; // les <section class="page">…</section>
   format?: Format;
+  rogne?: number; // mm coupés sur chaque bord à l'export (version écran : A4 sans fond perdu)
 };
 
-// Polices incluses dans la fonction (voir outputFileTracingIncludes dans next.config.ts)
-const POLICES: Record<string, string> = {
-  "fraunces.woff2": "@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2",
-  "fraunces-italique.woff2": "@fontsource-variable/fraunces/files/fraunces-latin-full-italic.woff2",
-  "dm-sans.woff2": "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
-  "dm-sans-italique.woff2": "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-italic.woff2",
-  "caveat-400.woff2": "@fontsource/caveat/files/caveat-latin-400-normal.woff2",
-  "caveat-500.woff2": "@fontsource/caveat/files/caveat-latin-500-normal.woff2",
-  "caveat-600.woff2": "@fontsource/caveat/files/caveat-latin-600-normal.woff2",
-  "caveat-700.woff2": "@fontsource/caveat/files/caveat-latin-700-normal.woff2",
-};
-
-const CSS_POLICES = `
-@font-face{font-family:"Fraunces";src:url(${HOTE}/police/fraunces.woff2) format("woff2");font-weight:100 900;font-style:normal}
-@font-face{font-family:"Fraunces";src:url(${HOTE}/police/fraunces-italique.woff2) format("woff2");font-weight:100 900;font-style:italic}
-@font-face{font-family:"DM Sans";src:url(${HOTE}/police/dm-sans.woff2) format("woff2");font-weight:100 1000;font-style:normal}
-@font-face{font-family:"DM Sans";src:url(${HOTE}/police/dm-sans-italique.woff2) format("woff2");font-weight:100 1000;font-style:italic}
-@font-face{font-family:"Caveat";src:url(${HOTE}/police/caveat-400.woff2) format("woff2");font-weight:400}
-@font-face{font-family:"Caveat";src:url(${HOTE}/police/caveat-500.woff2) format("woff2");font-weight:500}
-@font-face{font-family:"Caveat";src:url(${HOTE}/police/caveat-600.woff2) format("woff2");font-weight:600}
-@font-face{font-family:"Caveat";src:url(${HOTE}/police/caveat-700.woff2) format("woff2");font-weight:700}`;
+// Polices incluses dans la fonction (voir outputFileTracingIncludes dans next.config.ts).
+// Fraunces et DM Sans en fichiers fixes, une graisse par fichier : Chromium les inclut alors
+// telles quelles dans le PDF (les polices variables y deviennent des « Type 3 », mal acceptées
+// par certains imprimeurs).
+const GRAISSES = [100, 200, 300, 400, 500, 600, 700, 800, 900];
+const FAMILLES = [
+  { nom: "Fraunces", paquet: "@fontsource/fraunces/files/fraunces", fichier: "fraunces", graisses: GRAISSES, italique: true },
+  { nom: "DM Sans", paquet: "@fontsource/dm-sans/files/dm-sans", fichier: "dm-sans", graisses: GRAISSES, italique: true },
+  { nom: "Caveat", paquet: "@fontsource/caveat/files/caveat", fichier: "caveat", graisses: [400, 500, 600, 700], italique: false },
+];
+const POLICES: Record<string, string> = {};
+const regles: string[] = [];
+for (const f of FAMILLES) {
+  for (const style of f.italique ? ["normal", "italic"] : ["normal"]) {
+    for (const g of f.graisses) {
+      const nom = `${f.fichier}-${g}-${style}.woff2`;
+      POLICES[nom] = `${f.paquet}-latin-${g}-${style}.woff2`;
+      regles.push(`@font-face{font-family:"${f.nom}";src:url(${HOTE}/police/${nom}) format("woff2");font-weight:${g};font-style:${style}}`);
+    }
+  }
+}
+const CSS_POLICES = regles.join("\n");
 
 const PX_PAR_MM = 96 / 25.4;
 
 // Le document complet : polices, format de page, puis le style et les pages du numéro
-export function assembler({ css, corps, format = FORMAT_IMPRIMEUR }: Document) {
+export function assembler({ css, corps, format = FORMAT_IMPRIMEUR, rogne = 0 }: Document) {
+  // Version rognée : chaque page est posée dans une feuille plus petite, décalée du fond perdu
+  const feuille = rogne
+    ? `.feuille{width:${format.largeur - 2 * rogne}mm;height:${format.hauteur - 2 * rogne}mm;overflow:hidden;position:relative;break-after:page}
+.feuille>.page{position:absolute;left:-${rogne}mm;top:-${rogne}mm;break-after:auto}`
+    : "";
+  if (rogne) corps = corps.replace(/<section class="page /g, '<div class="feuille"><section class="page ').replace(/<\/section>/g, "</section></div>");
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>${CSS_POLICES}
-@page{size:${format.largeur}mm ${format.hauteur}mm;margin:0}
+@page{size:${format.largeur - 2 * rogne}mm ${format.hauteur - 2 * rogne}mm;margin:0}
 *{box-sizing:border-box;margin:0}
 html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .page{width:${format.largeur}mm;height:${format.hauteur}mm;position:relative;overflow:hidden;break-after:page}
 img{display:block}
+${feuille}
 </style><style>${css}</style></head><body>${corps}</body></html>`;
 }
 

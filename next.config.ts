@@ -13,15 +13,15 @@ const nextConfig: NextConfig = {
     // L'écran La Gazette (composition) et ses sous-routes
     "/gazette": [
       "./node_modules/@sparticuz/chromium/bin/**",
-      "./node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-*.woff2",
-      "./node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-*.woff2",
+      "./node_modules/@fontsource/fraunces/files/fraunces-latin-*.woff2",
+      "./node_modules/@fontsource/dm-sans/files/dm-sans-latin-*.woff2",
       "./node_modules/@fontsource/caveat/files/caveat-latin-*-normal.woff2",
       "./docs/ref_gazette/numero-exemple.html",
     ],
     "/gazette/**": [
       "./node_modules/@sparticuz/chromium/bin/**",
-      "./node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-*.woff2",
-      "./node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-*.woff2",
+      "./node_modules/@fontsource/fraunces/files/fraunces-latin-*.woff2",
+      "./node_modules/@fontsource/dm-sans/files/dm-sans-latin-*.woff2",
       "./node_modules/@fontsource/caveat/files/caveat-latin-*-normal.woff2",
     ],
     "/gazette/essai": ["./docs/ref_gazette/numero-exemple.html", "./docs/ref_gazette/photos/**"],

@@ -17,7 +17,7 @@ export function pageDeSecours(page: PageHistoire, couleurs: Couleurs, theme?: Th
   const css = `&{background:${couleurs.fond};color:${couleurs.texte};font-family:"DM Sans",sans-serif}
 .cadre{position:absolute;left:18mm;right:18mm;top:20mm;bottom:28mm;display:grid;grid-template-columns:repeat(${colonnes},1fr);grid-auto-rows:1fr;gap:6mm}
 .bloc{min-height:0;display:flex;flex-direction:column;gap:2mm}
-.bloc img{width:100%;flex:1;min-height:0;object-fit:contain;object-position:center}
+.bloc img{width:100%;flex:1;min-height:0;object-fit:contain;object-position:center bottom}
 .leg{font-family:"Fraunces",serif;font-size:14pt;line-height:1.25}
 .sig{font-family:"Caveat",cursive;font-size:17pt;color:${couleurs.accent}}
 .titre{position:absolute;left:15mm;bottom:24mm;max-width:186mm;padding:4mm 6mm;background:${couleurs.fond};font-family:"Fraunces",serif;font-size:44pt;line-height:1.05;font-weight:600}

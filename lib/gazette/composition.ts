@@ -12,7 +12,8 @@ import { paletteDuNumero, type Couleur } from "./couleurs.ts";
 import { detourer } from "./detourage.ts";
 import { composerGroupe, composerStyle, dossier, groupes, type EntreePages, type PageEcrite } from "./etape-pages.ts";
 import { corrigerGroupe, relireNumero, type PageRendue } from "./etape-relecture.ts";
-import { rendreEtControler } from "./rendu.ts";
+import { documentDu, rendreEtControler } from "./rendu.ts";
+import { fabriquerPdf } from "./pdf.ts";
 import { pageDeSecours } from "./secours.ts";
 import { estBloquant, type Defaut } from "./controles.ts";
 import { ErreurIA } from "./ia.ts";
@@ -127,7 +128,7 @@ async function matiere(supabase: Client, g: Gazette) {
   const secours = (n: number) => pageDeSecours(plan.get(n)!, couleurs, histoire);
   const style = pagesDe(g).style!;
   const rendre = (pages: PageEcrite[]) => rendreEtControler({ style, pages, histoire, textes, fournir, secours });
-  return { entree, textes, rendre, secours, histoire };
+  return { entree, textes, rendre, secours, histoire, detourees };
 }
 
 // Rend les pages, dépose leurs images (nouvelle version de l'aperçu) et efface l'ancienne
@@ -295,4 +296,29 @@ export async function refaireUnePage(supabase: Client, g: Gazette, numero: numbe
   const a = await deposerApercu(supabase, g, rendues);
   const suite: PagesStockees = { ...pages, finales: essai, version: a.version, images: a.images, refaites: pages.refaites + 1 };
   return { ok: true as const, cout, modification: { pages: json(suite), defauts: json(a.defauts) } satisfies Modification };
+}
+
+// Les deux PDF du numéro, déposés dans le stockage avant la validation (après, le numéro
+// est figé et ses fichiers ne changent plus). Renvoie leurs chemins.
+export async function deposerPdf(supabase: Client, g: Gazette) {
+  const pages = pagesDe(g);
+  if (!pages.style || !pages.finales?.length) throw new ErreurComposition("Ce numéro n’a pas encore de pages.");
+  const { entree, textes, secours, histoire, detourees } = await matiere(supabase, g);
+  const { document, inconnues } = documentDu(pages.style, pages.finales, histoire.pages.length, textes, secours);
+  if (inconnues.length) throw new ErreurComposition("Une photo du numéro a été supprimée entre-temps : recompose le numéro.");
+  const { imprimeur, ecran } = await fabriquerPdf({
+    css: document.css,
+    corps: document.corps,
+    photos: entree.photos,
+    detourees,
+    une: histoire.photo_une,
+  });
+  const mois = moisDu(g);
+  const dossierG = dossierGazette(g.family_id, mois);
+  const chemins = { pdf_ecran: `${dossierG}/ptit-news-${mois}-ecran.pdf`, pdf_imprimeur: `${dossierG}/ptit-news-${mois}-imprimeur.pdf` };
+  await Promise.all([
+    deposer(supabase, chemins.pdf_ecran, ecran, "application/pdf"),
+    deposer(supabase, chemins.pdf_imprimeur, imprimeur, "application/pdf"),
+  ]);
+  return { chemins, tailles: { ecran: ecran.byteLength, imprimeur: imprimeur.byteLength } };
 }

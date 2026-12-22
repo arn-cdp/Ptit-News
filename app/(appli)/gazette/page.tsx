@@ -17,6 +17,7 @@ import { BoutonComposer } from "./BoutonComposer";
 import { BoutonValider } from "./BoutonValider";
 import { ApercuPages, type PageApercu } from "./ApercuPages";
 import { ChoixTheme, type ThemePropose } from "./ChoixTheme";
+import { FichiersNumero } from "./FichiersNumero";
 
 // Chaque étape de la composition est une Server Action de cette page : 300 s au plus (C10)
 export const maxDuration = 300;
@@ -90,6 +91,19 @@ async function Gazette({ searchParams }: Props) {
       textes: gazette.statut === "a_relire" ? textesDeLaPage(stockees.finales?.[i]?.html ?? "") : [],
     }));
   }
+  // Les PDF du numéro validé : adresses temporaires (1 h), le fichier imprimeur en téléchargement
+  let fichiers: { ecran: string; imprimeur: string; nomFichier: string } | null = null;
+  if (gazette?.statut === "valide" && gazette.pdf_ecran && gazette.pdf_imprimeur) {
+    const nom = `P’tit News n°${ecart(premier, mois) + 1} - ${nomDuMois}`;
+    const [ecran, imprimeur] = await Promise.all([
+      supabase.storage.from(BUCKET_GAZETTES).createSignedUrl(gazette.pdf_ecran, 3600),
+      supabase.storage.from(BUCKET_GAZETTES).createSignedUrl(gazette.pdf_imprimeur, 3600, { download: `${nom} - imprimeur.pdf` }),
+    ]);
+    if (ecran.data && imprimeur.data) {
+      fichiers = { ecran: ecran.data.signedUrl, imprimeur: imprimeur.data.signedUrl, nomFichier: `${nom}.pdf` };
+    }
+  }
+
   const restantes = COMPOSITIONS_MAX - (gazette?.compositions ?? 0);
   const autorisee = familleAutorisee(active.id);
   const etape = gazette ? etapeDe(gazette) : null;
@@ -208,6 +222,8 @@ async function Gazette({ searchParams }: Props) {
           {gazette.valide_le && ` le ${new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", timeZone: "Europe/Paris" }).format(new Date(gazette.valide_le))}`}
         </p>
       )}
+
+      {fichiers && <FichiersNumero {...fichiers} titre={`P’tit News · ${nomDuMois}`} />}
 
       {pages.length > 0 && gazette && (
         <ApercuPages

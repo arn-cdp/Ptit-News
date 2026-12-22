@@ -7,6 +7,8 @@ import { lireMois, premierJour } from "@/lib/mois";
 import {
   appliquerChoix,
   appliquerPages,
+  deposerPdf,
+  ErreurComposition,
   estCompositeur,
   etapeDe,
   faireEtape,
@@ -203,11 +205,25 @@ export async function refairePage(idGazette: string, numero: number, consigneBru
   }
 }
 
-// Valider le numéro : il ne change plus, et toute la famille peut le lire
+// Valider le numéro : fabrique les deux PDF, puis le numéro ne change plus et toute la famille peut le lire
 export async function validerNumero(idGazette: string): Promise<Resultat> {
   const { supabase, gazette: g } = await lireGazette(idGazette);
   if (!g || g.statut !== "a_relire") return { ok: false, message: "Ce numéro n’est pas prêt à être validé." };
-  const { error } = await supabase.from("gazettes").update({ statut: "valide" }).eq("id", g.id);
+  const debut = Date.now();
+  let pdf: Awaited<ReturnType<typeof deposerPdf>>;
+  try {
+    pdf = await deposerPdf(supabase, g);
+  } catch (erreur) {
+    console.log(`[gazette/pdf] échec après ${Date.now() - debut} ms (${erreur instanceof Error ? erreur.message : "inconnue"})`);
+    return { ok: false, message: erreur instanceof ErreurComposition ? erreur.message : "Les PDF n’ont pas pu être fabriqués. Réessaie." };
+  }
+  const mo = (n: number) => (n / 1024 / 1024).toFixed(1);
+  console.log(`[gazette/pdf] ${Date.now() - debut} ms, écran ${mo(pdf.tailles.ecran)} Mo, imprimeur ${mo(pdf.tailles.imprimeur)} Mo`);
+  const { error } = await supabase
+    .from("gazettes")
+    .update({ ...pdf.chemins, statut: "valide" })
+    .eq("id", g.id)
+    .eq("updated_at", g.updated_at);
   if (error) return { ok: false, message: ERREURS_BASE[error.code] ?? "La validation n’a pas marché. Réessaie." };
   refresh();
   return { ok: true };
