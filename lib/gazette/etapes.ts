@@ -3,8 +3,8 @@ import type { PageEcrite, Style } from "./etape-pages.ts";
 // Les étapes de la composition vues par l'écran, dans l'ordre (sans code serveur :
 // ce fichier est aussi lu par l'écran La Gazette).
 export const ETAPES = [
-  { cle: "histoire", libelle: "L’histoire du mois" },
-  { cle: "dessins", libelle: "Les dessins" },
+  { cle: "histoire", libelle: "L’analyse des photos" },
+  { cle: "choix", libelle: "Ton choix de thème" },
   { cle: "outils", libelle: "Les couleurs et le détourage" },
   { cle: "style", libelle: "Le style du numéro" },
   { cle: "groupes", libelle: "La mise en page" },
@@ -31,9 +31,11 @@ export function pagesDe(g: { pages: unknown }) {
 }
 
 // L'étape à faire maintenant, d'après ce qui est enregistré
-export function etapeDe(g: { etape: string; pages: unknown }): CleEtape | "fini" {
+export function etapeDe(g: { etape: string; pages: unknown; histoire?: unknown }): CleEtape | "fini" {
   const pages = pagesDe(g);
   if (g.etape === "fini") return "fini";
+  // L'analyse est faite : on attend le choix du thème
+  if (g.etape === "histoire") return g.histoire ? "choix" : "histoire";
   if (g.etape === "pages") return pages.style ? "groupes" : "style";
   if (g.etape === "relecture") return pages.finales ? "apercu" : "relecture";
   return g.etape as CleEtape;
@@ -46,4 +48,14 @@ export function familleAutorisee(idFamille: string) {
     .map((id) => id.trim())
     .filter(Boolean)
     .includes(idFamille);
+}
+
+// Les seules personnes qui composent la gazette, par identifiant d'utilisateur (séparés par des virgules)
+export function estCompositeur(idUtilisateur: string | null | undefined) {
+  if (!idUtilisateur) return false;
+  return (process.env.GAZETTE_IA_COMPOSITEURS ?? "")
+    .split(",")
+    .map((id) => id.trim())
+    .filter(Boolean)
+    .includes(idUtilisateur);
 }

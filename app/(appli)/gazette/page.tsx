@@ -7,13 +7,16 @@ import { lireFamilleActive } from "@/lib/famille-active";
 import { ecart, lireMois, moisCourant, moisDe, nomMois, premierJour } from "@/lib/mois";
 import { Note } from "@/components/ui/Note";
 import { BUCKET_GAZETTES } from "@/lib/gazette/donnees";
-import { etapeDe, familleAutorisee, pagesDe, REFAITES_MAX } from "@/lib/gazette/composition";
+import { estCompositeur, etapeDe, familleAutorisee, pagesDe, REFAITES_MAX, type HistoireStockee } from "@/lib/gazette/composition";
+import { CRITERES } from "@/lib/gazette/theme";
+import { urlsMiniatures } from "@/lib/photos";
 import { textesDeLaPage } from "@/lib/gazette/retouche";
 import { EnTeteNumero } from "../EnTeteNumero";
 import { Progression } from "./Progression";
 import { BoutonComposer } from "./BoutonComposer";
 import { BoutonValider } from "./BoutonValider";
 import { ApercuPages, type PageApercu } from "./ApercuPages";
+import { ChoixTheme, type ThemePropose } from "./ChoixTheme";
 
 // Chaque étape de la composition est une Server Action de cette page : 300 s au plus (C10)
 export const maxDuration = 300;
@@ -23,7 +26,8 @@ const COMPOSITIONS_MAX = 5;
 type Props = { searchParams: Promise<{ [cle: string]: string | string[] | undefined }> };
 
 // L'écran La Gazette (L4-11) : composer, suivre, relire et valider le numéro du mois.
-// Un membre simple ne voit que les numéros validés (la RLS le garantit).
+// Seul l'administrateur de P’tit News (GAZETTE_IA_COMPOSITEURS) compose. Tous les autres
+// membres, gestionnaires compris, voient le numéro une fois validé.
 export default function GazettePage({ searchParams }: Props) {
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 px-6 pt-6 pb-6">
@@ -37,20 +41,22 @@ export default function GazettePage({ searchParams }: Props) {
 async function Gazette({ searchParams }: Props) {
   const { familles, active } = await lireFamilleActive();
   if (!active) redirect("/bienvenue");
-  const gestionnaire = active.role === "admin";
 
   const supabase = await createClient();
-  const [{ data: famille }, parametres] = await Promise.all([
+  const [{ data: famille }, parametres, { data: auth }] = await Promise.all([
     supabase.from("families").select("created_at").eq("id", active.id).single(),
     searchParams,
+    supabase.auth.getClaims(),
   ]);
+  // Compose : l'administrateur, s'il est gestionnaire de cette famille (la RLS l'exige)
+  const compositeur = estCompositeur(auth?.claims?.sub) && active.role === "admin";
   const courant = moisCourant();
   const premier = famille ? moisDe(famille.created_at) : courant;
   const demande = lireMois(parametres.mois);
   const mois = demande && ecart(premier, demande) >= 0 && ecart(demande, courant) >= 0 ? demande : courant;
   const nomDuMois = nomMois(mois, false);
 
-  const [{ data: gazette }, { data: valides }, { count: nbPhotos }] = await Promise.all([
+  const [{ data: lue }, { data: valides }, { count: nbPhotos }] = await Promise.all([
     supabase
       .from("gazettes")
       .select("*")
@@ -70,6 +76,9 @@ async function Gazette({ searchParams }: Props) {
       .eq("issue_month", premierJour(mois)),
   ]);
 
+  // Un gestionnaire voit aussi le numéro en cours (RLS) : on ne le montre qu'au compositeur
+  const gazette = lue && (compositeur || lue.statut === "valide") ? lue : null;
+
   // L'aperçu : images des pages (URL signées, 1 h), et pour le gestionnaire les textes corrigeables
   let pages: PageApercu[] = [];
   const stockees = gazette ? pagesDe(gazette) : null;
@@ -83,6 +92,30 @@ async function Gazette({ searchParams }: Props) {
   }
   const restantes = COMPOSITIONS_MAX - (gazette?.compositions ?? 0);
   const autorisee = familleAutorisee(active.id);
+  const etape = gazette ? etapeDe(gazette) : null;
+
+  // Le choix du thème : les propositions de l'analyse, avec les photos qui fondent chaque lien
+  let choix: { liens: ThemePropose[]; criteres: (ThemePropose & { cle: (typeof CRITERES)[number]["cle"]; libelle: string })[] } | null = null;
+  if (gazette && gazette.statut === "en_cours" && etape === "choix") {
+    const { analyse, sources } = gazette.histoire as unknown as HistoireStockee;
+    const chemins = new Map(sources.map((s) => [s.id, s.chemin]));
+    const urls = await urlsMiniatures(supabase, analyse.liens.flatMap((l) => l.photos.map((id) => chemins.get(id))));
+    const vers = (t: (typeof analyse.liens)[number]) => ({
+      nom: t.nom,
+      raison: t.raison,
+      titre: t.titre_une,
+      citation: t.citation.texte,
+      couleurs: t.couleurs,
+      vignettes: t.photos.flatMap((id) => {
+        const url = urls.get(chemins.get(id) ?? "");
+        return url ? [url] : [];
+      }),
+    });
+    choix = {
+      liens: analyse.liens.map((l, index) => ({ ...vers(l), choix: { type: "lien" as const, index } })),
+      criteres: CRITERES.map((c) => ({ ...vers(analyse.criteres[c.cle]), raison: "", cle: c.cle, libelle: c.libelle, choix: { type: "critere" as const, cle: c.cle } })),
+    };
+  }
 
   return (
     <>
@@ -96,36 +129,53 @@ async function Gazette({ searchParams }: Props) {
         chemin="/gazette"
       />
 
-      {/* Membre simple : seulement un numéro validé */}
-      {!gestionnaire && !gazette && (
-        <Note icone={BookOpen}>
-          Le numéro de {nomDuMois} n’est pas encore prêt. Un gestionnaire de la famille le compose, puis le valide.
-        </Note>
+      {/* Les autres membres, gestionnaires compris : seulement un numéro validé */}
+      {!compositeur && !gazette && (
+        <section className="flex flex-col gap-3 rounded-[24px] bg-carte p-5">
+          <h2 className="font-titre text-[22px] leading-tight font-semibold">Le numéro de {nomDuMois}</h2>
+          <Note icone={BookOpen}>
+            {mois === courant
+              ? `Il est en préparation. Il paraîtra au début du mois prochain, avec les photos publiées en ${nomDuMois}.`
+              : "Ce numéro n’a pas été publié."}
+          </Note>
+          {mois === courant && (
+            <p className="text-[15px] leading-relaxed text-doux">
+              {nbPhotos
+                ? `${nbPhotos} photo${nbPhotos > 1 ? "s" : ""} déjà publiée${nbPhotos > 1 ? "s" : ""} ce mois-ci.`
+                : "Aucune photo publiée pour l’instant ce mois-ci."}{" "}
+              <Link href="/publier" className="font-semibold text-terracotta underline-offset-2 hover:underline">
+                Publier une photo
+              </Link>
+            </p>
+          )}
+        </section>
       )}
 
-      {/* Gestionnaire : composer le numéro */}
-      {gestionnaire && !gazette && (
+      {/* L'administrateur : composer le numéro */}
+      {compositeur && !gazette && (
         <section className="flex flex-col gap-4 rounded-[24px] bg-carte p-5">
           <h2 className="font-titre text-[22px] leading-tight font-semibold">Le numéro de {nomDuMois}</h2>
           <p className="text-[15px] leading-relaxed text-doux">
             {nbPhotos ? `${nbPhotos} photo${nbPhotos > 1 ? "s" : ""} publiée${nbPhotos > 1 ? "s" : ""} ce mois-ci. ` : ""}
-            L’IA en fait un vrai magazine : une histoire, des dessins originaux et une mise en page unique.
+            L’IA regarde les photos et te propose des thèmes. Tu choisis, puis elle met les photos en page.
           </p>
           {!autorisee ? (
             <Note icone={Sparkles}>La composition par l’IA n’est pas encore ouverte pour ta famille.</Note>
-          ) : !nbPhotos ? (
-            <Note icone={Sparkles}>Publiez d’abord quelques photos ce mois-ci.</Note>
+          ) : !nbPhotos || nbPhotos < 3 ? (
+            <Note icone={Sparkles}>Il faut au moins 3 photos publiées ce mois-ci.</Note>
           ) : (
             <BoutonComposer mois={mois} nomDuMois={nomDuMois} restantes={restantes} />
           )}
         </section>
       )}
 
-      {gazette && (gazette.statut === "en_cours" || gazette.statut === "erreur") && (
+      {choix && gazette && <ChoixTheme idGazette={gazette.id} liens={choix.liens} criteres={choix.criteres} />}
+
+      {gazette && !choix && (gazette.statut === "en_cours" || gazette.statut === "erreur") && (
         <Progression
           key={`${gazette.id}-${gazette.compositions}`}
           idGazette={gazette.id}
-          etape={etapeDe(gazette)}
+          etape={etape ?? "histoire"}
           statut={gazette.statut}
           erreur={gazette.erreur}
         />
@@ -135,7 +185,7 @@ async function Gazette({ searchParams }: Props) {
         <section className="flex flex-col gap-3 rounded-[24px] bg-carte p-5">
           <h2 className="font-titre text-[22px] leading-tight font-semibold">À relire</h2>
           <p className="text-[15px] leading-relaxed text-doux">
-            Relis chaque page. Tu peux corriger un texte de la rédaction ou refaire une page, puis valider le numéro.
+            Relis chaque page. Tu peux corriger le titre ou la citation, ou refaire une page, puis valider le numéro.
           </p>
           {!!stockees?.secours?.length && (
             <Note icone={Sparkles}>
@@ -163,7 +213,7 @@ async function Gazette({ searchParams }: Props) {
         <ApercuPages
           idGazette={gazette.id}
           pages={pages}
-          modifiable={gestionnaire && gazette.statut === "a_relire"}
+          modifiable={compositeur && gazette.statut === "a_relire"}
           refaitesRestantes={REFAITES_MAX - (stockees?.refaites ?? 0)}
         />
       )}

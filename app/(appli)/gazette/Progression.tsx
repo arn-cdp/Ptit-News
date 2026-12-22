@@ -32,7 +32,8 @@ export function Progression({
       for (;;) {
         const r = await avancerComposition(idGazette);
         setEtat({ etape: r.etape, statut: r.statut, erreur: r.ok ? null : (r.message ?? null) });
-        if (!r.ok || r.statut !== "en_cours") return;
+        // Fin, erreur, ou l'analyse est faite et attend ton choix de thème
+        if (!r.ok || r.statut !== "en_cours" || r.etape === "choix") return;
       }
     };
     try {
@@ -78,7 +79,7 @@ export function Progression({
           Composition en cours
         </h2>
         <p className="text-[13px] leading-relaxed text-doux">
-          Environ 10 minutes. Garde cet écran ouvert ; si tu le fermes, la composition reprendra ici à ton retour.
+          Quelques minutes. Garde cet écran ouvert ; si tu le fermes, la composition reprendra ici à ton retour.
         </p>
       </div>
 

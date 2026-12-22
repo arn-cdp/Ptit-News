@@ -46,7 +46,7 @@ export function BoutonComposer({
           <p className="text-[15px] leading-relaxed text-doux">
             {recomposer
               ? "L’IA repart de zéro : les pages actuelles et tes corrections seront remplacées. "
-              : "L’IA écrit l’histoire du mois, dessine et met en page, en 10 minutes environ. "}
+              : "L’IA regarde les photos et te propose des thèmes. Après ton choix, elle met en page en quelques minutes. "}
             Il te restera {restantes - 1} composition{restantes - 1 > 1 ? "s" : ""} ce mois-ci.
           </p>
           {erreur && (

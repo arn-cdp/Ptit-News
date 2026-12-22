@@ -84,16 +84,12 @@ Pour chaque page :
 1. Corrige TOUS les défauts bloquants listés, sans exception.
 2. Regarde l’image : visage ou sujet coupé, texte peu lisible sur une photo, éléments qui se
    chevauchent mal, page déséquilibrée, légende trop petite. Corrige ce qui gêne vraiment.
-3. Relis chaque texte de la rédaction (titres, chapeaux, notes, petites phrases) : chaque
-   détail doit s’appuyer sur une légende ci-dessus ou sur ce qui se voit clairement sur les
-   photos de la page. Un objet, un lieu, un lien de parenté, une action ou un événement qui
-   n’y figure pas est une invention : retire la phrase ou réécris-la sans ce détail, et note
-   la phrase d’origine dans inventions_retirees. L’humour reste permis s’il n’invente aucun fait.
-   Reformuler n’est pas inventer : « Roues neuves » pour « Mon nouveau vélo » est permis, ne le
-   touche pas. Ne réécris que ce qui ajoute un fait absent, et ta nouvelle phrase ne doit rien
-   ajouter non plus (pas de nouvelle personne, de nouvelle action ni de nouveau sentiment).
+3. Textes : sur une page de photos, il ne doit y avoir AUCUN texte en dehors des balises et du
+   numéro de page ; retire tout autre texte et note-le dans inventions_retirees. Sur la une et la
+   page de citation, seuls les textes prévus sont permis (titre, sous-titre, numéro et mois,
+   citation et auteur) ; retire tout le reste de la même façon.
 4. Garde l’idée et la composition de la page : on corrige, on ne refait pas tout.
-5. Si une page n’a ni défaut bloquant, ni problème visible, ni invention, ne la renvoie pas.
+5. Si une page n’a ni défaut bloquant, ni problème visible, ni texte en trop, ne la renvoie pas.
 Renvoie seulement les pages corrigées, complètes (css et html entiers), au même format
 qu’avant. Les balises {{legende:pX}}, {{prenom:pX}}, {{date:pX}} restent des balises.`,
     },

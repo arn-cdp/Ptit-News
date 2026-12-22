@@ -12,7 +12,6 @@ import type { Couleur } from "./couleurs.ts";
 // Les textes de la famille n'y apparaissent jamais en clair : seulement {{legende:p3}}…
 
 export type PhotoMiseEnPage = { id: string; octets: Uint8Array; largeur: number; hauteur: number };
-export type DessinMiseEnPage = { id: string; octets: Uint8Array; largeur: number; hauteur: number };
 export type PageEcrite = { numero: number; css: string; html: string };
 export type Style = { css: string; compositions: { numero: number; composition: string }[] };
 
@@ -22,7 +21,6 @@ export type EntreePages = {
   histoire: Histoire;
   palette: Couleur[];
   photos: PhotoMiseEnPage[];
-  dessins: DessinMiseEnPage[];
   detourees: string[]; // photos dont le sujet détouré est disponible
   exemple: string; // numero-exemple.html : le niveau attendu, pas un modèle
 };
@@ -84,15 +82,22 @@ export async function dossier(e: EntreePages): Promise<Anthropic.ContentBlockPar
       type: "text",
       text: `LE NUMÉRO
 Magazine : P’tit News · numéro ${e.numero} · ${NOMS_MOIS[m - 1]} ${annee}.
-${e.histoire.histoire_trouvee ? "Une histoire relie les photos." : "Aucune histoire ne relie les photos : elles restent dans l’ordre des dates."}
+Thème retenu : ${e.histoire.theme}${e.histoire.raison ? ` (${e.histoire.raison})` : ""}.
 
-LE PLAN DÉCIDÉ À L’ÉTAPE 1 (JSON)
-${JSON.stringify({ ...e.histoire, photos: undefined }, null, 1)}
+LE THÈME
+- Titre de la une : ${e.histoire.titre_une}
+- Sous-titre : ${e.histoire.sous_titre || "(aucun)"}
+- Ambiance : ${e.histoire.ambiance}
+- Petits décors en SVG : ${e.histoire.decor}
+- Citation de la dernière page : « ${e.histoire.citation.texte} »${e.histoire.citation.auteur ? ` (${e.histoire.citation.auteur})` : " (proverbe)"}
 
-LES COULEURS DU NUMÉRO, tirées des photos (utilise-les, tu peux les éclaircir ou les assombrir)
+LE PLAN DES PAGES (décidé par le code, à respecter)
+${e.histoire.pages.map((p) => `- p.${p.numero} · ${p.role} · photos : ${p.photos.join(", ") || "aucune"}`).join("\n")}
+
+LES COULEURS : celles du thème ${e.histoire.couleurs.join(" · ") || "(aucune)"} et celles tirées des photos
 ${e.palette.map((c) => `${c.hex} (${c.role})`).join(" · ")}
 
-LES RESSOURCES (adresses exactes)
+LES PHOTOS (adresses exactes)
 ${e.photos
   .map((p) => {
     const s = sujets.get(p.id);
@@ -100,23 +105,21 @@ ${e.photos
     return `- ${p.id} : ${HOTE}/photo/${p.id} · ${p.largeur}×${p.hauteur} px (${p.largeur >= p.hauteur ? "paysage" : "portrait"}) · centre du sujet x=${Math.round((s?.x ?? 0.5) * 100)} %, y=${Math.round((s?.y ?? 0.5) * 100)} %${det}`;
   })
   .join("\n")}
-${e.dessins.map((d) => `- ${d.id} : ${HOTE}/dessin/${d.id} · ${d.largeur}×${d.hauteur} px, dessin original peint pour ce numéro`).join("\n") || "- aucun dessin (compose sans)"}
 
-Les images suivent, dans l’ordre : chaque photo puis chaque dessin.`,
+Les images suivent, dans l’ordre.`,
     },
   ];
   for (const p of e.photos) {
     blocs.push({ type: "text", text: p.id }, await apercu(p.octets, 768));
   }
-  for (const d of e.dessins) {
-    blocs.push({ type: "text", text: d.id }, await apercu(d.octets, 512));
-  }
   blocs.push({
     type: "text",
     text: `LE NIVEAU DE QUALITÉ ATTENDU
-Voici un numéro d’exemple réalisé à la main. C’est le niveau à atteindre, PAS un modèle à recopier :
-ne reprends ni ses compositions, ni ses classes, ni ses couleurs. Il est en 210 × 297 mm sans fond
-perdu et recopie les légendes en clair : toi, tu travailles en 216 × 303 mm et tu utilises les balises.
+Voici un numéro d’exemple réalisé à la main. C’est le niveau de soin à atteindre (typographie, cadrage,
+équilibre), PAS un modèle à recopier : ne reprends ni ses compositions, ni ses classes, ni ses couleurs.
+Il raconte une histoire avec beaucoup de texte et une photo par page : toi, tu n’écris aucun texte de
+rédaction et tu mets plusieurs photos par page. Il est en 210 × 297 mm sans fond perdu et recopie les
+légendes en clair : toi, tu travailles en 216 × 303 mm et tu utilises les balises.
 <exemple>
 ${e.exemple}
 </exemple>`,
@@ -142,7 +145,24 @@ export const REGLES_TECHNIQUES = `RÈGLES TECHNIQUES (le code les vérifie)
 - Légende, prénom, date : écris seulement {{legende:p3}}, {{prenom:p3}}, {{date:p3}}, jamais
   le texte lui-même. Ne mets jamais ces balises dans un attribut ni dans le CSS.
 - Aucun script, aucune adresse extérieure, aucun <link>, <meta>, <form>, <button>.
-- SVG en ligne permis pour des formes simples (vagues, pastilles, filets).`;
+- SVG en ligne pour les petits décors du thème : formes simples et élégantes, dans les marges et
+  les espaces libres, jamais sur une photo ni sur un texte, jamais de texte dans un SVG.
+- Pages de photos : aucun texte en dehors des balises et du numéro de page.`;
+
+// Les seuls textes de rédaction permis, mot pour mot, selon le rôle de la page
+function textesPermis(e: EntreePages, p: EntreePages["histoire"]["pages"][number]) {
+  const [annee, m] = e.mois.split("-").map(Number);
+  if (p.role === "une") {
+    return `
+  Textes exacts : titre « ${e.histoire.titre_une} »${e.histoire.sous_titre ? `, sous-titre « ${e.histoire.sous_titre} »` : ""}, « P’tit News », « n°${e.numero} · ${NOMS_MOIS[m - 1]} ${annee} ». Rien d’autre. La légende de la photo de une n’est pas imprimée ici.`;
+  }
+  if (p.role === "citation") {
+    const c = e.histoire.citation;
+    return `
+  Textes exacts : « ${c.texte} »${c.auteur ? ` et l’auteur « ${c.auteur} »` : " (proverbe : n’écris pas « proverbe » ni d’auteur)"}. Rien d’autre.`;
+  }
+  return "";
+}
 
 // Requête 1 : la feuille de style du numéro et la composition de chaque page
 export async function composerStyle(e: EntreePages, commun?: Anthropic.ContentBlockParam[]) {
@@ -154,14 +174,14 @@ export async function composerStyle(e: EntreePages, commun?: Anthropic.ContentBl
 
 ${REGLES_TECHNIQUES}
 
-1. Écris la feuille de style commune du numéro (css) : variables de couleur (:root), échelle des
-   titres, styles réutilisables (titre, chapeau, texte courant, légende, signature manuscrite en
-   Caveat, folio). Pas de mise en page de page précise ici : elle viendra page par page.
-   Les titres de rubrique sont très grands. Prévois aussi le folio (numéro de page en bas).
-2. Pour chacune des ${e.histoire.pages.length} pages, décris en 2 à 4 phrases sa composition : où va la
-   photo (pleine page, bande, détourée…), où va le titre, le fond, l’idée forte. Deux pages voisines
-   ne se ressemblent jamais : varie l’échelle, l’axe, le fond, la place du texte. Au moins une photo
-   en pleine page dans le numéro. Respecte le rôle et l’intention de chaque page du plan.`,
+1. Écris la feuille de style commune du numéro (css) : variables de couleur (:root), titre de la
+   une, légende, signature manuscrite en Caveat (prénom et date), citation, folio, cadres de photo,
+   et les petits décors du thème en SVG réutilisables si besoin. Pas de mise en page précise ici :
+   elle viendra page par page.
+2. Pour chacune des ${e.histoire.pages.length} pages, décris en 2 à 4 phrases sa composition : comment les
+   photos sont rangées (grille, photo dominante, bande, tirages…) selon leur forme (portrait ou
+   paysage), où vont leurs légendes, le fond, les petits décors. Deux pages voisines ne se
+   ressemblent jamais. Respecte le rôle de chaque page du plan.`,
     },
   ];
   const { resultat, usage } = await demanderJson<Style>({
@@ -202,8 +222,8 @@ ${style.compositions.map((c) => `p.${c.numero} : ${c.composition}`).join("\n")}
 À ÉCRIRE MAINTENANT
 ${plan
   .map(
-    (p) => `- Page ${p.numero} · ${p.role} · photos : ${p.photos.join(", ") || "aucune"} · dessins : ${p.dessins.join(", ") || "aucun"}
-  Intention : ${p.intention}
+    (p) => `- Page ${p.numero} · ${p.role} · photos : ${p.photos.join(", ") || "aucune"}
+  Intention : ${p.intention}${textesPermis(e, p)}
   Composition : ${compositions.get(p.numero) ?? "libre"}
   Légendes à imprimer : ${p.photos.filter((id) => !e.histoire.legendes_omises.includes(id)).map((id) => `{{legende:${id}}}`).join(", ") || "aucune"}`
   )
@@ -212,7 +232,8 @@ ${plan
 Pour chaque page : html = une seule <section class="page">…</section> ; css = le CSS propre à
 la page, SANS préfixe de page (le code l’enferme dans .pN { … } ; utilise & pour la section
 elle-même, par exemple &{background:#…}). Chaque page est soignée comme une page de magazine
-imprimé : grande, lisible, une idée forte. Folio sur chaque page sauf la une et la dernière.`,
+imprimé : photos grandes et bien rangées, lisible, habillée de petits décors du thème. Folio sur
+chaque page sauf la une et la dernière.`,
     },
   ];
   const { resultat, usage } = await demanderJson<{ pages: PageEcrite[] }>({

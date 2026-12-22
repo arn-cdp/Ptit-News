@@ -5,7 +5,9 @@ import { createClient } from "@/lib/supabase/server";
 import { lireFamilleActive } from "@/lib/famille-active";
 import { lireMois, premierJour } from "@/lib/mois";
 import {
+  appliquerChoix,
   appliquerPages,
+  estCompositeur,
   etapeDe,
   faireEtape,
   familleAutorisee,
@@ -16,15 +18,25 @@ import {
   type CleEtape,
 } from "@/lib/gazette/composition";
 import { ErreurRetouche, remplacerTexte } from "@/lib/gazette/retouche";
+import { CRITERES, type Choix } from "@/lib/gazette/theme";
 
-// Actions de l'écran La Gazette (L4-11). La base vérifie les droits (RLS) : seul un
-// gestionnaire voit un numéro en cours et peut le modifier ou le valider.
+// Actions de l'écran La Gazette (L4-11). Seules les personnes de GAZETTE_IA_COMPOSITEURS
+// composent, corrigent et valident. La base vérifie aussi ses droits (RLS) : il faut être
+// gestionnaire de la famille pour voir un numéro en cours et le modifier.
 
 export type Resultat = { ok: boolean; message?: string };
 export type ResultatEtape = Resultat & { etape: CleEtape | "fini"; statut: string };
 
 const CONSIGNE_MAX = 300;
 const PAS_AUTORISEE = "La composition par l’IA n’est pas encore ouverte pour ta famille.";
+const PAS_COMPOSITEUR = "Seul l’administrateur de P’tit News compose la gazette.";
+
+// La personne connectée fait-elle partie des compositeurs ?
+async function compositeur() {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  return estCompositeur(data?.claims?.sub);
+}
 
 const ERREURS_BASE: Record<string, string> = {
   PN012: "Les 5 compositions de ce mois sont utilisées.",
@@ -34,6 +46,7 @@ const ERREURS_BASE: Record<string, string> = {
 
 async function lireGazette(idGazette: string) {
   const supabase = await createClient();
+  if (!(await compositeur())) return { supabase, gazette: null };
   const { data } = await supabase.from("gazettes").select("*").eq("id", idGazette).maybeSingle();
   return { supabase, gazette: data };
 }
@@ -43,7 +56,8 @@ export async function lancerComposition(moisBrut: string): Promise<Resultat & { 
   const mois = lireMois(moisBrut);
   const { active } = await lireFamilleActive();
   if (!mois || !active) return { ok: false, message: "Ce numéro est introuvable." };
-  if (active.role !== "admin") return { ok: false, message: "Seul un gestionnaire peut composer le numéro." };
+  if (!(await compositeur())) return { ok: false, message: PAS_COMPOSITEUR };
+  if (active.role !== "admin") return { ok: false, message: "Il faut être gestionnaire de cette famille pour composer son numéro." };
   if (!familleAutorisee(active.id)) return { ok: false, message: PAS_AUTORISEE };
 
   const supabase = await createClient();
@@ -52,7 +66,7 @@ export async function lancerComposition(moisBrut: string): Promise<Resultat & { 
     .select("id", { count: "exact", head: true })
     .eq("family_id", active.id)
     .eq("issue_month", premierJour(mois));
-  if (!count) return { ok: false, message: "Aucune photo n’a été publiée ce mois-ci." };
+  if (!count || count < 3) return { ok: false, message: "Il faut au moins 3 photos publiées ce mois-ci." };
 
   const { error } = await supabase.rpc("reserver_composition", { p_family_id: active.id, p_mois: premierJour(mois) });
   if (error) return { ok: false, message: ERREURS_BASE[error.code] ?? "La composition n’a pas pu démarrer. Réessaie." };
@@ -75,6 +89,8 @@ export async function avancerComposition(idGazette: string): Promise<ResultatEta
   if (!familleAutorisee(g.family_id)) return { ok: false, etape: etapeDe(g), statut: g.statut, message: PAS_AUTORISEE };
 
   const etape = etapeDe(g);
+  // L'analyse est faite : la composition attend le choix du thème
+  if (etape === "choix") return { ok: true, etape, statut: g.statut };
   const debut = Date.now();
   try {
     const { modification, cout } = await faireEtape(supabase, g);
@@ -84,19 +100,44 @@ export async function avancerComposition(idGazette: string): Promise<ResultatEta
       .update({ ...modification, erreur: null, cout_estime: Number(g.cout_estime) + cout })
       .eq("id", g.id)
       .eq("updated_at", g.updated_at)
-      .select("etape, pages, statut")
+      .select("etape, pages, statut, histoire")
       .maybeSingle();
     if (error) throw new Error("enregistrement");
     // Journal : étape, durée et coût seulement, jamais de contenu de la famille
     console.log(`[gazette/composition] ${etape} ${Date.now() - debut} ms, ≈ ${cout.toFixed(3)} $`);
     if (!data) return { ok: true, etape, statut: "en_cours", message: "Ce numéro est composé dans une autre fenêtre." };
-    if (data.statut !== "en_cours") refresh();
+    if (data.statut !== "en_cours" || etapeDe(data) === "choix") refresh();
     return { ok: true, etape: etapeDe(data), statut: data.statut };
   } catch (erreur) {
     const message = messageErreur(erreur, etape);
     console.log(`[gazette/composition] ${etape} en échec après ${Date.now() - debut} ms (${erreur instanceof Error ? erreur.name : "inconnue"})`);
     await supabase.from("gazettes").update({ statut: "erreur", erreur: message }).eq("id", g.id);
     return { ok: false, etape, statut: "erreur", message };
+  }
+}
+
+// Le thème choisi : un des liens proposés, ou un des 4 critères. La composition continue ensuite.
+export async function choisirTheme(idGazette: string, choix: Choix): Promise<Resultat> {
+  const valide =
+    (choix?.type === "lien" && Number.isInteger(choix.index) && choix.index >= 0 && choix.index < 3) ||
+    (choix?.type === "critere" && CRITERES.some((c) => c.cle === choix.cle));
+  if (!valide) return { ok: false, message: "Ce thème n’existe pas." };
+  const { supabase, gazette: g } = await lireGazette(idGazette);
+  if (!g || g.statut !== "en_cours") return { ok: false, message: "Ce numéro n’attend pas de choix de thème." };
+  try {
+    const modification = appliquerChoix(g, choix);
+    const { data, error } = await supabase
+      .from("gazettes")
+      .update(modification)
+      .eq("id", g.id)
+      .eq("updated_at", g.updated_at)
+      .select("id")
+      .maybeSingle();
+    if (error || !data) return { ok: false, message: "Le choix n’a pas été enregistré. Réessaie." };
+    refresh();
+    return { ok: true };
+  } catch (erreur) {
+    return { ok: false, message: messageErreur(erreur, "choix") };
   }
 }
 

@@ -6,8 +6,8 @@ import type { Database, Json } from "@/lib/database.types";
 import { BUCKET_PHOTOS } from "@/lib/photos";
 import { ecart, moisDe } from "@/lib/mois";
 import { BUCKET_GAZETTES, dateGazette, dossierGazette, lirePostsDuMois } from "./donnees.ts";
-import { composerHistoire } from "./etape-histoire.ts";
-import { dessinerNumero } from "./dessins.ts";
+import { analyserMois } from "./etape-analyse.ts";
+import { PHOTOS_MIN, planDuNumero, themeChoisi, type Analyse, type Choix } from "./theme.ts";
 import { paletteDuNumero, type Couleur } from "./couleurs.ts";
 import { detourer } from "./detourage.ts";
 import { composerGroupe, composerStyle, dossier, groupes, type EntreePages, type PageEcrite } from "./etape-pages.ts";
@@ -19,7 +19,7 @@ import { ErreurIA } from "./ia.ts";
 import type { FournirRessource } from "./moteur.ts";
 import type { Histoire } from "./histoire.ts";
 import type { Textes } from "./textes.ts";
-import { ETAPES, etapeDe, familleAutorisee, pagesDe, type CleEtape, type PagesStockees } from "./etapes.ts";
+import { ETAPES, estCompositeur, etapeDe, familleAutorisee, pagesDe, type CleEtape, type PagesStockees } from "./etapes.ts";
 
 // La composition d'un numéro, étape par étape (L4-11, choix C10) : chaque appel fait UNE étape
 // en moins de 300 s et renvoie ce qu'il faut enregistrer. L'écran enchaîne les appels ; après
@@ -31,11 +31,11 @@ type Modification = Database["public"]["Tables"]["gazettes"]["Update"];
 
 // Ce qui est enregistré dans chaque colonne JSON
 export type Source = { id: string; idPost: string; chemin: string };
-export type HistoireStockee = Histoire & { numero: number; sources: Source[] };
-type DessinsStockes = { liste: { id: string; largeur: number; hauteur: number; chemin: string }[]; echecs: string[] };
+// La colonne « histoire » : l'analyse du mois, puis le thème choisi et le plan des pages
+export type HistoireStockee = { numero: number; sources: Source[]; analyse: Analyse; choix?: Choix; plan?: Histoire };
 type OutilsStockes = { palette: Couleur[]; detourees: { id: string; chemin: string }[] };
 
-export { ETAPES, etapeDe, familleAutorisee, pagesDe, type CleEtape, type PagesStockees };
+export { ETAPES, estCompositeur, etapeDe, familleAutorisee, pagesDe, type CleEtape, type PagesStockees };
 
 export const REFAITES_MAX = 10; // « Refaire cette page » par composition, pour la dépense (C14)
 
@@ -97,36 +97,34 @@ async function lirePhotos(supabase: Client, sources: Source[]) {
 
 // Tout ce qu'il faut pour écrire, relire et rendre les pages
 async function matiere(supabase: Client, g: Gazette) {
-  const histoire = g.histoire as unknown as HistoireStockee;
-  const dessinsStockes = g.dessins as unknown as DessinsStockes;
+  const stockee = g.histoire as unknown as HistoireStockee;
+  const histoire = stockee.plan!;
   const outils = g.outils as unknown as OutilsStockes;
-  const [textes, photos, dessins, detourees, exemple] = await Promise.all([
-    lireTextes(supabase, histoire.sources),
-    lirePhotos(supabase, histoire.sources),
-    Promise.all(dessinsStockes.liste.map(async (d) => ({ ...d, octets: await telecharger(supabase, BUCKET_GAZETTES, d.chemin) }))),
+  const [textes, photos, detourees, exemple] = await Promise.all([
+    lireTextes(supabase, stockee.sources),
+    lirePhotos(supabase, stockee.sources),
     Promise.all(outils.detourees.map(async (d) => ({ id: d.id, octets: await telecharger(supabase, BUCKET_GAZETTES, d.chemin) }))),
     readFile(path.join(process.cwd(), "docs", "ref_gazette", "numero-exemple.html"), "utf-8"),
   ]);
   const entree: EntreePages = {
     mois: moisDu(g),
-    numero: histoire.numero,
+    numero: stockee.numero,
     histoire,
     palette: outils.palette,
     photos,
-    dessins,
     detourees: detourees.map((d) => d.id),
     exemple,
   };
   const parGenre = {
     photo: new Map(photos.map((p) => [p.id, { octets: p.octets, type: "image/jpeg" }])),
-    dessin: new Map(dessins.map((d) => [d.id, { octets: d.octets, type: "image/jpeg" }])),
+    dessin: new Map<string, { octets: Uint8Array; type: string }>(),
     detoure: new Map(detourees.map((d) => [d.id, { octets: d.octets, type: "image/png" }])),
   };
   const fournir: FournirRessource = async (genre, id) => parGenre[genre].get(id) ?? null;
   const couleur = (role: Couleur["role"], defaut: string) => outils.palette.find((c) => c.role === role)?.hex ?? defaut;
   const couleurs = { fond: couleur("fond", "#FBF6EE"), texte: couleur("texte", "#1D1B18"), accent: couleur("accent", "#D9553B") };
   const plan = new Map(histoire.pages.map((p) => [p.numero, p]));
-  const secours = (n: number) => pageDeSecours(plan.get(n)!, couleurs);
+  const secours = (n: number) => pageDeSecours(plan.get(n)!, couleurs, histoire);
   const style = pagesDe(g).style!;
   const rendre = (pages: PageEcrite[]) => rendreEtControler({ style, pages, histoire, textes, fournir, secours });
   return { entree, textes, rendre, secours, histoire };
@@ -158,38 +156,25 @@ export async function faireEtape(supabase: Client, g: Gazette): Promise<{ modifi
 
   switch (etape) {
     case "histoire": {
+      // Étape 1 : l'analyse du mois et les thèmes proposés. Le compositeur choisit ensuite.
       const [{ photos: posts, textes }, { data: famille }] = await Promise.all([
         lirePostsDuMois(supabase, g.family_id, mois),
         supabase.from("families").select("created_at").eq("id", g.family_id).single(),
       ]);
-      if (posts.length === 0) throw new ErreurComposition("Aucune photo n’a été publiée ce mois-ci.");
+      if (posts.length < PHOTOS_MIN) throw new ErreurComposition(`Il faut au moins ${PHOTOS_MIN} photos publiées ce mois-ci.`);
       const sources: Source[] = posts.map((p) => ({ id: p.id, idPost: p.idPost, chemin: p.chemin }));
       const photos = await lirePhotos(supabase, sources);
       const numero = famille ? ecart(moisDe(famille.created_at), mois) + 1 : 1;
-      const r = await composerHistoire({ mois, numero, photos, textes });
-      const histoire: HistoireStockee = { ...r.histoire, numero, sources };
-      return { modification: { histoire: json(histoire), etape: "dessins" }, cout: r.usage.cout };
-    }
-
-    case "dessins": {
-      const histoire = g.histoire as unknown as HistoireStockee;
-      const r = await dessinerNumero(histoire);
-      const liste = await Promise.all(
-        r.dessins.map(async (d) => {
-          const chemin = `${dossierG}/dessins/${d.id}.jpg`;
-          const jpeg = await sharp(d.octets).jpeg({ quality: 88, mozjpeg: true }).toBuffer();
-          await deposer(supabase, chemin, jpeg, "image/jpeg");
-          return { id: d.id, largeur: d.largeur, hauteur: d.hauteur, chemin };
-        })
-      );
-      const dessins: DessinsStockes = { liste, echecs: r.echecs };
-      return { modification: { dessins: json(dessins), etape: "outils" }, cout: r.cout };
+      const r = await analyserMois({ mois, numero, photos, textes });
+      const stockee: HistoireStockee = { numero, sources, analyse: r.analyse };
+      return { modification: { histoire: json(stockee) }, cout: r.usage.cout };
     }
 
     case "outils": {
-      const histoire = g.histoire as unknown as HistoireStockee;
-      const principales = [histoire.photo_une, ...histoire.sources.map((s) => s.id).filter((id) => id !== histoire.photo_une)].slice(0, 6);
-      const aLire = histoire.sources.filter((s) => principales.includes(s.id) || histoire.photos_a_detourer.includes(s.id));
+      const histoire = (g.histoire as unknown as HistoireStockee).plan!;
+      const sources = (g.histoire as unknown as HistoireStockee).sources;
+      const principales = [histoire.photo_une, ...sources.map((s) => s.id).filter((id) => id !== histoire.photo_une)].slice(0, 6);
+      const aLire = sources.filter((s) => principales.includes(s.id) || histoire.photos_a_detourer.includes(s.id));
       const photos = new Map((await lirePhotos(supabase, aLire)).map((p) => [p.id, p.octets]));
       const [palette, ...detours] = await Promise.all([
         paletteDuNumero(principales.map((id) => photos.get(id)!).filter(Boolean)),
@@ -244,9 +229,22 @@ export async function faireEtape(supabase: Client, g: Gazette): Promise<{ modifi
       };
     }
 
+    case "choix":
+      throw new ErreurComposition("Choisis d’abord le thème du numéro.");
+
     default:
       throw new ErreurComposition("Ce numéro est déjà composé.");
   }
+}
+
+// Le compositeur choisit le thème : le code construit le plan des pages, puis la composition continue
+export function appliquerChoix(g: Gazette, choix: Choix): Modification {
+  const stockee = g.histoire as unknown as HistoireStockee | null;
+  if (!stockee?.analyse || etapeDe(g) !== "choix") throw new ErreurComposition("Le thème a déjà été choisi.");
+  const theme = themeChoisi(stockee.analyse, choix);
+  if (!theme) throw new ErreurComposition("Ce thème n’existe pas.");
+  const plan = planDuNumero(stockee.analyse, theme, stockee.sources.map((s) => s.id));
+  return { histoire: json({ ...stockee, choix, plan }), etape: "outils" };
 }
 
 // Le gestionnaire corrige un texte de la rédaction : on rend à nouveau le numéro.

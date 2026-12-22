@@ -4,6 +4,24 @@ import { remplacerBalises, type Textes } from "./textes.ts";
 import { assemblerPages, type PageEcrite, type Style } from "./etape-pages.ts";
 import type { Histoire } from "./histoire.ts";
 import type { PageRendue } from "./etape-relecture.ts";
+import { textesDeLaPage } from "./retouche.ts";
+
+// Pages de photos : aucun texte de rédaction (seulement les balises et le numéro de page)
+export function textesAjoutes(histoire: Histoire, pages: PageEcrite[]): Defaut[] {
+  const roles = new Map(histoire.pages.map((p) => [p.numero, p.role]));
+  return pages.flatMap((p) => {
+    if (roles.get(p.numero) !== "photos") return [];
+    const ajoutes = textesDeLaPage(p.html).filter((t) => /\p{L}/u.test(t.texte));
+    if (ajoutes.length === 0) return [];
+    const extrait = ajoutes.map((t) => `« ${t.texte.slice(0, 60)} »`).join(", ");
+    return [{
+      page: p.numero,
+      code: "texte-ajoute",
+      gravite: "bloquant" as const,
+      message: `Page ${p.numero} : texte de rédaction ajouté (${extrait}). Sur une page de photos, seuls les légendes, prénoms, dates et le numéro de page sont permis : retire-le.`,
+    }];
+  });
+}
 
 // Assemble les pages, remet les vrais textes de la famille, rend le tout dans le navigateur
 // isolé et contrôle chaque page. Sert à la relecture (L4-10) puis à la fabrication des PDF.
@@ -36,16 +54,17 @@ export async function rendreEtControler(options: {
   const n = options.histoire.pages.length;
   const { document, inconnues } = documentDu(options.style, options.pages, n, options.textes, options.secours);
   const parNumero = new Map(options.pages.map((p) => [p.numero, p]));
+  const effectives = Array.from({ length: n }, (_, i) => parNumero.get(i + 1) ?? options.secours(i + 1));
   const { images, defauts } = await avecDocument(document, options.fournir, async (page, bloquees) => ({
     defauts: await controlerPages(page, attenduPour(options.histoire, options.textes), bloquees),
     images: await imagesDe(page, 1),
   }));
-  const tous: Defaut[] = [...controlerHtml(document.corps), ...defauts];
+  const tous: Defaut[] = [...controlerHtml(document.corps), ...defauts, ...textesAjoutes(options.histoire, effectives)];
   for (const id of inconnues) {
     tous.push({ page: 0, code: "balise", gravite: "bloquant", message: `La balise de « ${id} » ne correspond à aucune photo du numéro.` });
   }
   return Array.from({ length: n }, (_, i) => ({
-    page: parNumero.get(i + 1) ?? options.secours(i + 1),
+    page: effectives[i],
     image: images[i],
     defauts: tous.filter((d) => d.page === i + 1),
   }));

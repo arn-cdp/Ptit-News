@@ -5,7 +5,7 @@ import { assemblerPages, groupes } from "./etape-pages.ts";
 import { pageDeSecours } from "./secours.ts";
 
 const couleurs = { fond: "#f6f0e6", texte: "#262018", accent: "#c0392b" };
-const secours = (n: number) => pageDeSecours({ numero: n, role: "page", photos: [`p${n}`], dessins: [], intention: "" }, couleurs);
+const secours = (n: number) => pageDeSecours({ numero: n, role: "photos", photos: [`p${n}`], intention: "" }, couleurs);
 
 test("les pages sont écrites par groupes de 3", () => {
   assert.deepEqual(groupes(8), [[1, 2, 3], [4, 5, 6], [7, 8]]);
@@ -34,4 +34,11 @@ test("une page manquante ou sans section est remplacée par la page de secours",
   assert.deepEqual(pagesDeSecours, [1, 2]);
   assert.match(corps, /\{\{legende:p1\}\}/);
   assert.match(corps, /https:\/\/gazette\.local\/photo\/p2/);
+});
+
+test("la page de secours de citation reprend la citation, échappée", () => {
+  const theme = { titre_une: "Automne", legendes_omises: [], citation: { texte: "Petit à petit, l’oiseau fait <son> nid.", auteur: "", genre: "proverbe" as const } };
+  const page = pageDeSecours({ numero: 4, role: "citation", photos: [], intention: "" }, couleurs, theme);
+  assert.match(page.html, /l’oiseau fait &lt;son&gt; nid/);
+  assert.ok(!page.html.includes("folio"));
 });
