@@ -1,6 +1,7 @@
 // Tests du thème et du plan des pages (étape 1), sans appel payant. Lancer : npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { textesAjoutes } from "./rendu.ts";
 import { courtSousTitre, planDesPages, planDuNumero, reparerAnalyse, themeChoisi } from "./theme.ts";
 
 const ids = (n: number) => Array.from({ length: n }, (_, i) => `p${i + 1}`);
@@ -55,4 +56,22 @@ test("le sous-titre garde 8 mots au plus, et le choix donne le bon thème", () =
   assert.deepEqual(plan.photos_a_detourer, ["p2"]);
   assert.equal(themeChoisi(a, { type: "lien", index: 2 }), null);
   assert.equal(themeChoisi(a, { type: "critere", cle: "couleurs" })!.nom, "Les couleurs des photos");
+});
+
+test("les textes ajoutés sont repérés sur la une, les pages de photos et la citation", () => {
+  const a = reparerAnalyse({ criteres: { saison: { nom: "Automne", titre_une: "Vive l’automne !", sous_titre: "Feuilles et pluie", photo_une: "p1", citation: { texte: "Après la pluie, le beau temps.", genre: "proverbe" } } } }, ids(4));
+  const plan = planDuNumero(a, themeChoisi(a, { type: "critere", cle: "saison" })!, ids(4));
+  const page = (numero: number, corps: string) => ({ numero, css: "", html: `<section class="page">${corps}</section>` });
+  const propres = [
+    page(1, "<h1>Vive l’automne !</h1><p>Feuilles et pluie</p><p>P’tit News</p><p>n°3 · octobre 2026</p>"),
+    page(2, "<figure><figcaption>{{legende:p2}}</figcaption></figure><p class=\"folio\">2</p>"),
+    page(4, "<blockquote>« Après la pluie, le beau temps. »</blockquote>"),
+  ];
+  assert.deepEqual(textesAjoutes(plan, propres), []);
+  const fautives = [
+    page(1, "<h1>Vive l’automne !</h1><p>Un mois inoubliable</p>"),
+    page(2, "<p>Quelle belle journée</p><p class=\"folio\">2</p>"),
+    page(4, "<blockquote>« Après la pluie, le beau temps. »</blockquote><p>Proverbe</p>"),
+  ];
+  assert.deepEqual(textesAjoutes(plan, fautives).map((d) => d.page), [1, 2, 4]);
 });
