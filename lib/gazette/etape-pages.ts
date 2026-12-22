@@ -48,7 +48,7 @@ const SCHEMA_STYLE = {
   },
 } as const;
 
-const SCHEMA_PAGES = {
+export const SCHEMA_PAGES = {
   type: "object",
   additionalProperties: false,
   required: ["pages"],
@@ -76,7 +76,7 @@ async function apercu(octets: Uint8Array, cote: number) {
 
 // Le dossier commun à toutes les requêtes de l'étape : il est mis en cache chez Anthropic
 // pour ne le payer qu'une fois en entier.
-async function dossier(e: EntreePages): Promise<Anthropic.ContentBlockParam[]> {
+export async function dossier(e: EntreePages): Promise<Anthropic.ContentBlockParam[]> {
   const [annee, m] = e.mois.split("-").map(Number);
   const sujets = new Map(e.histoire.photos.map((p) => [p.id, p.sujet]));
   const blocs: Anthropic.ContentBlockParam[] = [
@@ -125,7 +125,7 @@ ${e.exemple}
   return blocs;
 }
 
-const REGLES_TECHNIQUES = `RÈGLES TECHNIQUES (le code les vérifie)
+export const REGLES_TECHNIQUES = `RÈGLES TECHNIQUES (le code les vérifie)
 - Le code fournit déjà : les polices Fraunces, DM Sans, Caveat ; *{box-sizing:border-box;margin:0} ;
   .page{width:216mm;height:303mm;position:relative;overflow:hidden} ; img{display:block}.
 - Unités : mm pour les positions et dimensions, pt pour les tailles de texte.

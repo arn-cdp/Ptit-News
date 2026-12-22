@@ -1,0 +1,53 @@
+{
+ "css": ":root{--creme:#efe3c7;--papier:#faf4e7;--encre:#382d21;--nuit-chaude:#17100b;--potiron:#dd8a22;--potiron-fonce:#8f4f0a;--lueur:#f3a743;--moutarde:#cc9845;--turquoise:#6cd5d5;--nuit:#142f3b;--tomate:#a82a1c;--marge:17mm;--t-affiche:275pt;--t-geant:126pt;--t-immense:108pt;--t-grand:84pt;--t-moyen:64pt;--t-doux:52pt;--t-petit:36pt} .page{background:var(--creme);color:var(--encre);font-family:'DM Sans',sans-serif;font-size:14pt;line-height:1.5;font-weight:450;-webkit-print-color-adjust:exact;print-color-adjust:exact;hyphens:none} .abs{position:absolute} .plein{position:absolute;left:0;top:0;width:216mm;height:303mm;object-fit:cover} .photo{position:absolute;object-fit:cover} .z1{z-index:1} .z2{z-index:2} .z3{z-index:3} .z4{z-index:4} .titre{font-family:'Fraunces',serif;font-weight:750;font-size:var(--t-grand);line-height:.92;letter-spacing:-.03em;font-variation-settings:'SOFT' 100,'WONK' 0;font-kerning:normal} .titre--affiche{font-size:var(--t-affiche);line-height:.8;letter-spacing:-.05em;font-weight:800} .titre--geant{font-size:var(--t-geant);line-height:.88;letter-spacing:-.04em} .titre--immense{font-size:var(--t-immense);line-height:.9;letter-spacing:-.035em} .titre--moyen{font-size:var(--t-moyen);line-height:.96} .titre--doux{font-size:var(--t-doux);line-height:1.02;font-weight:350;font-style:italic;letter-spacing:-.02em} .titre--petit{font-size:var(--t-petit);line-height:1;letter-spacing:-.02em} .ligne{display:block;white-space:nowrap} .chapeau{font-family:'DM Sans',sans-serif;font-size:18pt;line-height:1.38;font-weight:500;text-wrap:balance} .texte{font-family:'DM Sans',sans-serif;font-size:14pt;line-height:1.5;font-weight:450;text-wrap:pretty} .legende{font-family:'Fraunces',serif;font-size:17pt;line-height:1.3;font-weight:500;letter-spacing:-.005em;text-wrap:pretty} .legende--cartel{font-size:15pt;line-height:1.35} .signature{font-family:'Caveat',cursive;font-size:22pt;line-height:1.1;font-weight:600;margin-top:2.5mm} .centre{text-align:center} .droite{text-align:right} .c-creme{color:var(--creme)} .c-encre{color:var(--encre)} .c-tomate{color:var(--tomate)} .c-lueur{color:var(--lueur)} .f-creme{background:var(--creme)} .f-papier{background:var(--papier)} .f-potiron{background:var(--potiron)} .f-moutarde{background:var(--moutarde)} .f-turquoise{background:var(--turquoise)} .f-nuit{background:var(--nuit);color:var(--creme)} .f-noir{background:var(--nuit-chaude);color:var(--creme)} .voile{position:absolute;left:0;width:216mm;pointer-events:none} .voile--haut{top:0;height:90mm;background:linear-gradient(to bottom,rgba(23,16,11,.78),rgba(23,16,11,.5) 55%,rgba(23,16,11,0))} .voile--bas{bottom:0;height:130mm;background:linear-gradient(to top,rgba(23,16,11,.94),rgba(23,16,11,.8) 58%,rgba(23,16,11,0))} .fondu-haut{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 6%);mask-image:linear-gradient(to bottom,transparent 0,#000 6%)} .fondu-nuit{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22%,#000 74%,transparent 98%);mask-image:linear-gradient(to bottom,transparent 0,#000 22%,#000 74%,transparent 98%)} .folio{position:absolute;bottom:17mm;z-index:5;font-family:'DM Sans',sans-serif;font-size:12pt;line-height:1;font-weight:700;font-variant-numeric:tabular-nums} .folio--gauche{left:17mm} .folio--droite{right:17mm} .folio--pastille{display:flex;align-items:center;justify-content:center;width:11mm;height:11mm;border-radius:50%;background:var(--creme);color:var(--encre)}",
+ "compositions": [
+  {
+   "numero": 1,
+   "composition": "p9 en pleine page (216 × 303 mm, object-fit:cover, object-position:55% 50%) : la jambe descend du haut, au centre, et la semelle arrive vers y=128 mm. Le nom du magazine s’ouvre de chaque côté de la jambe, en crème 72 pt sur le haut assombri : « P’tit » à gauche (x=17 mm), « News » calé à droite (bord à 199 mm), avec « n° 1 · octobre 2026 » dessous. « Tout feu, » (environ 118 pt) puis « tout feuilles » (environ 84 pt) occupent les feuilles assombries à partir de y≈120 mm ; ordre des couches : photo, voiles, titre, puis le détouré de p9 au même cadrage, dont la semelle mord à peine le haut des lettres. Le sous-titre tient en bas, entre 240 et 284 mm, crème sur voile sombre, sans folio."
+  },
+  {
+   "numero": 2,
+   "composition": "Fond papier très clair, accordé au ciel du dessin. d1 occupe toute la largeur (216 × 288 mm, posé à y=30 mm, haut fondu dans le fond) : l’arbre emplit la page, et le vélo, le ballon, le panier, le parapluie et les citrouilles restent entiers en bas. Un titre sur une seule ligne, « Tout octobre est là » (environ 56 pt, encre), passe dans le ciel entre 17 et 42 mm. Deux phrases courtes en 14 pt se logent dans le coin de ciel libre en haut à gauche (x 17 à 58 mm, y 48 à 74 mm), sans toucher le feuillage ; folio 2 en pastille crème, en bas à gauche."
+  },
+  {
+   "numero": 3,
+   "composition": "Fond turquoise franc, pris au cadre du vélo. En haut, « Roues / neuves » sur deux lignes géantes (126 pt, encre), alignées à gauche de 17 à 98 mm, puis la légende et la signature entre 103 et 134 mm. p1 est montrée entière, à fond perdu sur toute la largeur en bas (216 × 164,2 mm, y=138,8 mm), avec les deux roues et le guidon complets. Folio 3 en pastille crème en bas à droite, à l’écart de la roue avant."
+  },
+  {
+   "numero": 4,
+   "composition": "L’inverse de la page 3 : l’image domine et le texte se fait petit. p2 couvre le haut de la page sur 216 × 247 mm (object-position:50% 45%), avec le bol entier, le potiron et sa queue complets. Dessous, une bande orange potiron de 56 mm porte le titre à gauche, « L’automne / dans un bol » (36 pt, encre), et la légende signée à droite (x 105 à 199 mm). Folio 4 en bas à gauche dans la bande, sous le titre."
+  },
+  {
+   "numero": 5,
+   "composition": "Un grand aplat moutarde qui prolonge le canapé, et presque rien d’autre. p3, entière, est posée au milieu (168 × 127,7 mm, x=24 mm, y=84 mm), sans cadre ni ombre : tout le chat est visible, des oreilles à la queue. Le titre « Sieste en cours » murmure au-dessus, en Fraunces italique léger (52 pt, encre), et la légende signée est centrée sous la photo, à partir de 224 mm. Le vide autour fait le silence de la page ; folio 5 en bas à droite."
+  },
+  {
+   "numero": 6,
+   "composition": "Un tableau d’affichage sur fond crème : « 3 à 1 » en chiffres gigantesques (275 pt, rouge maillot, le « à » en italique bien plus petit), sur toute la largeur utile entre 17 et 86 mm. p4 traverse la page en bandeau à fond perdu, entière (216 × 164,2 mm, y=94 mm) : tous les joueurs, le ballon et la boue sont là, sans aucun texte dessus. La légende et la signature tiennent sur la bande crème du bas, de 264 à 286 mm, à droite du folio 6. Le score est le seul titre."
+  },
+  {
+   "numero": 7,
+   "composition": "Une salle de musée, calme et symétrique, sur papier très clair. p5 est montrée entière en hauteur (138 × 181,6 mm, x=39 mm, y=22 mm), cernée d’un simple filet encre, avec de larges marges nues. Dessous, tout est centré : « Chef-d’œuvre » en 72 pt encre vers 212 mm, puis la légende et la signature en cartel sur 140 mm de large, à partir de 242 mm. Aucun autre dessin sur la page ; folio 7 en bas à droite."
+  },
+  {
+   "numero": 8,
+   "composition": "Fond crème en haut, abondance en bas : p6 occupe les deux tiers bas à fond perdu (216 × 202 mm, y=101 mm, object-position:54% 50%), avec le panier entier, de l’anse à la base. Au-dessus, « Adieu, / les tomates » en rouge tomate (84 pt) s’aligne à gauche de 17 à 72 mm. La légende et la signature suivent sur une même zone large et basse, de 76 à 97 mm. Folio 8 en pastille crème en bas à gauche, dans la terre sombre et loin du panier."
+  },
+  {
+   "numero": 9,
+   "composition": "p7 remplit le haut de la page, entière et à fond perdu (216 × 164,2 mm, y=0) : le crâne, le squelette et la silhouette de dos gardent toute leur échelle. Dessous, un aplat bleu nuit porte « Quelles / dents ! » en crème, énorme (environ 120 pt), de 172 à 248 mm. Un tout petit bloc de légende signée (15 pt, x 17 à 150 mm) se glisse sous le titre, entre 253 et 286 mm, pour jouer le contraste entre le géant et le minuscule. Folio 9 crème en bas à droite."
+  },
+  {
+   "numero": 10,
+   "composition": "p8 en pleine page (object-position:51% 50%) : le parapluie entier trône au centre, de 78 à 204 mm environ, et rien ne le recouvre. Un voile sombre monte du bas et ne devient dense que sous le parapluie, sur la flaque. « Fin de carrière » s’y pose sur une ligne en crème (64 pt, vers 222 mm), suivi de la légende et de la signature en crème, de 249 à 276 mm. Folio 10 crème en bas à gauche, sous le texte."
+  },
+  {
+   "numero": 11,
+   "composition": "Fond presque noir sur toute la page. « Trois / sourires » en orange lueur (108 pt) occupe le haut, de 17 à 88 mm, comme éclairé par les bougies. p10, entière sur toute la largeur (216 × 164,2 mm, y=96 mm), se fond dans le noir en haut et en bas, si bien que les trois citrouilles complètes flottent dans la nuit sans bord visible. La légende et la signature, en crème, sont centrées dans l’ombre sous la marche, de 242 à 278 mm ; folio 11 crème en bas à droite."
+  },
+  {
+   "numero": 12,
+   "composition": "d2 en pleine page (216 × 303 mm, object-fit:cover, object-position:50% 50%) : le chat endormi, les feuilles et la lune restent entiers. Une seule phrase, « Bonne nuit, / octobre. », en crème et en Fraunces italique (64 pt), est centrée dans le ciel sous la lune, de 92 à 135 mm, entre les feuilles qui tombent et bien au-dessus du chat. Ni folio, ni légende, ni autre texte : le numéro se ferme en silence."
+  }
+ ]
+}

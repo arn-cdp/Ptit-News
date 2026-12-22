@@ -1,0 +1,49 @@
+{
+ "palette": [
+  {
+   "hex": "#efe3c7",
+   "role": "fond",
+   "poids": 552
+  },
+  {
+   "hex": "#382d21",
+   "role": "texte",
+   "poids": 512
+  },
+  {
+   "hex": "#b49b81",
+   "role": "accent",
+   "poids": 526
+  },
+  {
+   "hex": "#ba7313",
+   "role": "accent",
+   "poids": 389
+  },
+  {
+   "hex": "#cc9845",
+   "role": "accent",
+   "poids": 276
+  },
+  {
+   "hex": "#6cd5d5",
+   "role": "accent",
+   "poids": 228
+  }
+ ],
+ "dessins": [
+  {
+   "id": "d1",
+   "largeur": 1536,
+   "hauteur": 2048
+  },
+  {
+   "id": "d2",
+   "largeur": 1536,
+   "hauteur": 2048
+  }
+ ],
+ "detourees": [
+  "p9"
+ ]
+}

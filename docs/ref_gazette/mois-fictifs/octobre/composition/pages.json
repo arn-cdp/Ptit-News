@@ -1,0 +1,62 @@
+[
+ {
+  "numero": 1,
+  "css": "&{background:#17100b;color:var(--papier)} .cliche{object-position:55% 50%} .voile--haut{height:112mm} .voile-feuilles{position:absolute;left:0;top:98mm;width:216mm;height:205mm;pointer-events:none;background:linear-gradient(to bottom,rgba(23,16,11,0) 0,rgba(23,16,11,.56) 12%,rgba(23,16,11,.64) 24%,rgba(23,16,11,.6) 42%,rgba(23,16,11,.42) 54%,rgba(23,16,11,.8) 69%,rgba(23,16,11,.93) 82%,rgba(23,16,11,.95) 100%)} .nom{top:17mm;font-size:72pt;white-space:nowrap} .nom--gauche{left:17mm} .nom--droite{right:17mm} .numero{right:17mm;top:44mm;font-size:15pt;line-height:1.2;font-weight:700;white-space:nowrap} .une-titre{left:17mm;top:115mm;width:184mm} .une-titre .l1{font-size:118pt;line-height:.88;letter-spacing:-.04em} .une-titre .l2{font-size:86pt;line-height:.88;letter-spacing:-.03em;margin-top:3mm} .bas{left:17mm;bottom:19mm;width:182mm;display:grid;grid-template-columns:96mm 74mm;column-gap:12mm;align-items:end} .bas .chapeau{font-size:18.5pt;line-height:1.34} .bas .legende{font-size:15pt;line-height:1.32} .bas .signature{color:var(--lueur)}",
+  "html": "<section class=\"page\"><img class=\"plein cliche\" src=\"https://gazette.local/photo/p9\" alt=\"Une bottine rouge en l’air au-dessus d’un tapis de feuilles d’automne\"><div class=\"voile voile--haut z1\"></div><div class=\"voile-feuilles z1\"></div><h1 class=\"titre abs une-titre z2\"><span class=\"ligne l1\">Tout feu,</span><span class=\"ligne l2\">tout feuilles</span></h1><img class=\"plein cliche z3\" src=\"https://gazette.local/detoure/p9\" alt=\"\"><p class=\"titre abs nom nom--gauche z4\">P’tit</p><p class=\"titre abs nom nom--droite z4\">News</p><p class=\"abs numero z4\">n° 1 · octobre 2026</p><div class=\"abs bas z4\"><p class=\"chapeau\">Un vélo neuf, un match gagné, un parapluie perdu et trois citrouilles allumées : octobre 2026 en dix photos.</p><div><p class=\"legende\">{{legende:p9}}</p><p class=\"signature\">{{prenom:p9}}, {{date:p9}}</p></div></div></section>"
+ },
+ {
+  "numero": 2,
+  "css": "&{background:var(--papier)} .arbre{position:absolute;left:0;top:30mm;width:216mm;height:288mm;object-fit:cover} .ciel-titre{left:17mm;top:17mm;font-size:58pt;white-space:nowrap} .ciel-texte{left:17.5mm;top:41mm;width:42mm;font-size:14pt;line-height:1.38;font-weight:500}",
+  "html": "<section class=\"page\"><img class=\"arbre fondu-haut\" src=\"https://gazette.local/dessin/d1\" alt=\"Un grand arbre d’automne avec, à son pied, un vélo turquoise, un ballon, un panier de tomates, un parapluie bleu et des citrouilles\"><h2 class=\"titre abs ciel-titre z2\">Tout octobre est là</h2><p class=\"abs ciel-texte z2\"><span class=\"ligne\">Un mois entier</span><span class=\"ligne\">en dix photos.</span><span class=\"ligne\">Le râteau, lui,</span><span class=\"ligne\">peut attendre.</span></p><p class=\"folio folio--gauche folio--pastille\">2</p></section>"
+ },
+ {
+  "numero": 3,
+  "css": "&{background:var(--turquoise)} .velo-titre{left:16mm;top:14mm;margin-left:1mm} .velo{left:0;top:138.8mm;width:216mm;height:164.2mm;object-position:50% 50%} .velo-legende{left:17.5mm;top:99mm;width:172mm} .velo-legende .legende{font-size:18pt}",
+  "html": "<section class=\"page\"><h2 class=\"titre titre--geant abs velo-titre z2\"><span class=\"ligne\">Roues</span><span class=\"ligne\">neuves</span></h2><div class=\"abs velo-legende z2\"><p class=\"legende\">{{legende:p1}}</p><p class=\"signature\">{{prenom:p1}}, {{date:p1}}</p></div><img class=\"photo velo\" src=\"https://gazette.local/photo/p1\" alt=\"Un vélo d’enfant turquoise, debout sur sa béquille dans un garage\"><p class=\"folio folio--droite folio--pastille\">3</p></section>"
+ },
+ {
+  "numero": 4,
+  "css": "&{background:var(--potiron)} .bol{left:0;top:0;width:216mm;height:247mm;object-position:50% 45%} .nom{left:17mm;top:253mm;width:74mm} .mot{left:97mm;top:253.5mm;width:102mm} .mot .legende{font-size:16pt;line-height:1.25} .mot .signature{margin-top:1.5mm;font-size:21pt}",
+  "html": "<section class=\"page\"><img class=\"photo bol\" src=\"https://gazette.local/photo/p2\" alt=\"Un bol de soupe orange avec de la crème et des croûtons, un petit potiron à côté\"><h2 class=\"abs titre titre--petit nom\"><span class=\"ligne\">L’automne</span><span class=\"ligne\">dans un bol</span></h2><div class=\"abs mot\"><p class=\"legende\">{{legende:p2}}</p><p class=\"signature\">{{prenom:p2}}, {{date:p2}}</p></div><span class=\"folio folio--gauche\">4</span></section>"
+ },
+ {
+  "numero": 5,
+  "css": "&{background:var(--moutarde)} .murmure{left:17mm;top:54mm;width:182mm} .canape{left:24mm;top:84mm;width:168mm;height:127.7mm;object-position:50% 50%} .mot{left:43mm;top:224mm;width:130mm} .mot .legende{text-wrap:balance}",
+  "html": "<section class=\"page\"><h2 class=\"abs titre titre--doux centre murmure\"><span class=\"ligne\">Sieste en cours</span></h2><img class=\"photo canape\" src=\"https://gazette.local/photo/p3\" alt=\"Un chat roux endormi en boule sur un canapé moutarde\"><div class=\"abs centre mot\"><p class=\"legende\">{{legende:p3}}</p><p class=\"signature\">{{prenom:p3}}, {{date:p3}}</p></div><span class=\"folio folio--droite\">5</span></section>"
+ },
+ {
+  "numero": 6,
+  "css": "&{background:var(--creme)} .score{left:17mm;top:12mm;width:182mm;display:flex;justify-content:space-between;align-items:baseline;letter-spacing:0;font-variant-numeric:lining-nums;white-space:nowrap} .score .petit{font-size:112pt;font-style:italic;font-weight:400;line-height:.8} .terrain{left:0;top:94mm;width:216mm;height:164.2mm;object-position:50% 50%} .mot{left:32mm;top:264mm;width:112mm} .mot .legende{font-size:16pt;line-height:1.25} .qui{left:149mm;top:264mm;width:50mm;margin-top:0;line-height:1.05}",
+  "html": "<section class=\"page\"><h2 class=\"abs titre titre--affiche c-tomate score\"><span>3</span> <span class=\"petit\">à</span> <span>1</span></h2><img class=\"photo terrain\" src=\"https://gazette.local/photo/p4\" alt=\"Des joueurs en maillot rouge sur un terrain de football boueux\"><div class=\"abs mot\"><p class=\"legende\">{{legende:p4}}</p></div><p class=\"abs signature droite qui\"><span class=\"ligne\">{{prenom:p4}},</span><span class=\"ligne\">{{date:p4}}</span></p><span class=\"folio folio--gauche\">6</span></section>"
+ },
+ {
+  "numero": 7,
+  "css": "&{background:var(--papier)} .cadre{left:35.5mm;top:18.5mm;width:145mm;height:188.6mm;border:.4mm solid var(--encre)} .oeuvre{left:39mm;top:22mm;width:138mm;height:181.6mm;object-position:50% 50%} .nom{left:17mm;top:210mm;width:182mm;font-size:72pt} .cartel{left:38mm;top:241mm;width:140mm} .cartel .legende{text-wrap:balance}",
+  "html": "<section class=\"page\"><div class=\"abs cadre\"></div><img class=\"photo oeuvre\" src=\"https://gazette.local/photo/p5\" alt=\"Un dessin aux crayons de couleur : une maison, un arbre vert et bleu et six bonshommes\"><h2 class=\"abs titre nom centre\"><span class=\"ligne\">Chef-d’œuvre</span></h2><div class=\"abs cartel centre\"><p class=\"legende legende--cartel\">{{legende:p5}}</p><p class=\"signature\">{{prenom:p5}}, {{date:p5}}</p></div><span class=\"folio folio--droite\">7</span></section>"
+ },
+ {
+  "numero": 8,
+  "css": "&{background:var(--creme)} .panier{left:0;top:101mm;width:216mm;height:202mm;object-position:54% 50%} .adieu{left:17mm;top:15mm;width:182mm} .mots{left:17mm;top:75mm;width:182mm;height:22mm;display:grid;grid-template-columns:1fr auto;column-gap:10mm;align-items:start} .mots .legende{font-size:16pt} .mots .signature{margin-top:0;white-space:nowrap}",
+  "html": "<section class=\"page\"><img class=\"photo panier\" src=\"https://gazette.local/photo/p6\" alt=\"Un panier en osier rempli de tomates cerises rouges, orange et jaunes, posé sur la terre du potager\"><h2 class=\"abs titre c-tomate adieu\"><span class=\"ligne\">Adieu,</span><span class=\"ligne\">les tomates</span></h2><div class=\"abs mots\"><p class=\"legende\">{{legende:p6}}</p><p class=\"signature droite\">{{prenom:p6}}, {{date:p6}}</p></div><span class=\"folio folio--gauche folio--pastille\">8</span></section>"
+ },
+ {
+  "numero": 9,
+  "css": "&{background:var(--nuit);color:var(--creme)} .bete{left:0;top:0;width:216mm;height:164.2mm;object-position:50% 50%} .dents{left:17mm;top:168.5mm;width:182mm;font-size:120pt} .dents .decale{padding-left:44mm} .minuscule{left:17mm;top:252mm;width:133mm} .minuscule .signature{margin-top:2mm}",
+  "html": "<section class=\"page\"><img class=\"photo bete\" src=\"https://gazette.local/photo/p7\" alt=\"Un immense squelette de dinosaure dans la grande salle d’un muséum, regardé par une personne de dos\"><h2 class=\"abs titre titre--geant c-creme dents\"><span class=\"ligne\">Quelles</span><span class=\"ligne decale\">dents&nbsp;!</span></h2><div class=\"abs minuscule c-creme\"><p class=\"legende legende--cartel\">{{legende:p7}}</p><p class=\"signature\">{{prenom:p7}}, {{date:p7}}</p></div><span class=\"folio folio--droite c-creme\">9</span></section>"
+ },
+ {
+  "numero": 10,
+  "css": "&{background:var(--nuit-chaude)} .parapluie{object-position:51% 50%} .flaque{position:absolute;left:0;bottom:0;width:216mm;height:107mm;background:linear-gradient(to bottom,rgba(23,16,11,0) 0,rgba(23,16,11,.42) 12%,rgba(23,16,11,.8) 25%,rgba(23,16,11,.88) 46%,rgba(23,16,11,.94) 100%)} .fin{left:17mm;top:218mm;width:182mm} .souvenir{left:17mm;top:245mm;width:168mm}",
+  "html": "<section class=\"page\"><img class=\"plein parapluie\" src=\"https://gazette.local/photo/p8\" alt=\"Un parapluie bleu nuit retourné sur un trottoir mouillé, parmi les feuilles mortes\"><div class=\"flaque z1\"></div><h2 class=\"abs z2 titre titre--moyen c-creme fin\"><span class=\"ligne\">Fin de carrière</span></h2><div class=\"abs z2 c-creme souvenir\"><p class=\"legende\">{{legende:p8}}</p><p class=\"signature\">{{prenom:p8}}, {{date:p8}}</p></div><span class=\"folio folio--gauche c-creme\">10</span></section>"
+ },
+ {
+  "numero": 11,
+  "css": "&{background:var(--nuit-chaude);color:var(--creme)} .sourires{left:17mm;top:15mm;width:182mm} .citrouilles{left:0;top:96mm;width:216mm;height:164.2mm;object-position:50% 50%} .souvenir{left:36mm;top:246mm;width:144mm}",
+  "html": "<section class=\"page\"><img class=\"photo fondu-nuit citrouilles\" src=\"https://gazette.local/photo/p10\" alt=\"Trois citrouilles sculptées et souriantes, éclairées de l’intérieur, sur une marche dans la nuit\"><h2 class=\"abs z2 titre titre--immense c-lueur centre sourires\"><span class=\"ligne\">Trois</span><span class=\"ligne\">sourires</span></h2><div class=\"abs z2 c-creme centre souvenir\"><p class=\"legende\">{{legende:p10}}</p><p class=\"signature\">{{prenom:p10}}, {{date:p10}}</p></div><span class=\"folio folio--droite c-creme\">11</span></section>"
+ },
+ {
+  "numero": 12,
+  "css": "&{background:var(--nuit)} .endormi{object-position:50% 50%} .bonne-nuit{left:28mm;top:91mm;width:160mm;font-size:64pt;font-weight:400}",
+  "html": "<section class=\"page\"><img class=\"plein endormi\" src=\"https://gazette.local/dessin/d2\" alt=\"Un chat roux endormi en boule dans les feuilles d’automne, sous un croissant de lune\"><p class=\"abs z2 titre titre--doux c-creme centre bonne-nuit\"><span class=\"ligne\">Bonne nuit,</span><span class=\"ligne\">octobre.</span></p></section>"
+ }
+]

@@ -1,0 +1,62 @@
+[
+ {
+  "numero": 1,
+  "css": "&{background:var(--mer)} .papi{object-position:42% 62%} .voile-haut{left:0;top:0;width:216mm;height:150mm;background:linear-gradient(180deg,rgba(34,55,92,.88) 0,rgba(34,55,92,.8) 72mm,rgba(34,55,92,.68) 117mm,rgba(34,55,92,0) 148mm)} .voile-bas{left:0;bottom:0;width:216mm;height:140mm;background:linear-gradient(0deg,rgba(34,55,92,.76) 0,rgba(34,55,92,.66) 60mm,rgba(34,55,92,.5) 100mm,rgba(34,55,92,0) 138mm)} .nom{left:0;top:0;width:216mm;height:130mm;font-size:160pt} .nom span{position:absolute;display:block;white-space:nowrap} .nom .haut{left:19mm;top:29mm} .nom .bas{right:19mm;top:71.5mm} .annonce{left:141mm;bottom:18mm;width:57mm} .annonce h2{font-size:56pt;white-space:nowrap} .annonce .sous{margin-top:5mm;font-weight:500;line-height:1.4} .annonce .numero{margin-top:4mm;white-space:nowrap} .souvenir{left:18mm;bottom:18mm;width:43mm} .souvenir .legende{font-size:14pt;line-height:1.3} .souvenir .signature{font-size:20pt;margin-top:2.5mm}",
+  "html": "<section class=\"page\"><img class=\"plein papi z1\" src=\"https://gazette.local/photo/p2\" alt=\"Papi en ciré jaune, le bras levé, au milieu d’une rue de maisons en pierre\"><div class=\"abs voile-haut z1\"></div><div class=\"abs voile-bas z1\"></div><h1 class=\"abs titre titre-geant nom clair z2\"><span class=\"haut\">P’tit</span> <span class=\"bas\">News</span></h1><img class=\"plein papi z3\" src=\"https://gazette.local/detoure/p2\" alt=\"\"><div class=\"abs souvenir clair z4\"><p class=\"legende\">{{legende:p2}}</p><p class=\"signature\">{{prenom:p2}}<br>{{date:p2}}</p></div><div class=\"abs annonce clair z4\"><h2 class=\"titre\">Cap<br>sur la<br>mer&nbsp;!</h2><p class=\"texte sous\">Papi en ciré jaune, les crêpes de Mamie et un phare au couchant</p><p class=\"numero\">n°&nbsp;2 · novembre 2026</p></div></section>"
+ },
+ {
+  "numero": 2,
+  "css": "&{background:#f3dfa6} .train{left:-12mm;top:-5mm;width:240mm;height:320mm;object-fit:cover} .ouverture{left:18mm;top:23mm;width:180mm} .ouverture h2{font-size:84pt;white-space:nowrap} .ouverture .chapeau{margin-top:8mm;width:134mm} .folio{left:18mm;bottom:18mm}",
+  "html": "<section class=\"page\"><img class=\"abs train z1\" src=\"https://gazette.local/dessin/d1\" alt=\"Dessin : un petit train sur des rails, des collines d’automne, un phare rouge et le soleil au ras de la mer\"><div class=\"abs ouverture marin z2\"><h2 class=\"titre\">Tout au bout,<br>la mer</h2><p class=\"chapeau\">Le jour se lève, les rails filent vers le phare. Au programme&nbsp;: un ciré jaune, des crêpes, un jour de pluie et beaucoup de grand air.</p></div><div class=\"folio folio-g folio-pastille\">2</div></section>"
+ },
+ {
+  "numero": 3,
+  "css": "&{background:var(--sable)} .quai{left:0;top:0;width:216mm;height:164.2mm} .quai img{object-position:50% 58%} .depart{left:18mm;top:174mm;font-size:130pt;white-space:nowrap;word-spacing:.1em} .recit{left:18mm;top:233mm;width:172mm} .recit .legende{font-size:25pt;line-height:1.25} .recit .signature{margin-top:3mm;font-size:26pt} .folio{right:18mm;bottom:18mm}",
+  "html": "<section class=\"page\"><div class=\"cadre quai\"><img src=\"https://gazette.local/photo/p1\" alt=\"Deux enfants de dos, sac à dos sur les épaules, sur un quai de gare\"></div><h2 class=\"abs titre titre-xl depart sombre\">On y va&nbsp;!</h2><div class=\"abs recit sombre\"><p class=\"legende\">{{legende:p1}}</p><p class=\"signature\">{{prenom:p1}}, {{date:p1}}</p></div><div class=\"folio folio-d\">3</div></section>"
+ },
+ {
+  "numero": 4,
+  "css": "&{background:#4a4038} .plage{object-position:60% 50%} .voile{left:0;bottom:0;width:216mm;height:118mm;background:linear-gradient(to bottom,rgba(38,35,29,0) 0%,rgba(38,35,29,.5) 38%,rgba(38,35,29,.68) 65%,rgba(38,35,29,.78) 100%)} .mots{left:18mm;bottom:32mm;width:168mm} .mots .signature{margin-top:3mm;color:var(--beurre)} .folio{left:18mm;bottom:18mm}",
+  "html": "<section class=\"page\"><img class=\"plein plage\" src=\"https://gazette.local/photo/p3\" alt=\"Deux petites silhouettes au bord de l’eau, sous un ciel immense qui se reflète dans le sable mouillé\"><div class=\"abs voile z1\"></div><div class=\"abs mots clair z2\"><p class=\"legende legende-grande\">{{legende:p3}}</p><p class=\"signature\">{{prenom:p3}}, {{date:p3}}</p></div><div class=\"folio folio-g clair\">4</div></section>"
+ },
+ {
+  "numero": 5,
+  "css": "&{background:#7b97c6;color:#14223c} .vol{left:0;bottom:0;width:216mm;height:164.2mm} .vol img{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 5mm);mask-image:linear-gradient(to bottom,transparent 0,#000 5mm)} .bande{left:17mm;top:19mm;width:182mm} .bande .legende{font-size:21pt} .bande .signature{margin-top:1.5mm} .record{left:17mm;top:46.5mm;width:182mm;display:flex;align-items:baseline;gap:3mm;color:var(--mer);white-space:nowrap} .trois{font-size:315pt;font-weight:800;line-height:.72;letter-spacing:0;font-variant-numeric:lining-nums} .unite{position:relative} .mot{display:block;font-size:98pt;line-height:1;letter-spacing:-.04em} .unite .note{position:absolute;left:2mm;bottom:calc(100% + 1mm);color:#14223c}",
+  "html": "<section class=\"page\"><div class=\"cadre vol z1\"><img src=\"https://gazette.local/photo/p4\" alt=\"Un cerf-volant multicolore au-dessus des dunes, et deux mains qui tiennent le fil\"></div><div class=\"abs bande z3\"><p class=\"legende\">{{legende:p4}}</p><p class=\"signature\">{{prenom:p4}}, {{date:p4}}</p></div><div class=\"abs record z2\"><span class=\"titre trois\">3</span><div class=\"unite\"><p class=\"note\">Homologué par le vent.</p><span class=\"titre mot\">minutes</span></div></div><div class=\"folio folio-d folio-pastille\">5</div></section>"
+ },
+ {
+  "numero": 6,
+  "css": "&{background:var(--beurre)} .gourmand{left:17mm;top:21.5mm;width:182mm;font-size:80pt;white-space:nowrap} .dessous{left:17mm;top:51mm;width:182mm} .dessous .signature{margin-top:1.5mm;white-space:nowrap;color:#6b3f27} .crepes{left:0;top:78mm;width:216mm;height:225mm} .crepes img{object-position:50% 100%}",
+  "html": "<section class=\"page\"><h2 class=\"abs titre titre-l gourmand sombre\">Encore une&nbsp;?</h2><div class=\"abs dessous\"><p class=\"legende sombre\">{{legende:p5}}</p><p class=\"signature\">{{prenom:p5}}, {{date:p5}}</p></div><div class=\"cadre crepes\"><img src=\"https://gazette.local/photo/p5\" alt=\"Une assiette de crêpes dorées sur une table en bois, avec du beurre et des mains tout autour\"></div><div class=\"folio folio-g folio-pastille\">6</div></section>"
+ },
+ {
+  "numero": 7,
+  "css": "&{background:var(--creme)} .t7{left:26mm;top:23mm;width:173mm;font-size:72pt;white-space:nowrap} .accroche{left:26mm;top:56mm;width:164mm;height:126.6mm;padding:3.65mm;background:#fffdf8;border:.35mm solid var(--ardoise)} .accroche img{width:156mm;height:118.56mm;object-fit:cover} .coquillage{left:88mm;top:169mm;width:132mm;height:132mm;-webkit-mask-image:radial-gradient(ellipse 50% 40% at 50% 54%,#000 76%,transparent 100%);mask-image:radial-gradient(ellipse 50% 40% at 50% 54%,#000 76%,transparent 100%)} .colonne{left:26mm;top:193mm;width:74mm;height:92.5mm;display:flex;flex-direction:column;justify-content:space-between} .colonne .signature{margin-top:3.5mm;color:#7d4f35} .cartel{width:62mm} .cartel strong{display:block;font-weight:700;font-size:15pt} .folio{right:18mm;bottom:18mm}",
+  "html": "<section class=\"page\"><h2 class=\"abs titre t7 z2\">Le petit musée</h2><img class=\"abs coquillage z1\" src=\"https://gazette.local/dessin/d2\" alt=\"Un grand coquillage rayé, peint à la gouache\"><div class=\"abs accroche z2\"><img src=\"https://gazette.local/photo/p6\" alt=\"Une boîte en carton remplie de coquillages bien rangés, sur un rebord de fenêtre\"></div><div class=\"abs colonne z3\"><div><p class=\"legende\">{{legende:p6}}</p><p class=\"signature\">{{prenom:p6}}, {{date:p6}}</p></div><p class=\"cartel\"><strong>Pièce manquante</strong>Vue d’artiste</p></div><span class=\"folio folio-d\">7</span></section>"
+ },
+ {
+  "numero": 8,
+  "css": "&{color:var(--creme);background:radial-gradient(ellipse 120mm 102mm at 50% 119mm,#63492c 0%,#5a4329 62%,#40331f 78%,#2e281e 90%,#26231d 100%) #26231d} .fenetre{left:20mm;top:52mm;width:176mm;height:133.76mm} .sous{left:28mm;top:200mm;width:160mm;text-align:center} .sous .titre{font-size:60pt;white-space:nowrap} .sous .legende{width:138mm;margin:7mm auto 0;font-size:20pt;text-wrap:balance} .sous .signature{margin-top:4mm;color:var(--beurre)} .folio{left:20mm;bottom:18mm}",
+  "html": "<section class=\"page\"><div class=\"cadre fenetre z1\"><img src=\"https://gazette.local/photo/p7\" alt=\"Un puzzle en cours sur une table en bois, une tasse fumante et une fenêtre couverte de gouttes de pluie\"></div><div class=\"abs sous z2\"><h2 class=\"titre clair\">Jour de pluie</h2><p class=\"legende clair\">{{legende:p7}}</p><p class=\"signature\">{{prenom:p7}}, {{date:p7}}</p></div><span class=\"folio folio-g clair\">8</span></section>"
+ },
+ {
+  "numero": 9,
+  "css": "&{background:#e9b184} .phare{object-position:41% 50%} .voile{left:0;top:0;width:216mm;height:84mm;background:linear-gradient(to bottom,rgba(255,238,212,.4) 0%,rgba(255,238,212,.34) 60%,rgba(255,238,212,0) 100%)} .ciel9{left:18mm;top:19mm;width:180mm;color:#26231d} .ciel9 .legende{font-size:40pt;line-height:1.08;letter-spacing:-.02em;text-wrap:balance} .ciel9 .signature{margin-top:4mm;font-size:27pt}",
+  "html": "<section class=\"page\"><img class=\"plein phare\" src=\"https://gazette.local/photo/p8\" alt=\"Un phare rouge et blanc sur les rochers, entouré de vagues, sous un ciel de couchant\"><div class=\"abs voile z1\"></div><div class=\"abs ciel9 z2\"><p class=\"legende legende-grande\">{{legende:p8}}</p><p class=\"signature\">{{prenom:p8}}, {{date:p8}}</p></div><span class=\"folio folio-d folio-pastille\">9</span></section>"
+ },
+ {
+  "numero": 10,
+  "css": "&{background:var(--rouge);color:var(--creme)} .photo{left:0;top:0;width:216mm;height:164.2mm} .grand{left:18mm;top:175mm;width:180mm;white-space:nowrap} .grand span{display:block} .l1{font-size:64pt} .l2{font-size:97pt} .bas{left:18mm;top:241mm;width:180mm;display:flex;justify-content:space-between;align-items:flex-start} .bas .legende{width:112mm} .bas .signature{width:62mm;text-align:right;color:var(--beurre)} .folio{left:18mm;bottom:18mm}",
+  "html": "<section class=\"page\"><div class=\"cadre photo\"><img src=\"https://gazette.local/photo/p9\" alt=\"Un pain, des pommes et une gourde sur une nappe à carreaux, face à la mer\"></div><h2 class=\"abs titre grand\"><span class=\"l1\">Nappe à carreaux,</span><span class=\"l2\">vue sur mer</span></h2><div class=\"abs bas\"><p class=\"legende\">{{legende:p9}}</p><p class=\"signature\">{{prenom:p9}}, {{date:p9}}</p></div><span class=\"folio folio-g\">10</span></section>"
+ },
+ {
+  "numero": 11,
+  "css": "&{background:#eff0ef} .haut{left:18mm;top:19mm;width:180mm;font-size:54pt;white-space:nowrap} .haut span{display:block} .porte{left:36mm;top:63mm;width:144mm;height:184mm} .porte img{object-position:54.5% 50%} .fin{left:26mm;top:252mm;width:164mm} .fin .legende{font-size:18pt;line-height:1.28;text-wrap:balance} .fin .signature{margin-top:1.2mm;font-size:22pt;color:var(--mer)} .folio{right:18mm;bottom:18mm}",
+  "html": "<section class=\"page\"><h2 class=\"abs titre titre-m marin centre haut\"><span>La porte est</span><span>encore ouverte</span></h2><div class=\"cadre porte\"><img src=\"https://gazette.local/photo/p10\" alt=\"Des valises devant une porte bleue ouverte, entre deux massifs d’hortensias\"></div><div class=\"abs centre fin\"><p class=\"legende\">{{legende:p10}}</p><p class=\"signature\">{{prenom:p10}}, {{date:p10}}</p></div><span class=\"folio folio-d marin\">11</span></section>"
+ },
+ {
+  "numero": 12,
+  "css": "&{background:#dbe9ee}\n.ciel{object-position:85% 50%}\n.ours{left:15mm;top:18mm;width:110mm}\n.promesse{left:15mm;top:97mm;width:126mm;white-space:nowrap}\n.promesse span{display:block}",
+  "html": "<section class=\"page\"><img class=\"plein ciel\" src=\"https://gazette.local/dessin/d3\" alt=\"Un cerf-volant jaune, rouge et bleu dans un grand ciel, au-dessus de la mer et des dunes\"><p class=\"abs numero marin z2 ours\">P’tit News · n° 2 · novembre 2026</p><p class=\"abs note note-grande marin z2 promesse\"><span>Vivement les</span><span>grandes vacances :</span><span>on a un record de</span><span>3 minutes à battre !</span></p></section>"
+ }
+]
