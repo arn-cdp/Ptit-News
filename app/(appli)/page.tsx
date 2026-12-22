@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Camera } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { lireFamilleActive } from "@/lib/famille-active";
-import { urlsPhotos } from "@/lib/photos";
+import { urlsMiniatures } from "@/lib/photos";
 import { urlsAvatars } from "@/lib/avatars";
 import { avancementMois, ecart, etiquetteJour, jourDe, lireMois, moisCourant, moisDe, premierJour } from "@/lib/mois";
 import { EnTeteNumero } from "./EnTeteNumero";
@@ -54,7 +54,7 @@ async function Mur({ searchParams }: Props) {
 
   // Une requête par espace de stockage pour les URL signées (photos, avatars)
   const [photos, avatars] = await Promise.all([
-    urlsPhotos(supabase, posts.map((p) => p.photo_path)),
+    urlsMiniatures(supabase, posts.map((p) => p.photo_path)),
     urlsAvatars(supabase, posts.map((p) => p.profiles?.avatar_path)),
   ]);
 

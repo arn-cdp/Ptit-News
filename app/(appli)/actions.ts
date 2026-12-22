@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { BUCKET_PHOTOS } from "@/lib/photos";
+import { BUCKET_PHOTOS, cheminMiniature } from "@/lib/photos";
 
 export type ResultatPost = { ok: boolean; message?: string };
 
@@ -46,7 +46,7 @@ export async function supprimerPost(idPost: string): Promise<ResultatPost> {
   }
 
   // La photo ne sert plus à rien
-  await supabase.storage.from(BUCKET_PHOTOS).remove([post.photo_path]);
+  await supabase.storage.from(BUCKET_PHOTOS).remove([post.photo_path, cheminMiniature(post.photo_path)]);
 
   revalidatePath("/");
   return { ok: true };

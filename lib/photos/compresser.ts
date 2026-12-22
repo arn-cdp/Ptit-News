@@ -1,13 +1,14 @@
 // Compression des photos dans le navigateur, avant l'envoi (issue #44).
 // Le canvas ne garde que les pixels : les métadonnées (position GPS, appareil…) disparaissent.
 
-export const COTE_MAX = 2048; // pixels, sur le grand côté
+export const COTE_MAX = 3200; // pixels, sur le grand côté : qualité impression (gazette, choix C12)
+export const COTE_MINI = 1280; // miniature affichée sur le mur, plus légère à charger
 const QUALITE = 0.85;
 
-export class ErreurPhoto extends Error {}
+export class ErreurPhoto extends Error { }
 
 // Charge l'image en respectant le sens de la photo (orientation EXIF)
-async function charger(fichier: File): Promise<{ source: CanvasImageSource; largeur: number; hauteur: number; liberer: () => void }> {
+async function charger(fichier: Blob): Promise<{ source: CanvasImageSource; largeur: number; hauteur: number; liberer: () => void }> {
   // 1. Méthode rapide
   try {
     const bitmap = await createImageBitmap(fichier, { imageOrientation: "from-image" });
@@ -34,15 +35,16 @@ async function charger(fichier: File): Promise<{ source: CanvasImageSource; larg
   }
 }
 
-// Réduit à 2048 px maximum sur le grand côté et exporte en JPEG (qualité 0,85)
-export async function compresserPhoto(fichier: File): Promise<Blob> {
-  if (!fichier.type.startsWith("image/") && !/\.(heic|heif)$/i.test(fichier.name)) {
+// Réduit à coteMax pixels maximum sur le grand côté et exporte en JPEG (qualité 0,85)
+export async function compresserPhoto(fichier: File | Blob, coteMax = COTE_MAX): Promise<Blob> {
+  const nom = fichier instanceof File ? fichier.name : "";
+  if (!fichier.type.startsWith("image/") && !/\.(heic|heif)$/i.test(nom)) {
     throw new ErreurPhoto("Ce fichier n’est pas une image. Choisis une photo.");
   }
 
   const { source, largeur, hauteur, liberer } = await charger(fichier);
   try {
-    const echelle = Math.min(1, COTE_MAX / Math.max(largeur, hauteur));
+    const echelle = Math.min(1, coteMax / Math.max(largeur, hauteur));
     const l = Math.round(largeur * echelle);
     const h = Math.round(hauteur * echelle);
 

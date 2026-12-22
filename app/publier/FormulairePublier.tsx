@@ -4,8 +4,8 @@ import { startTransition, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ImagePlus, CircleAlert, Camera, Images } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import { BUCKET_PHOTOS, cheminPhoto } from "@/lib/photos";
-import { compresserPhoto, ErreurPhoto } from "@/lib/photos/compresser";
+import { BUCKET_PHOTOS, cheminMiniature, cheminPhoto } from "@/lib/photos";
+import { compresserPhoto, COTE_MINI, ErreurPhoto } from "@/lib/photos/compresser";
 import { publierPost } from "./actions";
 
 const LEGENDE_MAX = 300;
@@ -41,7 +41,9 @@ async function nettoyerPhotosOrphelines() {
       continue;
     }
     if (!data) {
-      const { error: erreurSuppression } = await supabase.storage.from(BUCKET_PHOTOS).remove([chemin]);
+      const { error: erreurSuppression } = await supabase.storage
+        .from(BUCKET_PHOTOS)
+        .remove([chemin, cheminMiniature(chemin)]);
       if (erreurSuppression) restants.push(chemin);
     }
   }
@@ -125,6 +127,16 @@ export function FormulairePublier({ idFamille }: { idFamille: string }) {
     const { error } = await supabase.storage
       .from(BUCKET_PHOTOS)
       .upload(chemin, photo, { contentType: "image/jpeg", upsert: false });
+
+    if (!error) {
+      // Miniature pour le mur. Si elle échoue, le mur affiche la grande photo.
+      const mini = await compresserPhoto(photo, COTE_MINI).catch(() => null);
+      if (mini) {
+        await supabase.storage
+          .from(BUCKET_PHOTOS)
+          .upload(cheminMiniature(chemin), mini, { contentType: "image/jpeg", upsert: false });
+      }
+    }
 
     if (error) {
       ecrireEnAttente(lireEnAttente().filter((c) => c !== chemin));

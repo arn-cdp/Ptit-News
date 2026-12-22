@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { lireFamilleActive } from "@/lib/famille-active";
-import { BUCKET_PHOTOS, cheminPhoto } from "@/lib/photos";
+import { BUCKET_PHOTOS, cheminMiniature, cheminPhoto } from "@/lib/photos";
 
 export type ResultatPublication = { ok: true } | { ok: false; message: string };
 
@@ -27,7 +27,7 @@ export async function publierPost(donnees: {
 
   // En cas de refus, la photo déjà envoyée ne doit pas rester seule dans le stockage
   async function echec(message: string): Promise<ResultatPublication> {
-    await supabase.storage.from(BUCKET_PHOTOS).remove([chemin]);
+    await supabase.storage.from(BUCKET_PHOTOS).remove([chemin, cheminMiniature(chemin)]);
     return { ok: false, message };
   }
 
