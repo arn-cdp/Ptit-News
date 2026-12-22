@@ -10,6 +10,14 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@sparticuz/chromium", "puppeteer-core"],
   // Fichiers lus au moment du rendu, à inclure dans la fonction Vercel
   outputFileTracingIncludes: {
+    // L'écran La Gazette (composition) et ses sous-routes
+    "/gazette": [
+      "./node_modules/@sparticuz/chromium/bin/**",
+      "./node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-*.woff2",
+      "./node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-*.woff2",
+      "./node_modules/@fontsource/caveat/files/caveat-latin-*-normal.woff2",
+      "./docs/ref_gazette/numero-exemple.html",
+    ],
     "/gazette/**": [
       "./node_modules/@sparticuz/chromium/bin/**",
       "./node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-*.woff2",

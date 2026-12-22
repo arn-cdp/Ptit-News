@@ -2,13 +2,17 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Plus, Users, User, type LucideIcon } from "lucide-react";
+import { BookOpen, House, Plus, Users, User, type LucideIcon } from "lucide-react";
 
 type Onglet = { href: string; label: string; icone: LucideIcon };
 
-const GAZETTE: Onglet = { href: "/", label: "Gazette", icone: BookOpen };
-const ONGLETS_DROITE: Onglet[] = [
+// 5 onglets (choix C16) : Accueil · Famille · ＋ · Gazette · Profil
+const ONGLETS_GAUCHE: Onglet[] = [
+  { href: "/", label: "Accueil", icone: House },
   { href: "/famille", label: "Famille", icone: Users },
+];
+const ONGLETS_DROITE: Onglet[] = [
+  { href: "/gazette", label: "Gazette", icone: BookOpen },
   { href: "/profil", label: "Profil", icone: User },
 ];
 
@@ -49,8 +53,8 @@ export function BarreOnglets() {
         aria-label="Navigation principale"
         className="fixed inset-x-6 bottom-[max(26px,env(safe-area-inset-bottom))] z-20 mx-auto max-w-[400px]"
       >
-        <div className="flex h-[68px] items-center justify-between rounded-[34px] bg-encre px-3.5 shadow-[0_10px_28px_rgba(0,0,0,0.18)]">
-          {lien(GAZETTE)}
+        <div className="flex h-[68px] items-center justify-between rounded-[34px] bg-encre px-4 shadow-[0_10px_28px_rgba(0,0,0,0.18)]">
+          {ONGLETS_GAUCHE.map(lien)}
 
           {/* Bouton central : publier un souvenir */}
           <Link
