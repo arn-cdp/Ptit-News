@@ -12,31 +12,6 @@ export type Database = {
   __InternalSupabase: {
     PostgrestVersion: "17.1"
   }
-  graphql_public: {
-    Tables: {
-      [_ in never]: never
-    }
-    Views: {
-      [_ in never]: never
-    }
-    Functions: {
-      graphql: {
-        Args: {
-          extensions?: Json
-          operationName?: string
-          query?: string
-          variables?: Json
-        }
-        Returns: Json
-      }
-    }
-    Enums: {
-      [_ in never]: never
-    }
-    CompositeTypes: {
-      [_ in never]: never
-    }
-  }
   public: {
     Tables: {
       failed_join_attempts: {
@@ -185,6 +160,88 @@ export type Database = {
           },
         ]
       }
+      gazettes: {
+        Row: {
+          compositions: number
+          cout_estime: number
+          created_at: string
+          defauts: Json | null
+          dessins: Json | null
+          erreur: string | null
+          etape: string
+          family_id: string
+          histoire: Json | null
+          id: string
+          issue_month: string
+          outils: Json | null
+          pages: Json | null
+          pdf_ecran: string | null
+          pdf_imprimeur: string | null
+          statut: string
+          updated_at: string
+          valide_le: string | null
+          valide_par: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          compositions?: number
+          cout_estime?: number
+          created_at?: string
+          defauts?: Json | null
+          dessins?: Json | null
+          erreur?: string | null
+          etape?: string
+          family_id: string
+          histoire?: Json | null
+          id?: string
+          issue_month: string
+          outils?: Json | null
+          pages?: Json | null
+          pdf_ecran?: string | null
+          pdf_imprimeur?: string | null
+          statut?: string
+          updated_at?: string
+          valide_le?: string | null
+          valide_par?: string | null
+        }
+        Update: {
+          compositions?: number
+          cout_estime?: number
+          created_at?: string
+          defauts?: Json | null
+          dessins?: Json | null
+          erreur?: string | null
+          etape?: string
+          family_id?: string
+          histoire?: Json | null
+          id?: string
+          issue_month?: string
+          outils?: Json | null
+          pages?: Json | null
+          pdf_ecran?: string | null
+          pdf_imprimeur?: string | null
+          statut?: string
+          updated_at?: string
+          valide_le?: string | null
+          valide_par?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gazettes_family_id_fkey"
+            columns: ["family_id"]
+            isOneToOne: false
+            referencedRelation: "families"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "gazettes_valide_par_fkey"
+            columns: ["valide_par"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       posts: {
         Row: {
           author_id: string
@@ -259,6 +316,8 @@ export type Database = {
     }
     Functions: {
       create_family: { Args: { p_name: string }; Returns: string }
+      gazette_fichier_lisible: { Args: { p_name: string }; Returns: boolean }
+      gazette_fichier_modifiable: { Args: { p_name: string }; Returns: boolean }
       generate_invite_code: {
         Args: Record<PropertyKey, never>
         Returns: string
@@ -270,6 +329,10 @@ export type Database = {
       remove_member: {
         Args: { p_family_id: string; p_user_id: string }
         Returns: undefined
+      }
+      reserver_composition: {
+        Args: { p_family_id: string; p_mois: string }
+        Returns: number
       }
       set_member_role: {
         Args: { p_family_id: string; p_role: string; p_user_id: string }
@@ -404,9 +467,6 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
-  graphql_public: {
-    Enums: {},
-  },
   public: {
     Enums: {},
   },

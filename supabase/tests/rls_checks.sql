@@ -11,6 +11,7 @@
 --   test-b@exemple.com  Bruno  membre de « Famille Un »
 --   test-c@exemple.com  Chloé  gestionnaire de « Famille Deux »
 --   « Le post d'Alice » + 1 photo dans le dossier de « Famille Un »
+--   Les numéros de gazette de test sont recréés à chaque lancement (section 0).
 -- =========================================================
 
 
@@ -30,6 +31,21 @@ delete from public.gazette_recipients where name = 'Mamie Test';
 insert into public.gazette_recipients (family_id, name, delivery, postal_address)
 select id, 'Mamie Test', 'postal', '1 rue du Test'
 from public.families where name = 'Famille Un';
+
+-- Gazettes (L4-05) : Famille Un a un numéro en cours ce mois-ci et un numéro
+-- validé en novembre 2026 ; Famille Deux a déjà utilisé ses 5 compositions.
+delete from public.gazettes
+where family_id in (select id from public.families where name in ('Famille Un', 'Famille Deux'));
+
+insert into public.gazettes (family_id, issue_month, statut, compositions)
+select id, (date_trunc('month', now() at time zone 'Europe/Paris'))::date, 'a_relire', 0
+from public.families where name = 'Famille Un'
+union all
+select id, date '2026-11-01', 'valide', 1
+from public.families where name = 'Famille Un'
+union all
+select id, (date_trunc('month', now() at time zone 'Europe/Paris'))::date, 'a_relire', 5
+from public.families where name = 'Famille Deux';
 
 
 -- =========================================================
@@ -85,7 +101,8 @@ with ids as (
   select
     (select id::text from public.families where name = 'Famille Un')       as f1,
     (select id::text from public.families where name = 'Famille Deux')     as f2,
-    (select id::text from auth.users where email = 'test-a@exemple.com')   as alice
+    (select id::text from auth.users where email = 'test-a@exemple.com')   as alice,
+    to_char(now() at time zone 'Europe/Paris', 'YYYY-MM')                  as mois
 ),
 tests as (
   select t.*
@@ -204,7 +221,63 @@ tests as (
 
     (31, 'test-b@exemple.com', 'Une photo hors du dossier de la famille est refusée', 'ERREUR 23514',
          format($q$insert into public.posts (family_id, caption, photo_path)
-                   values (%L, 'Mauvais dossier', %L)$q$, f1, f2 || '/ailleurs.jpg'))
+                   values (%L, 'Mauvais dossier', %L)$q$, f1, f2 || '/ailleurs.jpg')),
+
+    -- ---------- GAZETTES : ajouts du L4 (L4-05) ----------
+    (32, 'test-b@exemple.com', 'Bruno (membre) ne voit que le numéro validé', '1',
+         $q$select count(*) from public.gazettes$q$),
+
+    (33, 'test-a@exemple.com', 'Alice (gestionnaire) voit aussi le numéro en cours', '2',
+         $q$select count(*) from public.gazettes$q$),
+
+    (34, 'test-c@exemple.com', 'Chloé ne voit aucun numéro de la Famille Un', '0',
+         format($q$select count(*) from public.gazettes where family_id = %L$q$, f1)),
+
+    (35, 'test-b@exemple.com', 'Bruno (membre) ne peut pas lancer une composition', 'ERREUR 42501',
+         format($q$select public.reserver_composition(%L, (date_trunc('month', now() at time zone 'Europe/Paris'))::date)$q$, f1)),
+
+    (36, 'test-a@exemple.com', 'Alice lance une composition : il en reste 4', '4',
+         format($q$select public.reserver_composition(%L, (date_trunc('month', now() at time zone 'Europe/Paris'))::date)$q$, f1)),
+
+    (37, 'test-c@exemple.com', 'La 6e composition du mois est refusée', 'ERREUR PN012',
+         format($q$select public.reserver_composition(%L, (date_trunc('month', now() at time zone 'Europe/Paris'))::date)$q$, f2)),
+
+    (38, 'test-a@exemple.com', 'Alice ne peut pas remettre le compteur à zéro', 'ERREUR 42501',
+         $q$update public.gazettes set compositions = 0$q$),
+
+    (39, 'test-b@exemple.com', 'Bruno ne peut pas créer un numéro directement', 'ERREUR 42501',
+         format($q$insert into public.gazettes (family_id, issue_month) values (%L, '2026-10-01')$q$, f1)),
+
+    (40, 'test-b@exemple.com', 'Bruno ne peut pas modifier un numéro', '0',
+         $q$with x as (update public.gazettes set erreur = 'piraté' returning 1) select count(*) from x$q$),
+
+    (41, 'test-a@exemple.com', 'Un numéro validé ne change plus', 'ERREUR PN013',
+         $q$update public.gazettes set erreur = 'retouche' where statut = 'valide'$q$),
+
+    (42, 'test-a@exemple.com', 'Un numéro validé ne repasse pas en cours', 'ERREUR PN013',
+         $q$update public.gazettes set statut = 'en_cours' where statut = 'valide'$q$),
+
+    (43, 'test-b@exemple.com', 'Bruno lit les fichiers du numéro validé', 'true',
+         format($q$select public.gazette_fichier_lisible(%L)$q$, f1 || '/2026-11/numero.pdf')),
+
+    (44, 'test-b@exemple.com', 'Bruno ne lit pas les fichiers du numéro en cours', 'false',
+         format($q$select public.gazette_fichier_lisible(%L)$q$, f1 || '/' || mois || '/page-1.jpg')),
+
+    (45, 'test-c@exemple.com', 'Chloé ne lit pas les fichiers de la Famille Un', 'false',
+         format($q$select public.gazette_fichier_lisible(%L)$q$, f1 || '/2026-11/numero.pdf')),
+
+    (46, 'test-a@exemple.com', 'Alice dépose une page du numéro en cours (contrôle)', '1',
+         format($q$with x as (insert into storage.objects (bucket_id, name, owner_id)
+                   values ('gazettes', %L, auth.uid()::text) returning 1) select count(*) from x$q$,
+                f1 || '/' || mois || '/page-1.jpg')),
+
+    (47, 'test-a@exemple.com', 'Personne ne dépose de fichier dans un numéro validé', 'ERREUR 42501',
+         format($q$insert into storage.objects (bucket_id, name, owner_id)
+                   values ('gazettes', %L, auth.uid()::text)$q$, f1 || '/2026-11/retouche.pdf')),
+
+    (48, 'test-c@exemple.com', 'Chloé ne dépose rien dans la Famille Un', 'ERREUR 42501',
+         format($q$insert into storage.objects (bucket_id, name, owner_id)
+                   values ('gazettes', %L, auth.uid()::text)$q$, f1 || '/' || mois || '/intrus.pdf'))
 
   ) as t(n, qui, test, attendu, requete)
 )
