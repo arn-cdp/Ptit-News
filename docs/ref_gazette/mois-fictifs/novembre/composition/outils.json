@@ -1,0 +1,54 @@
+{
+ "palette": [
+  {
+   "hex": "#e2e3e2",
+   "role": "fond",
+   "poids": 602
+  },
+  {
+   "hex": "#343028",
+   "role": "texte",
+   "poids": 391
+  },
+  {
+   "hex": "#d9aa24",
+   "role": "accent",
+   "poids": 626
+  },
+  {
+   "hex": "#9fc6f0",
+   "role": "accent",
+   "poids": 456
+  },
+  {
+   "hex": "#a77456",
+   "role": "accent",
+   "poids": 361
+  },
+  {
+   "hex": "#6d88b6",
+   "role": "accent",
+   "poids": 328
+  }
+ ],
+ "dessins": [
+  {
+   "id": "d1",
+   "largeur": 1536,
+   "hauteur": 2048
+  },
+  {
+   "id": "d2",
+   "largeur": 1792,
+   "hauteur": 1792
+  },
+  {
+   "id": "d3",
+   "largeur": 1536,
+   "hauteur": 2048
+  }
+ ],
+ "detourees": [
+  "p2"
+ ]
+}

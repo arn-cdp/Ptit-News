@@ -1,0 +1,53 @@
+{
+ "css": ":root{--brume:#e2e3e2;--ardoise:#343028;--nuit:#26231d;--jaune:#d9aa24;--beurre:#f4dc8c;--ciel:#9fc6f0;--bleu:#6d88b6;--mer:#22375c;--terre:#a77456;--sable:#eadccb;--creme:#fbf4e7;--rouge:#a92a30;--marge:15mm;--f-titre:'Fraunces',Georgia,serif;--f-texte:'DM Sans',Arial,sans-serif;--f-main:'Caveat',cursive} .page{background:var(--brume);color:var(--ardoise);font-family:var(--f-texte);font-size:14.5pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact;hyphens:none} .abs{position:absolute} .plein{position:absolute;left:0;top:0;width:216mm;height:303mm;object-fit:cover} .cadre{position:absolute;overflow:hidden} .cadre img{width:100%;height:100%;object-fit:cover} .titre{font-family:var(--f-titre);font-weight:700;font-variation-settings:'SOFT' 100,'WONK' 1,'opsz' 144;line-height:.94;letter-spacing:-.03em;text-wrap:balance} .titre-geant{font-size:160pt;font-weight:800;line-height:.82;letter-spacing:-.045em} .titre-xl{font-size:104pt;line-height:.88;letter-spacing:-.04em} .titre-l{font-size:74pt} .titre-m{font-size:58pt;line-height:.98;letter-spacing:-.025em} .chapeau{font-family:var(--f-titre);font-weight:500;font-size:21pt;line-height:1.28;letter-spacing:-.005em;text-wrap:pretty} .texte{font-family:var(--f-texte);font-weight:400;font-size:14.5pt;line-height:1.48;text-wrap:pretty} .legende{font-family:var(--f-titre);font-weight:500;font-size:19pt;line-height:1.3;text-wrap:pretty} .legende-grande{font-size:29pt;line-height:1.2;font-weight:600;letter-spacing:-.012em} .signature{font-family:var(--f-main);font-weight:600;font-size:23pt;line-height:1.05} .note{font-family:var(--f-main);font-weight:600;font-size:27pt;line-height:1.08} .note-grande{font-size:42pt;line-height:1.02} .numero{font-family:var(--f-texte);font-weight:600;font-size:14pt;line-height:1.3} .cartel{font-family:var(--f-texte);font-size:14pt;line-height:1.4;padding-top:3mm;border-top:.5mm solid currentColor} .folio{position:absolute;bottom:15mm;z-index:5;font-family:var(--f-texte);font-weight:600;font-size:13pt;line-height:1;font-variant-numeric:lining-nums} .folio-g{left:15mm;text-align:left} .folio-d{right:15mm;text-align:right} .folio-pastille{width:10mm;height:10mm;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--creme);color:var(--ardoise)} .clair{color:var(--creme)} .sombre{color:var(--ardoise)} .marin{color:var(--mer)} .centre{text-align:center} .droite{text-align:right} .fond-brume{background:var(--brume)} .fond-sable{background:var(--sable)} .fond-creme{background:var(--creme)} .fond-beurre{background:var(--beurre)} .fond-nuit{background:var(--nuit);color:var(--creme)} .fond-rouge{background:var(--rouge);color:var(--creme)} .z1{z-index:1} .z2{z-index:2} .z3{z-index:3} .z4{z-index:4}",
+ "compositions": [
+  {
+   "numero": 1,
+   "composition": "Photo p2 en pleine page (cover, position 42 % 62 %), avec un voile bleu nuit dense en haut qui s’efface vers 120 mm, pour que le titre clair reste lisible sur le ciel comme sur les murs de pierre. « P’tit News » en deux lignes géantes décalées, vers 160 pt : « P’tit » calé à gauche, « News » calé à droite, ligne de base vers 103 mm. Le détourage de p2, superposé exactement, fait passer la main devant le pied du N seulement ; le visage reste dégagé. En bas à droite, sur le bitume sombre à côté du ciré (x de 141 à 201 mm), « Cap sur la mer ! » en trois lignes crème, puis le sous-titre et « n° 2 · novembre 2026 »."
+  },
+  {
+   "numero": 2,
+   "composition": "Le dessin d1 occupe toute la page, très légèrement agrandi pour que son bord de papier peint tombe hors du cadre. Dans le grand ciel vide, entre 18 et 125 mm, un titre bleu marine aligné à gauche, « Tout au bout, la mer », vers 74 pt, suivi de deux ou trois phrases courtes. Rien ne touche le soleil, le phare ni le train : l’œil descend du titre vers la mer, puis suit les rails. Folio crème en bas à gauche, sur une pastille."
+  },
+  {
+   "numero": 3,
+   "composition": "La photo p1, entière, occupe toute la largeur en haut de page (216 × 164 mm), avec les deux sacs à dos complets. Dessous, un aplat sable uni porte un titre très court et énorme, « On y va ! », vers 104 pt, brun ardoise, sur une seule ligne. La légende et la signature manuscrite se placent sous le titre, dans une colonne étroite à gauche, et le reste du sable demeure vide. Après la page 2, où le texte était dans le ciel, tout le poids passe en bas."
+  },
+  {
+   "numero": 4,
+   "composition": "Photo p3 en pleine page, sans aucun aplat, cadrée à 60 % en largeur pour poser les deux silhouettes un peu à droite du centre, à mi-hauteur. Pas de titre : seulement la légende en grand, crème, sur le sable mouillé du bas (entre 240 et 275 mm), avec un léger dégradé sombre pour la lisibilité. La signature manuscrite suit, toute petite face au ciel. L’idée forte est l’échelle : deux points noirs dans une page immense."
+  },
+  {
+   "numero": 5,
+   "composition": "Page affiche : un aplat bleu, accordé au haut du ciel de la photo, couvre les 139 premiers millimètres. Un « 3 » colossal, vers 330 pt, bleu marine, est calé à gauche, et « minutes » s’aligne sur son pied à droite, comme un record au tableau d’affichage. La légende et la signature tiennent sur une bande calme juste en dessous. La photo p4, entière (216 × 164 mm), occupe le bas à fond perdu ; son bord supérieur se fond dans l’aplat sur 5 mm au plus, sans toucher le cerf-volant."
+  },
+  {
+   "numero": 6,
+   "composition": "Un bandeau jaune beurre de 78 mm en haut porte un titre gourmand sur une ligne, « Encore une ? », vers 74 pt, brun ardoise, avec la légende et la signature juste dessous. La photo p5 remplit tout le reste à fond perdu sur trois côtés (216 × 225 mm), cadrée vers le bas (position 50 % 100 %) pour garder l’assiette entière, les mains autour et le bois de la table. L’idée forte est la gourmandise en gros plan : aucun texte sur la photo, seulement le folio en pastille crème."
+  },
+  {
+   "numero": 7,
+   "composition": "Fond crème très clair et ambiance de salle d’exposition : titre « Le petit musée » en haut, vers 70 pt, sur une ligne. La photo p6, entière (156 × 119 mm), est accrochée au centre, à partir de 60 mm, avec un filet fin autour comme un cadre. En bas à droite, le grand coquillage d2 est posé seul, ses bords fondus dans le crème par un masque doux. À gauche, la légende et un petit cartel de musée, « Pièce manquante, vue d’artiste », répondent à la blague."
+  },
+  {
+   "numero": 8,
+   "composition": "Fond brun ardoise presque noir sur toute la page. La photo p7, entière (176 × 134 mm), est centrée à partir de 52 mm, avec un halo chaud très discret autour, comme une fenêtre éclairée dans la nuit. Au-dessus, rien : ce vide ralentit la lecture. Dessous, tout est centré : titre crème « Jour de pluie », vers 58 pt, puis légende courte et signature jaune clair."
+  },
+  {
+   "numero": 9,
+   "composition": "Photo p8 en pleine page, cadrée à 41 % en largeur : le phare entier, sa pointe vers 81 mm, les rochers et l’écume jusqu’en bas. Pas de titre ni d’aplat. Seule la légende est posée dans le ciel, entre 18 et 68 mm, en grand (vers 29 pt), brun très foncé sur les nuages clairs, avec la signature manuscrite à sa suite. Après la page sombre de gauche, la couleur éclate d’un coup."
+  },
+  {
+   "numero": 10,
+   "composition": "La photo p9, entière, occupe toute la largeur en haut (216 × 164 mm), avec les chaussures de chaque côté, le pain et les pommes au milieu. Le bas est un grand aplat rouge tiré de la nappe, en coupe franche, sans ornement. Un titre crème très large court d’une marge à l’autre sur deux lignes, « Nappe à carreaux, vue sur mer », vers 60 pt. La légende se place dessous à gauche et la signature à droite, sur la même ligne de départ."
+  },
+  {
+   "numero": 11,
+   "composition": "Fond gris brume très clair et larges marges : la page respire après le rouge. En haut, un titre bleu marine centré sur deux lignes, « La porte est encore ouverte », vers 54 pt. Au centre, la photo p10 est cadrée en hauteur (144 × 192 mm, à partir de 66 mm, position horizontale 54,5 %) pour garder la porte bleue, toutes les valises et des hortensias de chaque côté. Dessous, seulement la légende et la signature, centrées et courtes."
+  },
+  {
+   "numero": 12,
+   "composition": "Le dessin d3 couvre toute la page, cadré vers la droite (position horizontale 85 %) pour garder le cerf-volant et son ruban bien à l’intérieur de la coupe. Dans le ciel vide, à gauche du fil (x de 15 à 120 mm, y de 95 à 165 mm), une seule phrase manuscrite en Caveat, vers 42 pt, bleu marine, évoque les grandes vacances et les 3 minutes à battre. En haut à gauche, une petite ligne « P’tit News · n° 2 · novembre 2026 » signe le numéro. Ni folio, ni aplat : le vide du ciel fait la fin."
+  }
+ ]
+}
