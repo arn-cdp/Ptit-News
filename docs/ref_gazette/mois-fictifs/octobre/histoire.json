@@ -1,0 +1,207 @@
+{
+  "histoire_trouvee": false,
+  "fil": "Pas une seule histoire, mais un mois d’octobre entier, de la première soupe de l’automne aux citrouilles allumées du 31. Les photos suivent l’ordre des dates, reliées par les couleurs de la saison : feuilles rousses, potiron, rouge tomate, et le turquoise d’un vélo tout neuf.",
+  "titre_une": "Tout feu, tout feuilles",
+  "sous_titre": "Un vélo neuf, un match gagné, un parapluie perdu et trois citrouilles allumées : octobre 2026 en dix photos.",
+  "ambiance": "Plein automne : soleil rasant dans les feuilles, bois sombre de la table, lampe douce près du canapé, pavés mouillés, puis la lueur des bougies à la nuit tombée. Le numéro avance de la lumière du jour vers le soir. Palette : orange potiron, jaune moutarde, rouge tomate, turquoise du vélo, bleu nuit du parapluie, et un crème chaud pour respirer.",
+  "style_dessins": "Hand-painted gouache illustration in the spirit of a classic mid-century European picture book: broad opaque brushstrokes, visible dry-brush texture, soft paper grain, simplified rounded shapes, no outlines, gentle natural light, limited palette of pumpkin orange, mustard yellow, tomato red, turquoise, midnight blue and warm cream",
+  "dessins": [
+    {
+      "id": "d1",
+      "description": "A large autumn tree with a thick trunk and a wide crown of orange, mustard and red leaves, filling the upper two thirds of the image, with leaves drifting down in a light breeze. At the foot of the tree, on a deep carpet of fallen leaves: a small turquoise child's bicycle leaning against the trunk, a plain white and grey football, a wicker basket full of red and yellow cherry tomatoes, one round uncarved orange pumpkin, and an open midnight blue umbrella resting upside down. Plain warm cream sky with generous empty space around the crown. No people, no animals, no text, no letters, no logos.",
+      "format": "portrait"
+    },
+    {
+      "id": "d2",
+      "description": "A quiet autumn night scene: a ginger tabby cat with pale stripes sleeping curled up in a ball, eyes closed, tail wrapped around its body, nestled in a big soft pile of orange, mustard and red fallen leaves in the lower third of the image. Above, a vast calm midnight blue sky, mostly empty, with a small cream crescent moon and three or four single leaves floating down. Peaceful, tender mood, soft moonlight on the leaves. No people, no buildings, no text, no letters.",
+      "format": "portrait"
+    }
+  ],
+  "photo_une": "p9",
+  "photos_a_detourer": [
+    "p9"
+  ],
+  "legendes_omises": [],
+  "photos": [
+    {
+      "id": "p1",
+      "sujet": {
+        "x": 0.49,
+        "y": 0.51
+      }
+    },
+    {
+      "id": "p2",
+      "sujet": {
+        "x": 0.52,
+        "y": 0.48
+      }
+    },
+    {
+      "id": "p3",
+      "sujet": {
+        "x": 0.51,
+        "y": 0.49
+      }
+    },
+    {
+      "id": "p4",
+      "sujet": {
+        "x": 0.35,
+        "y": 0.54
+      }
+    },
+    {
+      "id": "p5",
+      "sujet": {
+        "x": 0.49,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "p6",
+      "sujet": {
+        "x": 0.51,
+        "y": 0.52
+      }
+    },
+    {
+      "id": "p7",
+      "sujet": {
+        "x": 0.51,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "p8",
+      "sujet": {
+        "x": 0.51,
+        "y": 0.47
+      }
+    },
+    {
+      "id": "p9",
+      "sujet": {
+        "x": 0.52,
+        "y": 0.25
+      }
+    },
+    {
+      "id": "p10",
+      "sujet": {
+        "x": 0.5,
+        "y": 0.49
+      }
+    }
+  ],
+  "pages": [
+    {
+      "numero": 1,
+      "role": "La une",
+      "photos": [
+        "p9"
+      ],
+      "dessins": [],
+      "intention": "Photo pleine page, cadrée en hauteur autour de la bottine rouge. Le titre, immense et crème, est posé dans les feuilles assombries, et la semelle détourée passe juste devant le haut des lettres, comme si elle allait atterrir dessus."
+    },
+    {
+      "numero": 2,
+      "role": "Ouverture",
+      "photos": [],
+      "dessins": [
+        "d1"
+      ],
+      "intention": "Un seul grand dessin pleine page : les objets du mois réunis au pied d’un arbre. Quelques phrases courtes dans le ciel crème annoncent le numéro, sans sommaire chargé."
+    },
+    {
+      "numero": 3,
+      "role": "Le vélo neuf",
+      "photos": [
+        "p1"
+      ],
+      "dessins": [],
+      "intention": "Une page toute turquoise, prise à la couleur du cadre. Titre géant en haut, photo entière à fond perdu en bas, les deux roues bien visibles : le vélo est la vedette."
+    },
+    {
+      "numero": 4,
+      "role": "La première soupe",
+      "photos": [
+        "p2"
+      ],
+      "dessins": [],
+      "intention": "La photo presque entière occupe toute la largeur et presque toute la hauteur, bol et potiron complets. Un petit titre et la légende tiennent dans une fine bande orange potiron : on doit presque sentir la soupe."
+    },
+    {
+      "numero": 5,
+      "role": "La sieste de Moustache",
+      "photos": [
+        "p3"
+      ],
+      "dessins": [],
+      "intention": "La page la plus calme du numéro : grand aplat moutarde qui prolonge le canapé, photo au milieu, beaucoup de vide autour. Le titre parle tout bas, pour ne pas réveiller le chat."
+    },
+    {
+      "numero": 6,
+      "role": "Le match gagné",
+      "photos": [
+        "p4"
+      ],
+      "dessins": [],
+      "intention": "Le score 3 à 1 en chiffres gigantesques, rouge maillot sur crème, comme un tableau d’affichage. La photo est montrée entière, sur toute la largeur, pour garder tous les joueurs et la boue, sans désigner personne."
+    },
+    {
+      "numero": 7,
+      "role": "Le dessin de l’école",
+      "photos": [
+        "p5"
+      ],
+      "dessins": [],
+      "intention": "Traité comme une œuvre au musée : photo en hauteur, centrée, larges marges crème et légende en cartel. Aucun autre dessin sur la page, celui au crayon suffit : une maison, un arbre vert et bleu, six bonshommes."
+    },
+    {
+      "numero": 8,
+      "role": "Les dernières tomates",
+      "photos": [
+        "p6"
+      ],
+      "dessins": [],
+      "intention": "Le panier entier, anse comprise, occupe les deux tiers bas de la page à fond perdu. Au-dessus, un grand titre rouge tomate sur crème salue la fin de la récolte."
+    },
+    {
+      "numero": 9,
+      "role": "Le dinosaure du muséum",
+      "photos": [
+        "p7"
+      ],
+      "dessins": [],
+      "intention": "Jouer sur l’échelle : la photo remplit le haut de la page sur toute la largeur, squelette et silhouette de dos complets. Dessous, sur fond bleu nuit, un titre énorme à la mesure de la bête et un tout petit texte."
+    },
+    {
+      "numero": 10,
+      "role": "Le parapluie vaincu",
+      "photos": [
+        "p8"
+      ],
+      "dessins": [],
+      "intention": "Photo pleine page, le parapluie entier au centre comme un héros tombé. Un titre court et la légende, en crème, sont posés en bas sur le reflet assombri de la flaque, avec un humour tendre."
+    },
+    {
+      "numero": 11,
+      "role": "Les citrouilles du 31",
+      "photos": [
+        "p10"
+      ],
+      "dessins": [],
+      "intention": "La nuit tombe sur la page : fond presque noir qui prolonge la photo, montrée sur toute la largeur avec les trois citrouilles complètes. Leur lueur orange est la seule lumière, reprise par le grand titre."
+    },
+    {
+      "numero": 12,
+      "role": "Quatrième de couverture",
+      "photos": [],
+      "dessins": [
+        "d2"
+      ],
+      "intention": "Fin en douceur : un chat roux endormi dans les feuilles, sous un grand ciel bleu nuit, en écho à la sieste du mois. Une seule phrase de bonne nuit à octobre, dans le ciel, et rien d’autre."
+    }
+  ]
+}

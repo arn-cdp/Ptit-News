@@ -1,0 +1,16 @@
+{
+  "mois": "2026-10",
+  "description": "Mois fictif SANS lien entre les photos : des moments du quotidien, dans l’ordre des dates.",
+  "posts": [
+    { "fichier": "01.jpg", "prenom": "Léa", "date": "2026-10-02T17:00:00Z", "legende": "Mon nouveau vélo !!!", "prompt": "candid smartphone photo, a shiny new turquoise children's bicycle with a bell standing in a garage, afternoon light" },
+    { "fichier": "02.jpg", "prenom": "Marc", "date": "2026-10-04T12:40:00Z", "legende": "Soupe de potiron maison, la première de l’automne.", "prompt": "smartphone photo, bowl of orange pumpkin soup with croutons and cream swirl on a rustic table, a small pumpkin beside it" },
+    { "fichier": "03.jpg", "prenom": "Camille", "date": "2026-10-07T19:10:00Z", "legende": "Moustache a trouvé la meilleure place du canapé.", "prompt": "candid smartphone photo, a ginger tabby cat curled up asleep on a mustard yellow sofa cushion, cosy evening lamp light" },
+    { "fichier": "04.jpg", "prenom": "Hugo", "date": "2026-10-10T15:30:00Z", "legende": "On a gagné 3 à 1 ! J’ai marqué le deuxième.", "prompt": "candid smartphone photo, kids football match on a muddy grass pitch, players in red jerseys running, seen from the sideline, distant, no clear faces" },
+    { "fichier": "05.jpg", "prenom": "Léa", "date": "2026-10-13T16:20:00Z", "legende": "Dessin fait à l’école : notre maison avec tout le monde.", "prompt": "smartphone photo of a child's crayon drawing on a fridge door held by magnets, a house, a tree and stick figures, colorful" },
+    { "fichier": "06.jpg", "prenom": "Marc", "date": "2026-10-17T10:00:00Z", "legende": "Les dernières tomates du jardin.", "prompt": "smartphone photo, a wicker basket full of red and yellow cherry tomatoes in a vegetable garden, autumn morning dew" },
+    { "fichier": "07.jpg", "prenom": "Camille", "date": "2026-10-21T14:45:00Z", "legende": "Le squelette de dinosaure du muséum, impressionnant.", "prompt": "smartphone photo, huge dinosaur skeleton in a natural history museum gallery, tall windows, small visitors far below, seen from behind" },
+    { "fichier": "08.jpg", "prenom": "Hugo", "date": "2026-10-24T08:20:00Z", "legende": "Le parapluie n’a pas survécu au vent.", "prompt": "candid smartphone photo, a broken inside-out umbrella in a puddle on a city sidewalk, autumn leaves, rainy morning" },
+    { "fichier": "09.jpg", "prenom": "Léa", "date": "2026-10-27T17:50:00Z", "legende": "Tas de feuilles = meilleur jeu du monde.", "prompt": "candid smartphone photo, big pile of orange and yellow autumn leaves in a park, a child's red boots jumping into it, low sun" },
+    { "fichier": "10.jpg", "prenom": "Marc", "date": "2026-10-31T20:00:00Z", "legende": "Citrouilles sculptées pour ce soir.", "prompt": "smartphone photo, three carved jack-o-lanterns glowing on a doorstep at night, candles inside, warm light" }
+  ]
+}

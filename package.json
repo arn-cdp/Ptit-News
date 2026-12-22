@@ -13,6 +13,8 @@
     "db:status": "supabase migration list --remote"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0",
+    "@fal-ai/client": "^1.11.0",
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource-variable/fraunces": "^5.3.2",
     "@fontsource/caveat": "^5.3.1",
@@ -23,7 +25,8 @@
     "next": "16.5.1",
     "puppeteer-core": "26.3.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

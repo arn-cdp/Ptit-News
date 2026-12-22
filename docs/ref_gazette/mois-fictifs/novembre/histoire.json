@@ -1,0 +1,214 @@
+{
+  "histoire_trouvee": true,
+  "fil": "Un séjour à la mer, du départ à l’aube sur un quai de gare jusqu’aux valises du dernier matin. Entre les deux : Papi en ciré jaune, la plage, les crêpes de Mamie, un jour de pluie, un phare et un pique-nique dans les rochers.",
+  "titre_une": "Cap sur la mer !",
+  "sous_titre": "Papi en ciré jaune, les crêpes de Mamie et un phare au couchant",
+  "ambiance": "Bord de mer en novembre : grand air, ciel changeant, pierre grise et sable mouillé, puis la chaleur d’une cuisine et d’une table en bois. La lumière va de l’aube dorée au couchant orangé. Palette tirée des photos : jaune ciré, bleu profond de la mer, bleu clair du ciel, rouge du phare, sable clair et brun ardoise pour les textes.",
+  "style_dessins": "Hand-painted gouache illustration in the spirit of mid-century French seaside travel posters: large simple flat shapes, soft visible dry-brush texture, subtle paper grain, no black outlines, generous empty space, limited palette of raincoat yellow, deep sea blue, pale sky blue, lighthouse red, warm sand and dark slate brown, gentle low-angle light, calm and nostalgic mood",
+  "dessins": [
+    {
+      "id": "d1",
+      "description": "Hand-painted gouache illustration in the style of a mid-century French seaside travel poster, large flat shapes, dry-brush texture, no outlines. A small grey passenger train with a thin red stripe, seen from far away and high above, follows a gently curving railway line through autumn fields towards a wide deep-blue sea on the horizon. Early dawn, pale golden sun just above the water, long soft shadows, a few bare trees. The upper half of the image is a calm, empty sky fading from warm yellow to pale blue. Limited palette of golden yellow, deep sea blue, pale sky blue, warm sand, slate brown and a touch of red. No people, no text, no letters, no numbers, no logos.",
+      "format": "portrait"
+    },
+    {
+      "id": "d2",
+      "description": "Hand-painted gouache illustration in the style of a mid-century French seaside travel poster, large flat shapes, dry-brush texture, no outlines. One single large spiral seashell, seen from the side, centered, with elegant ridges in warm sand, cream and soft pink-red tones, and a small deep-blue shadow beneath it. Plain, even, very pale warm cream background with wide empty margins all around, the shell entirely visible. Simple, slightly humorous, like a precious museum piece. No people, no animals, no text, no letters, no numbers.",
+      "format": "carre"
+    },
+    {
+      "id": "d3",
+      "description": "Hand-painted gouache illustration in the style of a mid-century French seaside travel poster, large flat shapes, dry-brush texture, no outlines. A single colorful kite in yellow, red and blue with long fluttering ribbon tails flies high in the upper right of an immense pale blue sky, its thin string curving down and disappearing behind a low sand dune with tufts of green and golden beach grass at the very bottom of the image. A narrow strip of deep-blue sea on the horizon. The middle and left of the sky are empty and calm. Soft late-afternoon light, limited palette of yellow, red, deep sea blue, pale sky blue and warm sand. No people, no hands, no text, no letters, no numbers.",
+      "format": "portrait"
+    }
+  ],
+  "photo_une": "p2",
+  "photos_a_detourer": [
+    "p2"
+  ],
+  "legendes_omises": [],
+  "photos": [
+    {
+      "id": "p1",
+      "sujet": {
+        "x": 0.5,
+        "y": 0.58
+      }
+    },
+    {
+      "id": "p2",
+      "sujet": {
+        "x": 0.42,
+        "y": 0.62
+      }
+    },
+    {
+      "id": "p3",
+      "sujet": {
+        "x": 0.6,
+        "y": 0.54
+      }
+    },
+    {
+      "id": "p4",
+      "sujet": {
+        "x": 0.56,
+        "y": 0.48
+      }
+    },
+    {
+      "id": "p5",
+      "sujet": {
+        "x": 0.5,
+        "y": 0.62
+      }
+    },
+    {
+      "id": "p6",
+      "sujet": {
+        "x": 0.46,
+        "y": 0.47
+      }
+    },
+    {
+      "id": "p7",
+      "sujet": {
+        "x": 0.51,
+        "y": 0.68
+      }
+    },
+    {
+      "id": "p8",
+      "sujet": {
+        "x": 0.41,
+        "y": 0.45
+      }
+    },
+    {
+      "id": "p9",
+      "sujet": {
+        "x": 0.47,
+        "y": 0.64
+      }
+    },
+    {
+      "id": "p10",
+      "sujet": {
+        "x": 0.5,
+        "y": 0.55
+      }
+    }
+  ],
+  "pages": [
+    {
+      "numero": 1,
+      "role": "La une",
+      "photos": [
+        "p2"
+      ],
+      "dessins": [],
+      "intention": "Papi en pleine page, bras levé, comme s’il saluait le lecteur. Le titre géant occupe le ciel gris et la main levée, détourée, passe devant les lettres sans gêner la lecture ; le visage reste entièrement dégagé."
+    },
+    {
+      "numero": 2,
+      "role": "Ouverture du récit",
+      "photos": [],
+      "dessins": [
+        "d1"
+      ],
+      "intention": "Le dessin du petit train qui file vers la mer occupe toute la page. Dans le grand ciel vide, un titre et quelques phrases courtes lancent le voyage."
+    },
+    {
+      "numero": 3,
+      "role": "Le départ",
+      "photos": [
+        "p1"
+      ],
+      "dessins": [],
+      "intention": "La photo du quai, sur toute la largeur et sans recadrage latéral, garde les deux sacs à dos entiers. Dessous, un très grand titre sur fond sable et beaucoup de calme : l’aventure commence de dos."
+    },
+    {
+      "numero": 4,
+      "role": "Grande respiration : la plage",
+      "photos": [
+        "p3"
+      ],
+      "dessins": [],
+      "intention": "Photo pleine page, cadrée autour des deux petites silhouettes au bord de l’eau. Presque pas de texte : le ciel et son reflet dans le sable mouillé font tout le travail."
+    },
+    {
+      "numero": 5,
+      "role": "L’exploit du cerf-volant",
+      "photos": [
+        "p4"
+      ],
+      "dessins": [],
+      "intention": "Un « 3 minutes » gigantesque, traité comme un record sportif, sur un aplat bleu qui prolonge le ciel de la photo. La photo entière est posée en bas de page, du cerf-volant jusqu’aux mains qui tiennent le fil."
+    },
+    {
+      "numero": 6,
+      "role": "La pause gourmande",
+      "photos": [
+        "p5"
+      ],
+      "dessins": [],
+      "intention": "Les crêpes en très grand, à fond perdu sur trois côtés, avec la lumière chaude de la cuisine. Un bandeau jaune beurre en haut porte un titre gourmand et court ; l’assiette reste entière."
+    },
+    {
+      "numero": 7,
+      "role": "Le petit musée des coquillages",
+      "photos": [
+        "p6"
+      ],
+      "dessins": [
+        "d2"
+      ],
+      "intention": "La boîte de coquillages est présentée comme une collection de musée, sur fond crème très clair. En dessous, un seul grand coquillage dessiné joue le rôle du fameux manquant, en clin d’œil à la blague de la légende."
+    },
+    {
+      "numero": 8,
+      "role": "Le jour de pluie",
+      "photos": [
+        "p7"
+      ],
+      "dessins": [],
+      "intention": "Page sombre et douillette, sur fond brun ardoise : la photo du puzzle, entière, est placée au centre comme une fenêtre éclairée. Titre clair et texte bref, pour un rythme volontairement ralenti."
+    },
+    {
+      "numero": 9,
+      "role": "Le grand moment : le phare",
+      "photos": [
+        "p8"
+      ],
+      "dessins": [],
+      "intention": "Après la pluie, l’embrasement : le phare rouge en pleine page, entier, face aux vagues. Seule la légende est posée dans le ciel, en grand, là où le fond est assez calme pour rester lisible."
+    },
+    {
+      "numero": 10,
+      "role": "Le pique-nique",
+      "photos": [
+        "p9"
+      ],
+      "dessins": [],
+      "intention": "La photo prend toute la largeur en haut de page, avec les chaussures de chaque côté, le pain et les pommes au milieu. Le bas devient un grand aplat rouge, tiré de la nappe à carreaux, avec un titre clair très large."
+    },
+    {
+      "numero": 11,
+      "role": "Le dernier matin",
+      "photos": [
+        "p10"
+      ],
+      "dessins": [],
+      "intention": "La photo est cadrée en hauteur autour de la porte bleue, avec toutes les valises et des hortensias de chaque côté, dans une large marge claire. Ton tendre et texte minimal : on part, mais la porte est encore ouverte."
+    },
+    {
+      "numero": 12,
+      "role": "Quatrième de couverture",
+      "photos": [],
+      "dessins": [
+        "d3"
+      ],
+      "intention": "Le cerf-volant dessiné flotte seul dans un ciel immense et répond au record de la page 5. Une courte phrase manuscrite évoque les grandes vacances et ces 3 minutes qui restent à battre : la fin ressemble à une promesse."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "mois": "2026-11",
+  "description": "Mois fictif AVEC une histoire : les vacances de la Toussaint chez Papi et Mamie, au bord de la mer en Bretagne.",
+  "posts": [
+    { "fichier": "01.jpg", "prenom": "Camille", "date": "2026-11-01T09:40:00Z", "legende": "Départ à l’aube, direction la mer !", "prompt": "candid smartphone photo, two kids with backpacks on a train platform at dawn, seen from behind, soft morning light, autumn coats" },
+    { "fichier": "02.jpg", "prenom": "Hugo", "date": "2026-11-01T15:10:00Z", "legende": "Papi nous attendait avec son vieux ciré jaune.", "prompt": "candid smartphone photo, an old man in a yellow raincoat waving on a small Breton village street, granite houses, grey sky, seen from a distance" },
+    { "fichier": "03.jpg", "prenom": "Léa", "date": "2026-11-02T11:20:00Z", "legende": "Première balade sur la plage, il fait frais mais quel ciel.", "prompt": "candid smartphone photo, wide empty Breton beach in autumn, dramatic blue sky with clouds, two small figures walking far away, wet sand reflections" },
+    { "fichier": "04.jpg", "prenom": "Camille", "date": "2026-11-02T16:45:00Z", "legende": "Le cerf-volant a tenu 3 minutes. Record battu.", "prompt": "candid smartphone photo, colorful kite flying high above dunes with beach grass, strong wind, child's arm holding the string in foreground" },
+    { "fichier": "05.jpg", "prenom": "Marc", "date": "2026-11-03T18:30:00Z", "legende": "Les crêpes de Mamie, on ne s’en lasse pas.", "prompt": "candid smartphone photo, stack of golden Breton crepes on a plate on a wooden kitchen table, bowl of butter, jar of salted caramel, warm lamp light, hands reaching" },
+    { "fichier": "06.jpg", "prenom": "Hugo", "date": "2026-11-04T10:05:00Z", "legende": "Ma collection de coquillages (il en manque un, Léa l’a mangé... non je rigole).", "prompt": "top-down smartphone photo, collection of seashells arranged in rows on a white windowsill, morning light, small handwritten-free cardboard box" },
+    { "fichier": "07.jpg", "prenom": "Léa", "date": "2026-11-05T14:00:00Z", "legende": "Il a plu toute la journée, alors puzzle géant.", "prompt": "candid smartphone photo, a big unfinished jigsaw puzzle on a living room table, rain on the window behind, cup of hot chocolate, cosy atmosphere" },
+    { "fichier": "08.jpg", "prenom": "Marc", "date": "2026-11-06T17:20:00Z", "legende": "Le phare au coucher du soleil.", "prompt": "smartphone photo, red and white lighthouse on rocks at sunset, orange and pink sky, waves crashing, Brittany coast" },
+    { "fichier": "09.jpg", "prenom": "Camille", "date": "2026-11-07T12:30:00Z", "legende": "Pique-nique dans les rochers avec Papi.", "prompt": "candid smartphone photo, picnic on coastal rocks, baguette, apples and thermos on a checked blanket, sea in background, sunny autumn day, people's legs in hiking boots" },
+    { "fichier": "10.jpg", "prenom": "Hugo", "date": "2026-11-08T08:15:00Z", "legende": "Dernier matin. On reviendra pour les grandes vacances.", "prompt": "candid smartphone photo, suitcases by the blue front door of a stone cottage with hydrangeas, morning light, an old couple's silhouettes in the doorway, no faces visible" }
+  ]
+}
