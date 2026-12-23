@@ -20,11 +20,11 @@ Projet personnel, mené en *build in public*, piloté par lots, avec des jalons 
 | L1 | Base de données et sécurité (RLS) | Un membre ne lit que les posts de sa famille | ✅ Terminé (`v0.0.2`) |
 | L2 | Comptes et famille | Un 2e compte rejoint la famille avec un code | ✅ Terminé (`v0.0.3`) |
 | L3 | Publication et mur | Publier depuis un téléphone et voir le post | ✅ Terminé (`v0.0.4`) |
-| L4 | Gazette PDF | Un PDF A4 lisible et imprimable | ⚪ À faire |
+| L4 | Gazette magazine | L'IA compose un magazine prêt pour l'imprimeur | 🟡 En recette (`v0.0.5`) |
 | L5 | PWA et recette | 1 ou 2 proches publient sans aide | ⚪ À faire |
 | L6 | Livraison | Gazette n°1 offerte le 25 décembre | ⚪ À faire |
 
-Cahiers de recette : [L2](docs/recette-l2.md) · [L3](docs/recette-l3.md)
+Cahiers de recette : [L2](docs/recette-l2.md) · [L3](docs/recette-l3.md) · [L4](docs/recette-l4.md)
 
 La phase 2 (janvier à mars 2027) ajoutera le bouclage automatique, les commentaires, une gazette plus soignée, l'envoi postal, des tests de l'interface et des sauvegardes automatiques.
 
@@ -35,6 +35,7 @@ La phase 2 (janvier à mars 2027) ajoutera le bouclage automatique, les commenta
 - **Publier** : prendre une photo sur le moment ou la choisir dans la galerie, ajouter une légende (300 caractères). La photo est réduite et nettoyée (sens, position GPS) dans le téléphone avant l'envoi
 - **Le mur** : le numéro du mois (« Décembre n°3 »), la jauge du numéro avant le bouclage, une bande de vignettes par jour, puis le fil des posts ; navigation vers les numéros précédents
 - **Modifier et modérer** : l'auteur modifie sa légende ou supprime son post ; un gestionnaire peut retirer le post d'un membre
+- **La gazette** : chaque mois, l'IA propose un thème à partir des photos et des légendes, puis compose le magazine (une photo en une, 3 photos par page avec leurs légendes mot pour mot, un proverbe pour finir). L'administrateur choisit le thème, relit et valide ; toute la famille ouvre, partage ou télécharge le PDF, avec une version pour l'imprimeur. Détails : [docs/gazette.md](docs/gazette.md)
 - **Installable** : l'appli s'ajoute à l'écran d'accueil du téléphone, avec son icône
 
 ## Stack
@@ -43,7 +44,8 @@ La phase 2 (janvier à mars 2027) ajoutera le bouclage automatique, les commenta
 - **Supabase** : Postgres, Auth, Storage, Row Level Security
 - **Vercel** : hébergement et déploiement continu
 - **GitHub Actions** : tâche programmée anti-pause de Supabase
-- Génération de la gazette en **PDF** à partir de HTML/CSS
+- **Claude** (Anthropic) compose la gazette, **fal.ai** (BiRefNet) détoure la photo de une
+- Gazette en **PDF** à partir de HTML/CSS, rendue par **Chromium** (puppeteer-core, @sparticuz/chromium)
 
 ## Sécurité
 
@@ -53,7 +55,8 @@ Les données d'une famille ne sont visibles que par ses membres. Cette règle es
 - Photos dans des espaces de stockage **privés**, consultés par liens temporaires
 - Codes d'invitation tirés au hasard cryptographique, avec une **limite anti-force brute**
 - Adresses des destinataires de la gazette réservées aux gestionnaires
-- **48 tests automatiques** de sécurité, rejoués après chaque migration
+- **79 tests automatiques** de sécurité en SQL, rejoués après chaque migration, et 47 tests de la gazette (`npm test`)
+- HTML de l'IA rendu **sans JavaScript ni réseau**, jamais affiché dans l'appli
 - Revue du Security Advisor de Supabase : 0 erreur, chaque remarque traitée ou justifiée
 
 👉 Détails, schéma et tests : [docs/database.md](docs/database.md)
@@ -75,9 +78,11 @@ app/(appli)/            Écrans avec la barre d'onglets : mur, famille, profil
 app/publier/            Écran Publier
 components/             Composants partagés (barre d'onglets, boutons, fenêtres…)
 lib/                    Supabase, famille active, photos, calculs de mois
+lib/gazette/            La gazette : analyse, mise en page par l'IA, contrôles, moteur PDF
 lib/database.types.ts   Types TypeScript générés depuis la base
 public/icones/          Icônes de l'appli installée
 supabase/migrations/    Structure de la base, migration par migration
+supabase/scripts/       Remise à zéro de la base et environnement de test
 supabase/tests/         Données de test et tests de sécurité RLS
 docs/                   Documentation et maquettes
 .github/workflows/      Tâches automatiques (ping anti-pause)
