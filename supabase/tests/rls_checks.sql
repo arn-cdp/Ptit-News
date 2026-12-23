@@ -191,7 +191,8 @@ tests as (
     -- ---------- PHOTOS ----------
     (23, 'test-b@exemple.com', 'Bruno voit la photo de sa famille', '1',
          $q$select count(*) from storage.objects
-            where bucket_id = 'photos' and name not like '%.emptyFolderPlaceholder'$q$),
+            where bucket_id = 'photos' and name not like '%.emptyFolderPlaceholder'
+              and name not like '%-mini.jpg'$q$),   -- la miniature du mur ne compte pas
 
     (24, 'test-c@exemple.com', 'Chloé ne voit pas les photos de la Famille Un', '0',
          $q$select count(*) from storage.objects
