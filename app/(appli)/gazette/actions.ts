@@ -214,7 +214,7 @@ export async function validerNumero(idGazette: string): Promise<Resultat> {
   try {
     pdf = await deposerPdf(supabase, g);
   } catch (erreur) {
-    console.log(`[gazette/pdf] échec après ${Date.now() - debut} ms (${erreur instanceof Error ? erreur.message : "inconnue"})`);
+    console.log(`[gazette/pdf] échec après ${Date.now() - debut} ms (${erreur instanceof Error ? erreur.name : "inconnue"})`);
     return { ok: false, message: erreur instanceof ErreurComposition ? erreur.message : "Les PDF n’ont pas pu être fabriqués. Réessaie." };
   }
   const mo = (n: number) => (n / 1024 / 1024).toFixed(1);

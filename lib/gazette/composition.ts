@@ -16,7 +16,7 @@ import { documentDu, rendreEtControler } from "./rendu.ts";
 import { fabriquerPdf } from "./pdf.ts";
 import { pageDeSecours } from "./secours.ts";
 import { estBloquant, type Defaut } from "./controles.ts";
-import { ErreurIA } from "./ia.ts";
+import { ErreurComposition, messageErreur } from "./erreurs.ts";
 import type { FournirRessource } from "./moteur.ts";
 import type { Histoire } from "./histoire.ts";
 import type { Textes } from "./textes.ts";
@@ -41,17 +41,7 @@ export { ETAPES, estCompositeur, etapeDe, familleAutorisee, pagesDe, type CleEta
 export const REFAITES_MAX = 10; // « Refaire cette page » par composition, pour la dépense (C14)
 
 // Une erreur dont le message peut être montré tel quel (jamais de contenu de la famille)
-export class ErreurComposition extends Error {}
-
-
-
-
-// Un message clair pour l'écran, quelle que soit l'erreur
-export function messageErreur(erreur: unknown, etape: string) {
-  if (erreur instanceof ErreurComposition || erreur instanceof ErreurIA) return erreur.message;
-  const libelle = ETAPES.find((e) => e.cle === etape)?.libelle ?? "Cette étape";
-  return `${libelle} : l’étape a échoué. Tu peux la reprendre.`;
-}
+export { ErreurComposition, messageErreur };
 
 type Client = SupabaseClient<Database>;
 const json = (valeur: unknown) => valeur as Json;

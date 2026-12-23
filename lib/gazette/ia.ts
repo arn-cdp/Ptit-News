@@ -31,6 +31,20 @@ function claude() {
 
 export class ErreurIA extends Error {}
 
+// Une panne de l'API Claude, en phrase claire pour l'écran (L4-13). null si ce n'en est pas une.
+export function messagePanneIA(erreur: unknown): string | null {
+  if (erreur instanceof Anthropic.APIConnectionError) return "L’IA est injoignable pour l’instant. Réessaie dans quelques minutes.";
+  if (!(erreur instanceof Anthropic.APIError)) return null;
+  if (erreur.status === 401 || erreur.status === 403)
+    return "La clé de l’IA est refusée : vérifie ANTHROPIC_API_KEY sur Vercel.";
+  if (erreur.status === 400 && /credit|billing/i.test(erreur.message))
+    return "Le crédit de l’IA est épuisé : recharge le compte Anthropic, puis reprends l’étape.";
+  if (erreur.status === 429) return "Trop de demandes envoyées à l’IA. Attends une minute, puis reprends l’étape.";
+  if (erreur.status !== undefined && erreur.status >= 500)
+    return "L’IA est surchargée pour l’instant. Reprends l’étape dans quelques minutes.";
+  return null;
+}
+
 // Une requête à Claude qui doit renvoyer du JSON selon un schéma.
 // Le JSON n'est pas garanti sur les modèles récents : on vérifie la raison d'arrêt,
 // et le code qui appelle vérifie et répare toujours le contenu.
