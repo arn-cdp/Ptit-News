@@ -41,13 +41,14 @@ export function etapeDe(g: { etape: string; pages: unknown; histoire?: unknown }
   return g.etape as CleEtape;
 }
 
-// Familles autorisées à composer avec l'IA (choix C14), séparées par des virgules
+// Familles autorisées à composer avec l'IA (choix C14), séparées par des virgules.
+// « * » : toutes les familles (seul l'administrateur compose, la dépense reste maîtrisée).
 export function familleAutorisee(idFamille: string) {
-  return (process.env.GAZETTE_IA_FAMILLES ?? "")
+  const liste = (process.env.GAZETTE_IA_FAMILLES ?? "")
     .split(",")
     .map((id) => id.trim())
-    .filter(Boolean)
-    .includes(idFamille);
+    .filter(Boolean);
+  return !!idFamille && (liste.includes("*") || liste.includes(idFamille));
 }
 
 // Les seules personnes qui composent la gazette, par identifiant d'utilisateur (séparés par des virgules)

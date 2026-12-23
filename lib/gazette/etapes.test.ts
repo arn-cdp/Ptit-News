@@ -22,6 +22,9 @@ test("seules les familles de la liste peuvent composer avec l'IA", () => {
   assert.equal(familleAutorisee(""), false);
   process.env.GAZETTE_IA_FAMILLES = "";
   assert.equal(familleAutorisee("aaa"), false);
+  process.env.GAZETTE_IA_FAMILLES = "*";
+  assert.equal(familleAutorisee("zzz"), true);
+  assert.equal(familleAutorisee(""), false);
   process.env.GAZETTE_IA_FAMILLES = avant;
 });
 

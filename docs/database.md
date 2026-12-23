@@ -181,6 +181,22 @@ Le premier dossier du chemin est lu par `storage_folder_uuid()`, qui renvoie `nu
 
 L'offre gratuite de Supabase met en pause un projet inactif pendant 7 jours. Le workflow [`.github/workflows/ping-supabase.yml`](../.github/workflows/ping-supabase.yml) appelle la fonction `ping()` tous les 3 jours. L'URL et la clé publique sont stockées dans les secrets GitHub du dépôt.
 
+## Administrateur de la gazette
+
+La table `private.administrateurs` (migration `acces_administrateur`) liste les comptes qui composent la gazette de **toutes** les familles sans en être membres. Elle est invisible depuis l'appli : on y ajoute un compte seulement depuis le SQL Editor.
+
+Un administrateur peut **lire** les familles, les prénoms, les posts et les photos de toutes les familles, et **composer, corriger et valider** tous les numéros (réserver une composition, déposer les fichiers d'un numéro non validé). Il ne peut ni publier, ni modifier, ni supprimer un post, une photo ou un membre.
+
+Dans l'appli, il doit aussi figurer dans `GAZETTE_IA_COMPOSITEURS`. L'écran **Gazette → Toutes les familles** (`/gazette/familles`) ouvre la gazette de n'importe quelle famille.
+
+## Remise à zéro et environnement de test
+
+Dans `supabase/scripts/` :
+
+1. `remise-a-zero.sql` efface tout (comptes compris), après avoir vidé les buckets dans Storage.
+2. `environnement-de-test.sql` recrée ton compte administrateur (même identifiant), Alice, Bruno, Chloé (tests de sécurité) et « Famille Martin (test) » avec les 20 posts fictifs d'octobre et de novembre.
+3. `node --env-file=.env.local supabase/scripts/photos-de-test.mjs` dépose les photos fictives (il faut `TEST_MOT_DE_PASSE` dans `.env.local`).
+
 ## Tests de sécurité
 
 Deux scripts, à lancer dans le **SQL Editor** de Supabase :

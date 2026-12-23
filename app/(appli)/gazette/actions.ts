@@ -2,7 +2,6 @@
 
 import { refresh } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { lireFamilleActive } from "@/lib/famille-active";
 import { lireMois, premierJour } from "@/lib/mois";
 import {
   appliquerChoix,
@@ -44,6 +43,7 @@ const ERREURS_BASE: Record<string, string> = {
   PN012: "Les 5 compositions de ce mois sont utilisées.",
   PN013: "Ce numéro est validé : il ne change plus.",
   PN014: "Ce mois n’est pas dans la vie de la famille.",
+  "42501": "Ton compte n’a pas le droit de composer pour cette famille.",
 };
 
 async function lireGazette(idGazette: string) {
@@ -54,13 +54,13 @@ async function lireGazette(idGazette: string) {
 }
 
 // « Composer le numéro » : réserve une composition (5 par mois au plus), puis l'écran enchaîne les étapes
-export async function lancerComposition(moisBrut: string): Promise<Resultat & { id?: string }> {
+// La base vérifie aussi le droit de composer (administrateur, ou gestionnaire de la famille)
+export async function lancerComposition(idFamille: string, moisBrut: string): Promise<Resultat & { id?: string }> {
   const mois = lireMois(moisBrut);
-  const { active } = await lireFamilleActive();
-  if (!mois || !active) return { ok: false, message: "Ce numéro est introuvable." };
+  if (!mois || !/^[0-9a-f-]{36}$/i.test(idFamille)) return { ok: false, message: "Ce numéro est introuvable." };
   if (!(await compositeur())) return { ok: false, message: PAS_COMPOSITEUR };
-  if (active.role !== "admin") return { ok: false, message: "Il faut être gestionnaire de cette famille pour composer son numéro." };
-  if (!familleAutorisee(active.id)) return { ok: false, message: PAS_AUTORISEE };
+  if (!familleAutorisee(idFamille)) return { ok: false, message: PAS_AUTORISEE };
+  const active = { id: idFamille };
 
   const supabase = await createClient();
   const { count } = await supabase

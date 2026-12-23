@@ -14,6 +14,7 @@ export function EnTeteNumero({
   premier,
   courant,
   chemin = "/",
+  famille,
 }: {
   familles: FamilleMembre[];
   idActive: string;
@@ -22,6 +23,7 @@ export function EnTeteNumero({
   premier: string;
   courant: string;
   chemin?: string; // « / » pour le mur, « /gazette » pour la gazette
+  famille?: string; // l'administrateur regarde une autre famille : gardée dans les liens
 }) {
   const numero = ecart(premier, mois) + 1;
   const precedent = mois !== premier ? decaler(mois, -1) : null;
@@ -30,7 +32,12 @@ export function EnTeteNumero({
   const titre = nomMois(mois, mois.slice(0, 4) !== courant.slice(0, 4));
 
   // Le mois en cours a l'adresse « / », les autres « /?mois=2026-11 » (idem sous /gazette)
-  const lien = (m: string) => (m === courant ? chemin : `${chemin}?mois=${m}`);
+  const lien = (m: string) => {
+    const q = new URLSearchParams();
+    if (famille) q.set("famille", famille);
+    if (m !== courant) q.set("mois", m);
+    return q.size ? `${chemin}?${q}` : chemin;
+  };
   const fleche = "flex size-10 items-center justify-center rounded-full border border-ligne bg-carte";
 
   return (

@@ -6,11 +6,13 @@ import { lancerComposition } from "./actions";
 
 // « Composer le numéro » (ou le recomposer) : utilise une des 5 compositions du mois (C14)
 export function BoutonComposer({
+  idFamille,
   mois,
   nomDuMois,
   restantes,
   recomposer = false,
 }: {
+  idFamille: string;
   mois: string;
   nomDuMois: string;
   restantes: number;
@@ -23,7 +25,7 @@ export function BoutonComposer({
 
   function lancer() {
     demarrer(async () => {
-      const r = await lancerComposition(mois);
+      const r = await lancerComposition(idFamille, mois);
       if (r.ok) setOuvert(false);
       else setErreur(r.message ?? "La composition n’a pas pu démarrer.");
     });

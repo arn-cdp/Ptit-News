@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { BookOpen, CircleCheck, Sparkles } from "lucide-react";
+import { BookOpen, CircleCheck, Sparkles, Users } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { lireFamilleActive } from "@/lib/famille-active";
 import { ecart, lireMois, moisCourant, moisDe, nomMois, premierJour } from "@/lib/mois";
@@ -40,17 +40,26 @@ export default function GazettePage({ searchParams }: Props) {
 }
 
 async function Gazette({ searchParams }: Props) {
-  const { familles, active } = await lireFamilleActive();
-  if (!active) redirect("/bienvenue");
-
   const supabase = await createClient();
-  const [{ data: famille }, parametres, { data: auth }] = await Promise.all([
-    supabase.from("families").select("created_at").eq("id", active.id).single(),
+  const [{ familles, active: membre }, parametres, { data: auth }] = await Promise.all([
+    lireFamilleActive(),
     searchParams,
     supabase.auth.getClaims(),
   ]);
-  // Compose : l'administrateur, s'il est gestionnaire de cette famille (la RLS l'exige)
-  const compositeur = estCompositeur(auth?.claims?.sub) && active.role === "admin";
+  // Compose : l'administrateur de P’tit News, pour toutes les familles (la base le vérifie aussi)
+  const compositeur = estCompositeur(auth?.claims?.sub);
+
+  // L'administrateur peut ouvrir n'importe quelle famille : /gazette?famille=…
+  const demandee = typeof parametres.famille === "string" && /^[0-9a-f-]{36}$/i.test(parametres.famille) ? parametres.famille : null;
+  let autre: { id: string; nom: string } | null = null;
+  if (compositeur && demandee && demandee !== membre?.id) {
+    const { data } = await supabase.from("families").select("id, name").eq("id", demandee).maybeSingle();
+    if (data) autre = { id: data.id, nom: data.name };
+  }
+  const active = autre ?? membre;
+  if (!active) redirect(compositeur ? "/gazette/familles" : "/bienvenue");
+
+  const { data: famille } = await supabase.from("families").select("created_at").eq("id", active.id).single();
   const courant = moisCourant();
   const premier = famille ? moisDe(famille.created_at) : courant;
   const demande = lireMois(parametres.mois);
@@ -134,14 +143,22 @@ async function Gazette({ searchParams }: Props) {
   return (
     <>
       <EnTeteNumero
-        familles={familles}
+        familles={autre ? [{ id: autre.id, nom: autre.nom, role: "admin" as const }] : familles}
         idActive={active.id}
         nomFamille={active.nom}
         mois={mois}
         premier={premier}
         courant={courant}
         chemin="/gazette"
+        famille={autre?.id}
       />
+
+      {compositeur && (
+        <Link href="/gazette/familles" className="flex items-center gap-2 self-start text-[14px] font-semibold text-terracotta">
+          <Users aria-hidden className="size-4" />
+          Toutes les familles
+        </Link>
+      )}
 
       {/* Les autres membres, gestionnaires compris : seulement un numéro validé */}
       {!compositeur && !gazette && (
@@ -178,7 +195,7 @@ async function Gazette({ searchParams }: Props) {
           ) : !nbPhotos || nbPhotos < 3 ? (
             <Note icone={Sparkles}>Il faut au moins 3 photos publiées ce mois-ci.</Note>
           ) : (
-            <BoutonComposer mois={mois} nomDuMois={nomDuMois} restantes={restantes} />
+            <BoutonComposer idFamille={active.id} mois={mois} nomDuMois={nomDuMois} restantes={restantes} />
           )}
         </section>
       )}
@@ -208,7 +225,7 @@ async function Gazette({ searchParams }: Props) {
             </Note>
           )}
           <BoutonValider idGazette={gazette.id} nomDuMois={nomDuMois} />
-          {autorisee && <BoutonComposer mois={mois} nomDuMois={nomDuMois} restantes={restantes} recomposer />}
+          {autorisee && <BoutonComposer idFamille={active.id} mois={mois} nomDuMois={nomDuMois} restantes={restantes} recomposer />}
           <p className="text-center text-[12px] text-doux">
             {restantes} composition{restantes > 1 ? "s" : ""} restante{restantes > 1 ? "s" : ""} ce mois-ci
           </p>
@@ -247,7 +264,10 @@ async function Gazette({ searchParams }: Props) {
                 const m = v.issue_month.slice(0, 7);
                 return (
                   <li key={v.id} className="border-b border-ligne last:border-b-0">
-                    <Link href={m === courant ? "/gazette" : `/gazette?mois=${m}`} className="flex items-baseline justify-between py-3.5">
+                    <Link
+                      href={`/gazette?${new URLSearchParams({ ...(autre ? { famille: autre.id } : {}), ...(m === courant ? {} : { mois: m }) })}`.replace(/\?$/, "")}
+                      className="flex items-baseline justify-between py-3.5"
+                    >
                       <span className="font-semibold first-letter:uppercase">{nomMois(m)}</span>
                       <span className="font-titre text-terracotta italic">n°{ecart(premier, m) + 1}</span>
                     </Link>
