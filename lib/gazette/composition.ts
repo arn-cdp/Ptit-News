@@ -193,13 +193,21 @@ export async function faireEtape(supabase: Client, g: Gazette): Promise<{ modifi
     case "groupes": {
       const { entree } = await matiere(supabase, g);
       const commun = await dossier(entree);
-      const [premier, ...autres] = groupes(entree.histoire.pages.length);
-      // Le premier groupe seul (il remplit le cache de Claude), puis les autres ensemble
-      const r1 = await composerGroupe(entree, pages.style!, premier, commun);
-      const reste = await Promise.all(autres.map((n) => composerGroupe(entree, pages.style!, n, commun)));
-      const ecrites = [...r1.pages, ...reste.flatMap((r) => r.pages)].sort((a, b) => a.numero - b.numero);
-      const cout = r1.usage.cout + reste.reduce((s, r) => s + r.usage.cout, 0);
-      return { modification: { pages: json({ ...pages, ecrites }), etape: "relecture" }, cout };
+      // Un groupe de pages par requête (Vercel coupe une requête après 300 s) :
+      // chaque groupe est enregistré, la requête suivante écrit le groupe suivant.
+      const tous = groupes(entree.histoire.pages.length);
+      const deja = new Set((pages.ecrites ?? []).map((p) => p.numero));
+      const suivant = tous.find((g) => g.some((n) => !deja.has(n)));
+      if (!suivant) return { modification: { etape: "relecture" }, cout: 0 };
+      const r = await composerGroupe(entree, pages.style!, suivant, commun);
+      const ecrites = [...(pages.ecrites ?? []).filter((p) => !suivant.includes(p.numero)), ...r.pages].sort(
+        (a, b) => a.numero - b.numero
+      );
+      const dernier = tous.every((g) => g === suivant || g.every((n) => deja.has(n)));
+      return {
+        modification: { pages: json({ ...pages, ecrites }), ...(dernier ? { etape: "relecture" } : {}) },
+        cout: r.usage.cout,
+      };
     }
 
     case "relecture": {
